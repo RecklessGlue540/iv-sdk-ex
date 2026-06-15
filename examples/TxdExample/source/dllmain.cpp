@@ -1,38 +1,40 @@
-#include "../../../include/IVSDK.cpp"
+#include "IVSDK.cpp"
 
-// every frame while in-game
-void LoadTxdsLoop()
+class TxdExample : public Addon<TxdExample>
 {
-	static bool bFirstFrame = true;
-	if (bFirstFrame)
-	{
-		// make the back of the radar an A button
-		CTxdStore::PushCurrentTxd();
-		int slot = CTxdStore::FindTxdSlot(rage::atStringHash("buttons"));
-		CTxdStore::SetCurrentTxd(slot);
+public:
+    void Init() override
+    {
+        IVSDKEx::GameEvents::ProcessScripts::Register(LoadTxdsLoop);
+    }
 
-		CRadar::m_pRadarRingBack.SetTexture("A_BUTT");
+    static void LoadTxdsLoop()
+    {
+        static bool bFirstFrame = true;
+        if(bFirstFrame)
+        {
+            // make the back of the radar an A button
+            CTxdStore::PushCurrentTxd();
+            int slot = CTxdStore::FindTxdSlot(rage::atStringHash("buttons"));
+            CTxdStore::SetCurrentTxd(slot);
 
-		CTxdStore::PopCurrentTxd();
+            CRadar::m_pRadarRingBack.SetTexture("A_BUTT");
 
-		// make the front of the radar an IV logo
-		CTxdStore::PushCurrentTxd();
-		slot = CTxdStore::AddTxdSlot("net");
-		CTxdStore::AddRef(slot);
-		if (CTxdStore::LoadTxd(slot, "platform:/textures/network"))
-		{
-			CTxdStore::SetCurrentTxd(slot);
+            CTxdStore::PopCurrentTxd();
 
-			CRadar::m_pRadarRingFront.SetTexture("icon_gta");
-		}
-		CTxdStore::PopCurrentTxd();
+            // make the front of the radar an IV logo
+            CTxdStore::PushCurrentTxd();
+            slot = CTxdStore::AddTxdSlot("net");
+            CTxdStore::AddRef(slot);
+            if(CTxdStore::LoadTxd(slot, "platform:/textures/network"))
+            {
+                CTxdStore::SetCurrentTxd(slot);
 
-		bFirstFrame = false;
-	}
-}
+                CRadar::m_pRadarRingFront.SetTexture("icon_gta");
+            }
+            CTxdStore::PopCurrentTxd();
 
-// ran after the sdk initializes, add all your hooks/events/etc here
-void plugin::gameStartupEvent()
-{
-	plugin::processScriptsEvent::Add(LoadTxdsLoop);
-}
+            bFirstFrame = false;
+        }
+    }
+} gTxdExample;

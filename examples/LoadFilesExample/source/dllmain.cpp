@@ -1,18 +1,23 @@
-#include "../../../include/IVSDK.cpp"
-
-void LoadExtraFiles()
-{
-	// WARNING: these will load AFTER the regular files, right after gta.dat loads
-	// therefore no existing files will be overwritten in memory
-
-	// load test.dat from the root folder just like a DLC content.dat
-	CFileLoader::LoadLevel("test.dat", 0);
-	// load mods.img from the mods folder
-	CdStreamAddImage("mods/mods.img", 0, -1);
-}
+#include "IVSDK.cpp"
+#include "CFileLoader.h"
+#include "CdStream.h"
 
 // ran after the sdk initializes, add all your hooks/events/etc here
-void plugin::gameStartupEvent()
+class LoadFilesExample : public Addon<LoadFilesExample>
 {
-	plugin::gameLoadEvent::Add(LoadExtraFiles);
-}
+    void Init() override
+    {
+        IVSDKEx::GameEvents::LoadSave::Register(LoadExtraFiles);
+    }
+
+    static void LoadExtraFiles()
+    {
+        // WARNING: these will load AFTER the regular files, right after gta.dat loads
+        // therefore no existing files will be overwritten in memory
+
+        // load test.dat from the root folder just like a DLC content.dat
+        CFileLoader::LoadLevel("test.dat", 0);
+        // load mods.img from the mods folder
+        CdStreamAddImage("mods/mods.img", 0, -1);
+    }
+} gLoadFilesExample;

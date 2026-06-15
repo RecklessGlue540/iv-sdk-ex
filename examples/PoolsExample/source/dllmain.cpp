@@ -1,45 +1,48 @@
-#include "../../../include/IVSDK.cpp"
+#include "IVSDK.cpp"
 
-// set all peds to 100% accuracy and firerate, with natives
-void PoolExample1()
+class PoolsExample : public Addon<PoolsExample>
 {
-	auto pool = CPools::ms_pPedPool;
-	for (int i = 0; i < pool->m_nCount; i++)
-	{
-		if (auto ped = pool->Get(i))
-		{
-			int handle = pool->GetIndex(ped);
-			Scripting::SET_CHAR_ACCURACY(handle, 100);
-			Scripting::SET_CHAR_SHOOT_RATE(handle, 100);
-		}
-	}
-}
+public:
+    void Init() override
+    {
+        IVSDKEx::GameEvents::ProcessScripts::Register(PoolExample1);
+        IVSDKEx::GameEvents::ProcessScripts::Register(PoolExample2);
+    }
 
-// make all romans taxis fly up
-void PoolExample2()
-{
-	int index;
-	auto mdlinfo = (CVehicleModelInfo*)CModelInfo::GetModelInfo(rage::atStringHash("rom"), &index);
+    // set all peds to 100% accuracy and firerate, with natives
+    static void PoolExample1()
+    {
+        auto pool = CPools::ms_pPedPool;
+        for(uint32_t i = 0; i < pool->m_nCount; i++)
+        {
+            if(auto ped = pool->Get(i))
+            {
+                int handle = pool->GetIndex(ped);
+                Scripting::SET_CHAR_ACCURACY(handle, 100);
+                Scripting::SET_CHAR_SHOOT_RATE(handle, 100);
+            }
+        }
+    }
 
-	auto pool = CPools::ms_pVehiclePool;
-	for (int i = 0; i < pool->m_nCount; i++)
-	{
-		if (auto veh = pool->Get(i))
-		{
-			if (veh->m_nModelIndex == index)
-			{
-				if (auto collider = veh->GetConstrainedCollider())
-				{
-					collider->m_pUnkParameters->m_pParams2->m_vVelocity.z += 1;
-				}
-			}
-		}
-	}
-}
+    // make all romans taxis fly up
+    static void PoolExample2()
+    {
+        int index;
+        auto mdlinfo = (CVehicleModelInfo*)CModelInfo::GetModelInfo(rage::atStringHash("rom"), &index);
 
-// ran after the sdk initializes, add all your hooks/events/etc here
-void plugin::gameStartupEvent()
-{
-	plugin::processScriptsEvent::Add(PoolExample1);
-	plugin::processScriptsEvent::Add(PoolExample2);
-}
+        auto pool = CPools::ms_pVehiclePool;
+        for(uint32_t i = 0; i < pool->m_nCount; i++)
+        {
+            if(auto veh = pool->Get(i))
+            {
+                if(veh->m_nModelIndex == index)
+                {
+                    if(auto collider = veh->GetConstrainedCollider())
+                    {
+                        collider->m_pUnkParameters->m_pParams2->m_vVelocity.z += 1;
+                    }
+                }
+            }
+        }
+    }
+} gPoolsExample;

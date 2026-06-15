@@ -1,17 +1,17 @@
 #define VALIDATE_SIZE(struc, size) static_assert(sizeof(struc) == size, "Invalid structure size of " #struc)
 #define VALIDATE_OFFSET(struc, member, offset) \
-	static_assert(offsetof(struc, member) == offset, "The offset of " #member " in " #struc " is not " #offset "...")
+    static_assert(offsetof(struc, member) == offset, "The offset of " #member " in " #struc " is not " #offset "...")
 
-namespace plugin
+namespace IVSDKEx
 {
-	enum eGameVersion
-	{
-		VERSION_NONE,
-		VERSION_1070,
-		VERSION_1080,
-	};
-	eGameVersion gameVer = VERSION_NONE;
-	void gameStartupEvent();
+    enum eGameVersion
+    {
+        VERSION_NONE,
+        VERSION_1070,
+        VERSION_1080,
+    };
+
+    eGameVersion GameVer = VERSION_NONE;
 }
 
 #include "NewAddressSet.h"

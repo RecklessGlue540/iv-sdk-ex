@@ -1,0 +1,26 @@
+#pragma once
+
+#include "CBaseDC.h"
+#include "CVector2D.h"
+#include "CRGBA.h"
+#include "CSprite2d.h"
+
+class CDrawSpriteDC : public CBaseDC
+{
+public:
+    CVector2D m_vVerts[4];						// 00-28
+    CSprite2d m_sSprite;						// 28-2C
+    CRGBA m_nColor;								// 2C-30
+    // coords are ratio of screen (0-1)
+    CDrawSpriteDC(CVector2D* bl, CVector2D* tl, CVector2D* br, CVector2D* tr, CRGBA color, CSprite2d sprite)
+    {
+        ms_pCtor(this, bl, tl, br, tr, color, sprite);
+    }
+
+private:
+    static inline auto ms_pCtor = (void(__thiscall*)(CDrawSpriteDC*, CVector2D*, CVector2D*, CVector2D*, CVector2D*, CRGBA, CSprite2d))IVSDKEx::PatternScanner::Get("CDrawSpriteDC", "CDrawSpriteDC");
+};
+VALIDATE_SIZE(CDrawSpriteDC, 0x30);
+VALIDATE_OFFSET(CDrawSpriteDC, m_vVerts, 0x8);
+VALIDATE_OFFSET(CDrawSpriteDC, m_sSprite, 0x28);
+VALIDATE_OFFSET(CDrawSpriteDC, m_nColor, 0x2C);

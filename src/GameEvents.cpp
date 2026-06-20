@@ -1,0 +1,252 @@
+#include "Plugin.h"
+#include "GameEvents.h"
+#include "PatternScanner.h"
+#include "injector/injector.hpp"
+#include "CTheScripts.h"
+
+#include <vector>
+
+namespace IVSDKEx
+{
+    namespace GameEvents
+    {
+        // Common
+
+        uint8_t sThreadDummy[256];
+
+        // Events
+
+        namespace ProcessScripts
+        {
+            std::vector<std::function<void()>> sFunctions;
+
+            void Hook()
+            {
+                auto bak = CTheScripts::m_pCurrentThread;
+                CTheScripts::m_pCurrentThread = (uint32_t)sThreadDummy;
+
+                for(auto& function : sFunctions)
+                {
+                    function();
+                }
+
+                CTheScripts::m_pCurrentThread = bak;
+            }
+
+            void Register(std::function<void()> function)
+            {
+                sFunctions.emplace_back(function);
+            }
+        }
+
+        namespace LoadObjects
+        {
+            void(*sOriginal)(const char*);
+            std::vector<std::function<void()>> sFunctions;
+
+            void Hook(const char* mapFileName)
+            {
+                for(auto& function : sFunctions)
+                {
+                    function();
+                }
+
+                sOriginal(mapFileName);
+            }
+
+            void Register(std::function<void()> function)
+            {
+                sFunctions.emplace_back(function);
+            }
+        }
+
+        namespace LoadObjectsPriority
+        {
+            inline void(*sOriginal)();
+            inline std::vector<std::function<void()>> sFunctions;
+
+            void Hook()
+            {
+                for(auto& function : sFunctions)
+                {
+                    function();
+                }
+
+                sOriginal();
+            }
+
+            void Register(std::function<void()> function)
+            {
+                sFunctions.emplace_back(function);
+            }
+        }
+
+        namespace LoadSave
+        {
+            void(*sOriginal)();
+            std::vector<std::function<void()>> sFunctions;
+
+            void Hook()
+            {
+                auto bak = CTheScripts::m_pCurrentThread;
+                CTheScripts::m_pCurrentThread = (uint32_t)sThreadDummy;
+
+                for(auto& function : sFunctions)
+                {
+                    function();
+                }
+
+                CTheScripts::m_pCurrentThread = bak;
+
+                sOriginal();
+            }
+
+            void Register(std::function<void()> function)
+            {
+                sFunctions.emplace_back(function);
+            }
+        }
+
+        namespace MountDevice
+        {
+            void(*sOriginal)();
+            std::vector<std::function<void()>> sFunctions;
+
+            void Hook()
+            {
+                for(auto& function : sFunctions)
+                {
+                    function();
+                }
+
+                sOriginal();
+            }
+
+            void Register(std::function<void()> function)
+            {
+                sFunctions.emplace_back(function);
+            }
+        }
+
+        namespace ProcessPad
+        {
+            void(__thiscall* sOriginal)(CPad*);
+            std::vector<std::function<void(CPad*)>> sFunctions;
+
+            void __fastcall Hook(CPad* pThis, void* edx)
+            {
+                sOriginal(pThis);
+
+                for(auto& function : sFunctions)
+                {
+                    function(pThis);
+                }
+            }
+
+            void Register(std::function<void(CPad*)> function)
+            {
+                sFunctions.emplace_back(function);
+            }
+        }
+
+        namespace ProcessAutomobileControl
+        {
+            void(__thiscall* sOriginal)(CVehicle*);
+            std::vector<std::function<void(CVehicle*)>> sFunctions;
+
+            void __fastcall Hook(CVehicle* pThis, void* edx)
+            {
+                sOriginal(pThis);
+
+                for(auto& function : sFunctions)
+                {
+                    function(pThis);
+                }
+            }
+
+            void Register(std::function<void(CVehicle*)> function)
+            {
+                sFunctions.emplace_back(function);
+            }
+        }
+
+        namespace ProcessCamera
+        {
+            void(__thiscall* sOriginal)(CCam*);
+            std::vector<std::function<void(CCam*)>> sFunctions;
+
+            void __fastcall Hook(CCam* pThis, void* edx)
+            {
+                sOriginal(pThis);
+
+                for(auto& function : sFunctions)
+                {
+                    function(pThis);
+                }
+            }
+
+            void Register(std::function<void(CCam*)> function)
+            {
+                sFunctions.emplace_back(function);
+            }
+        }
+
+        namespace Draw
+        {
+            void(*sOriginal)();
+            std::vector<std::function<void()>> sFunctions;
+
+            void Hook()
+            {
+                sOriginal();
+
+                for(auto& function : sFunctions)
+                {
+                    function();
+                }
+            }
+
+            void Register(std::function<void()> function)
+            {
+                sFunctions.emplace_back(function);
+            }
+        }
+
+        // Initialize the events.
+
+        struct GameEventsPlugin : public Plugin<GameEventsPlugin, PluginPriority::GAME_EVENTS>
+        {
+            void Init() override
+            {
+                uintptr_t addr;
+
+                addr = PatternScanner::Get("Events", "ProcessScripts");
+                injector::MakeCALL(addr, ProcessScripts::Hook);
+
+                addr = PatternScanner::Get("Events", "LoadObjects");
+                LoadObjects::sOriginal = injector::MakeCALL(addr, LoadObjects::Hook).get();
+
+                addr = PatternScanner::Get("Events", "LoadObjectsPriority");
+                LoadObjectsPriority::sOriginal = injector::MakeCALL(addr, LoadObjectsPriority::Hook).get();
+
+                addr = PatternScanner::Get("Events", "LoadSave");
+                LoadSave::sOriginal = injector::MakeCALL(addr, LoadSave::Hook).get();
+
+                addr = PatternScanner::Get("Events", "MountDevice");
+                MountDevice::sOriginal = injector::MakeCALL(addr, MountDevice::Hook).get();
+
+                addr = PatternScanner::Get("Events", "ProcessPad");
+                ProcessPad::sOriginal = injector::MakeCALL(addr, ProcessPad::Hook).get();
+
+                addr = PatternScanner::Get("Events", "ProcessAutomobileControl");
+                ProcessAutomobileControl::sOriginal = injector::MakeCALL(addr, ProcessAutomobileControl::Hook).get();
+
+                addr = PatternScanner::Get("Events", "ProcessCamera", 9);
+                ProcessCamera::sOriginal = injector::MakeCALL(addr, ProcessCamera::Hook).get();
+
+                addr = PatternScanner::Get("Events", "Draw");
+                Draw::sOriginal = injector::MakeCALL(addr, Draw::Hook).get();
+            }
+        } gGameEvents;
+    }
+}

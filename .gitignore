@@ -6,6 +6,7 @@
 *.asi
 
 # User-specific files
+*.user
 *.rsuser
 *.suo
 *.user

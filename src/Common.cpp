@@ -7,45 +7,48 @@
 #include <string>
 #include <windows.h>
 
-uint32_t GetGameVersion()
+namespace IVSDKEx
 {
-    static uint32_t version = 0;
-
-    if(version != 0)
-        return version;
-
-    TCHAR szFileName[MAX_PATH];
-    GetModuleFileName(NULL, szFileName, MAX_PATH);
-
-    DWORD  verHandle = 0;
-    UINT   size = 0;
-    LPBYTE lpBuffer = NULL;
-    DWORD  verSize = GetFileVersionInfoSize(szFileName, &verHandle);
-
-    if(verSize != NULL)
+    u32 GetGameVersion()
     {
-        LPSTR verData = new char[verSize];
+        static uint32_t version = 0;
 
-        if(GetFileVersionInfo(szFileName, verHandle, verSize, verData))
+        if(version != 0)
+            return version;
+
+        TCHAR szFileName[MAX_PATH];
+        GetModuleFileName(NULL, szFileName, MAX_PATH);
+
+        DWORD  verHandle = 0;
+        UINT   size = 0;
+        LPBYTE lpBuffer = NULL;
+        DWORD  verSize = GetFileVersionInfoSize(szFileName, &verHandle);
+
+        if(verSize != NULL)
         {
-            if(VerQueryValue(verData, TEXT("\\"), (VOID FAR * FAR*) & lpBuffer, &size))
+            LPSTR verData = new char[verSize];
+
+            if(GetFileVersionInfo(szFileName, verHandle, verSize, verData))
             {
-                if(size)
+                if(VerQueryValue(verData, TEXT("\\"), (VOID FAR * FAR*) & lpBuffer, &size))
                 {
-                    VS_FIXEDFILEINFO* verInfo = (VS_FIXEDFILEINFO*)lpBuffer;
-                    if(verInfo->dwSignature == 0xfeef04bd)
+                    if(size)
                     {
-                        std::string str = std::to_string((verInfo->dwFileVersionMS >> 16) & 0xffff);
-                        str += std::to_string((verInfo->dwFileVersionMS >> 0) & 0xffff);
-                        str += std::to_string((verInfo->dwFileVersionLS >> 16) & 0xffff);
-                        str += std::to_string((verInfo->dwFileVersionLS >> 0) & 0xffff);
-                        version = std::stoi(str);
+                        VS_FIXEDFILEINFO* verInfo = (VS_FIXEDFILEINFO*)lpBuffer;
+                        if(verInfo->dwSignature == 0xfeef04bd)
+                        {
+                            std::string str = std::to_string((verInfo->dwFileVersionMS >> 16) & 0xffff);
+                            str += std::to_string((verInfo->dwFileVersionMS >> 0) & 0xffff);
+                            str += std::to_string((verInfo->dwFileVersionLS >> 16) & 0xffff);
+                            str += std::to_string((verInfo->dwFileVersionLS >> 0) & 0xffff);
+                            version = std::stoi(str);
+                        }
                     }
                 }
             }
+            delete[] verData;
         }
-        delete[] verData;
-    }
 
-    return version;
+        return version;
+    }
 }

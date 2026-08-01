@@ -5134,7 +5134,7 @@ namespace Scripting
     static void REQUEST_COLLISION_FOR_MODEL(unsigned int model) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_REQUEST_COLLISION_FOR_MODEL, model); }
     static void REQUEST_INTERIOR_MODELS(unsigned int model, const char* interiorName) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_REQUEST_INTERIOR_MODELS, model, interiorName); }
     static void REQUEST_IPL(const char* iplName) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_REQUEST_IPL, iplName); }
-    //static void REQUEST_MODEL(unsigned int model) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_REQUEST_MODEL, model); }
+    static void REQUEST_MODEL(unsigned int model) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_REQUEST_MODEL, model); }
     static void REQUEST_STREAMED_TXD(const char* txdName, b8 unknown) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_REQUEST_STREAMED_TXD, txdName, unknown); }
     static void SET_STATE_OF_CLOSEST_DOOR_OF_TYPE(unsigned int model, float x, float y, float z, int state, float Unk601) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_SET_STATE_OF_CLOSEST_DOOR_OF_TYPE, model, x, y, z, state, Unk601); }
     static void SET_STREAMING_REQUEST_LIST_TIME(int time) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_SET_STREAMING_REQUEST_LIST_TIME, time); }

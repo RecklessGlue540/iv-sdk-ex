@@ -1,7 +1,8 @@
 #include "Plugin.h"
 #include "GameEvents.h"
-#include "CFileLoader.h"
-#include "CdStream.h"
+#include "core/scene/FileLoader.h"
+#include "core/streaming/Streaming.h"
+#include "core/streaming/StreamingEngine.h"
 
 // ran after the sdk initializes, add all your hooks/events/etc here
 class LoadFilesExample : public Plugin<LoadFilesExample>
@@ -19,6 +20,6 @@ class LoadFilesExample : public Plugin<LoadFilesExample>
         // load test.dat from the root folder just like a DLC content.dat
         CFileLoader::LoadLevel("test.dat", 0);
         // load mods.img from the mods folder
-        CdStreamAddImage("mods/mods.img", 0, -1);
+        CStreamingEngine::AddImageToList("mods/mods.img", 0, -1);
     }
 } gLoadFilesExample;

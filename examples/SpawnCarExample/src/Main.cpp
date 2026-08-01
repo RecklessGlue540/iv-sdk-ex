@@ -1,13 +1,13 @@
 #include "Plugin.h"
 #include "GameEvents.h"
 #include "Scripting/Scripting.h"
-#include "CStreaming.h"
-#include "CMatrix.h"
-#include "CWorld.h"
-#include "CModelInfo.h"
-#include "rage.h"
-#include "CVehicleFactoryNY.h"
-#include "CPlayerInfo.h"
+#include "core/streaming/Streaming.h"
+#include "core/scene/World.h"
+#include "core/modelinfo/ModelInfo.h"
+#include "rage/base/StringHash.h"
+#include "core/vehicles/VehicleFactory.h"
+#include "core/peds/PlayerInfo.h"
+#include "core/peds/Ped.h"
 
 class SpawnCarExample : public Plugin<SpawnCarExample>
 {
@@ -23,11 +23,11 @@ class SpawnCarExample : public Plugin<SpawnCarExample>
         {
             int index;
             auto mdl = CModelInfo::GetModelInfo(rage::atStringHash("admiral"), &index);
-            CStreaming::ScriptRequestModel(rage::atStringHash("admiral"));
-            CStreaming::LoadAllRequestedModels(0);
-            CMatrix mat = *FindPlayerPed()->m_pMatrix;
-            mat.pos.x += 2;
-            CVehicle* veh = VehicleFactory->CreateVehicle(index, RANDOM_VEHICLE, &mat, 1);
+            Scripting::REQUEST_MODEL(rage::atStringHash("admiral"));
+            CStreaming::LoadAllRequestedObjects(0);
+            rage::Matrix34 mtx = *CWorld::FindPlayerPed()->m_TransformMatrix;
+            mtx.d.x += 2;
+            CVehicle* veh = VehicleFactory->CreateVehicle(index, RANDOM_VEHICLE, &mtx, 1);
             CWorld::Add(veh, 0);
         }
     }

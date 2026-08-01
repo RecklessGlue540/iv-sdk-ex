@@ -1,11 +1,13 @@
 #include "Plugin.h"
 #include "GameEvents.h"
 #include "Scripting/Scripting.h"
-#include "CPool.h"
-#include "CPools.h"
-#include "CModelInfo.h"
-#include "phConstrainedCollider.h"
-#include "rage.h"
+#include "core/templates/Pool.h"
+#include "core/Pools.h"
+#include "core/modelinfo/ModelInfo.h"
+#include "core/modelinfo/VehicleModelInfo.h"
+#include "rage/base/physics/ConstrainedCollider.h"
+#include "rage/base/StringHash.h"
+#include "core/vehicles/Vehicle.h"
 
 class PoolsExample : public Plugin<PoolsExample>
 {
@@ -20,7 +22,7 @@ public:
     static void PoolExample1()
     {
         auto pool = CPools::ms_pPedPool;
-        for(uint32_t i = 0; i < pool->m_nCount; i++)
+        for(uint32_t i = 0; i < pool->m_Count; i++)
         {
             if(auto ped = pool->Get(i))
             {
@@ -38,15 +40,15 @@ public:
         auto mdlinfo = (CVehicleModelInfo*)CModelInfo::GetModelInfo(rage::atStringHash("rom"), &index);
 
         auto pool = CPools::ms_pVehiclePool;
-        for(uint32_t i = 0; i < pool->m_nCount; i++)
+        for(uint32_t i = 0; i < pool->m_Count; i++)
         {
             if(auto veh = pool->Get(i))
             {
-                if(veh->m_nModelIndex == index)
+                if(veh->m_ModelIndex == index)
                 {
-                    if(auto collider = veh->GetConstrainedCollider())
+                    if(auto collider = veh->GetCollider())
                     {
-                        collider->m_pUnkParameters->m_pParams2->m_vVelocity.z += 1;
+                        collider->m_UnkParameters->m_Params2->m_Velocity.z += 1;
                     }
                 }
             }

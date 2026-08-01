@@ -1,7 +1,7 @@
 #define WIN32_LEAN_AND_MEAN
 
 #include "PatternScanner.h"
-#include "Hooking.Patterns/Hooking.Patterns.h"
+#include "deps/Hooking.Patterns/Hooking.Patterns.h"
 
 #include <windows.h>
 #include <fstream>
@@ -79,6 +79,9 @@ namespace IVSDKEx
     {
         std::string line;
         std::string section;
+        std::stringstream errors;
+        uint32_t numErrors = 0;
+
         while(std::getline(file, line))
         {
             size_t start = line.find_first_not_of(" \t\r\n");
@@ -180,14 +183,23 @@ namespace IVSDKEx
                             }
                         }
 
-                        if(!foundMatches)
+                        if(!foundMatches && numErrors < 10)
                         {
-                            MessageBoxA(nullptr, std::string("Pattern for section \"").append(section).append("\" and key \"").append(key).append("\" did not match any address in the game.\nGame version: ").append(sGameVersionStr).c_str(), "IVSDKEx", MB_ICONERROR);
-                            std::abort();
+                            errors << section << ", " << key << '\n';
+                            numErrors++;
                         }
                     }
                 }
             }
+        }
+
+        if(numErrors != 0)
+        {
+            std::string errorsStr = "No matches were found for the following pattern section key pairs:\n";
+            errorsStr.append(errors.str());
+            errorsStr.append("\nGame Version: ").append(sGameVersionStr);
+            MessageBoxA(nullptr, errorsStr.c_str(), "IVSDKEx", MB_ICONERROR);
+            std::abort();
         }
     }
 

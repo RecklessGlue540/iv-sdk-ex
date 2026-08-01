@@ -1,19 +1,19 @@
 // native calling code by aru, slightly modified to fit
 
 #include "../Common.h"
-#include "../CVector.h"
-#include "../CQuaternion.h"
-#include "../CTheScripts.h"
+#include "../rage/base/vector/Vector3.h"
+#include "../rage/base/vector/Vector4.h"
+#include "../rage/script/Thread.h"
 
 class IVNativeCallContext
 {
 public:
-    void* m_pReturn;						// 00-04
-    unsigned int m_nArgCount;				// 04-08
-    void* m_pArgs;							// 08-0C
-    unsigned int m_nDataCount;				// 0C-10
-    CVector* m_pOriginalData[4];			// 10-20
-    CQuaternion m_TemporaryData[4];			// 20-60
+    void* m_pReturn;
+    unsigned int m_nArgCount;
+    void* m_pArgs;
+    unsigned int m_nDataCount;
+    rage::Vector4* m_pOriginalData[4];
+    rage::Vector4 m_TemporaryData[4];
 };
 VALIDATE_OFFSET(IVNativeCallContext, m_pOriginalData, 0x10);
 VALIDATE_OFFSET(IVNativeCallContext, m_TemporaryData, 0x20);
@@ -78,8 +78,8 @@ public:
         while (m_nDataCount > 0)
         {
             m_nDataCount--;
-            CVector* pVec3 = m_pOriginalData[m_nDataCount];
-            CQuaternion* pVec4 = &m_TemporaryData[m_nDataCount];
+            rage::Vector4* pVec3 = m_pOriginalData[m_nDataCount];
+            rage::Vector4* pVec4 = &m_TemporaryData[m_nDataCount];
             pVec3->x = pVec4->x;
             pVec3->y = pVec4->y;
             pVec3->z = pVec4->z;
@@ -123,7 +123,7 @@ private:
 
     static bool Invoke(unsigned int uiHash, IVNativeCallContext* pNativeContext)
     {
-        auto NativeFunc = (NativeCall)CTheScripts::FindNativeAddress(uiHash);
+        auto NativeFunc = (NativeCall)rage::scrThread::LookupCommandFunction(uiHash);
         if (NativeFunc != NULL)
         {
             NativeFunc(pNativeContext);

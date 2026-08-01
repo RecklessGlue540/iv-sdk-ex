@@ -1,8 +1,8 @@
 #include "Plugin.h"
 #include "GameEvents.h"
 #include "PatternScanner.h"
-#include "injector/injector.hpp"
-#include "CTheScripts.h"
+#include "deps/injector/injector.hpp"
+#include "rage/script/Thread.h"
 
 #include <vector>
 
@@ -22,15 +22,15 @@ namespace IVSDKEx
 
             void Hook()
             {
-                auto bak = CTheScripts::m_pCurrentThread;
-                CTheScripts::m_pCurrentThread = (uint32_t)sThreadDummy;
+                auto bak = rage::scrThread::sm_CurrentThread;
+                rage::scrThread::sm_CurrentThread = (uint32_t)sThreadDummy;
 
                 for(auto& function : sFunctions)
                 {
                     function();
                 }
 
-                CTheScripts::m_pCurrentThread = bak;
+                rage::scrThread::sm_CurrentThread = bak;
             }
 
             void Register(std::function<void()> function)
@@ -88,15 +88,15 @@ namespace IVSDKEx
 
             void Hook()
             {
-                auto bak = CTheScripts::m_pCurrentThread;
-                CTheScripts::m_pCurrentThread = (uint32_t)sThreadDummy;
+                auto bak = rage::scrThread::sm_CurrentThread;
+                rage::scrThread::sm_CurrentThread = (uint32_t)sThreadDummy;
 
                 for(auto& function : sFunctions)
                 {
                     function();
                 }
 
-                CTheScripts::m_pCurrentThread = bak;
+                rage::scrThread::sm_CurrentThread = bak;
 
                 sOriginal();
             }

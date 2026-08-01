@@ -1,12 +1,12 @@
 #include "Plugin.h"
 #include "GameEvents.h"
-#include "CStreaming.h"
 #include "Scripting/Scripting.h"
-#include "CModelInfo.h"
-#include "CPlayerInfo.h"
-#include "CWorld.h"
-#include "CPedFactoryNY.h"
-#include "rage.h"
+#include "core/streaming/Streaming.h"
+#include "core/modelinfo/ModelInfo.h"
+#include "core/peds/PlayerInfo.h"
+#include "core/peds/PedFactory.h"
+#include "core/scene/World.h"
+#include "rage/base/StringHash.h"
 
 class SpawnPedExample : public Plugin<SpawnPedExample>
 {
@@ -23,12 +23,12 @@ public:
         {
             int index;
             auto mdl = CModelInfo::GetModelInfo(rage::atStringHash("m_y_multiplayer"), &index);
-            CStreaming::ScriptRequestModel(rage::atStringHash("m_y_multiplayer"));
-            CStreaming::LoadAllRequestedModels(0);
-            tSpawnData data = {0, 0};
-            CMatrix mat = *FindPlayerPed()->m_pMatrix;
-            mat.pos.x += 2;
-            CPed* ped = PedFactory->CreatePed(&data, index, &mat, 1, 1);
+            Scripting::REQUEST_MODEL(rage::atStringHash("m_y_multiplayer"));
+            CStreaming::LoadAllRequestedObjects(0);
+            CControlledByInfo data = { .m_IsControlledByNetwork = false, .m_IsPlayer = false};
+            rage::Matrix34 mtx = *CWorld::FindPlayerPed()->m_TransformMatrix;
+            mtx.d.x += 2;
+            CPed* ped = PedFactory->CreatePed(&data, index, &mtx, 1, 1);
             CWorld::Add(ped, 0);
         }
     }

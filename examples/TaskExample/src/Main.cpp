@@ -1,10 +1,12 @@
 #include "Plugin.h"
 #include "GameEvents.h"
 #include "Scripting/Scripting.h"
-#include "CTaskComplexWander.h"
-#include "CTaskComplexDie.h"
-#include "CPools.h"
-#include "CPlayerInfo.h"
+#include "core/task/TaskGoTo.h"
+#include "core/task/movement/TaskDamageDeath.h"
+#include "core/Pools.h"
+#include "core/peds/PlayerInfo.h"
+#include "core/script/Script.h"
+#include "core/scene/World.h"
 
 class TaskExample : public Plugin<TaskExample>
 {
@@ -22,8 +24,8 @@ public:
             if(task)
             {
                 // this needs to be set otherwise GivePedScriptedTask will attempt to read a nullptr
-                CTheScripts::m_pCurrentThread = (uint32_t)&msThreadDummy;
-                CTheScripts::GivePedScriptedTask(CPools::ms_pPedPool->GetIndex(FindPlayerPed()), task, 26);
+                rage::scrThread::sm_CurrentThread = (uint32_t)&msThreadDummy;
+                CTheScripts::GivePedScriptedTask(CPools::ms_pPedPool->GetIndex(CWorld::FindPlayerPed()), task, 26);
             }
         }
 
@@ -33,12 +35,11 @@ public:
             if(task)
             {
                 // this needs to be set otherwise GivePedScriptedTask will attempt to read a nullptr
-                CTheScripts::m_pCurrentThread = (uint32_t)&msThreadDummy;
-
+                rage::scrThread::sm_CurrentThread = (uint32_t)&msThreadDummy;
                 // TASK_DIE does this but it's not required
                 //FindPlayerPed()->SetHealth(0.0, 0);
 
-                CTheScripts::GivePedScriptedTask(CPools::ms_pPedPool->GetIndex(FindPlayerPed()), task, 5);
+                CTheScripts::GivePedScriptedTask(CPools::ms_pPedPool->GetIndex(CWorld::FindPlayerPed()), task, 5);
             }
         }
     }

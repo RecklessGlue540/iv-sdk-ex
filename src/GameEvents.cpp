@@ -128,12 +128,12 @@ namespace IVSDKEx
             }
         }
 
-        namespace ProcessPad
+        namespace UpdateControl
         {
-            void(__thiscall* sOriginal)(CPad*);
-            std::vector<std::function<void(CPad*)>> sFunctions;
+            void(__thiscall* sOriginal)(CControl*);
+            std::vector<std::function<void(CControl*)>> sFunctions;
 
-            void __fastcall Hook(CPad* pThis, void* edx)
+            void __fastcall Hook(CControl* pThis, void* edx)
             {
                 sOriginal(pThis);
 
@@ -143,7 +143,7 @@ namespace IVSDKEx
                 }
             }
 
-            void Register(std::function<void(CPad*)> function)
+            void Register(std::function<void(CControl*)> function)
             {
                 sFunctions.emplace_back(function);
             }
@@ -235,8 +235,8 @@ namespace IVSDKEx
                 addr = PatternScanner::Get("Events", "MountDevice");
                 MountDevice::sOriginal = injector::MakeCALL(addr, MountDevice::Hook).get();
 
-                addr = PatternScanner::Get("Events", "ProcessPad");
-                ProcessPad::sOriginal = injector::MakeCALL(addr, ProcessPad::Hook).get();
+                addr = PatternScanner::Get("Events", "UpdateControl");
+                UpdateControl::sOriginal = injector::MakeCALL(addr, UpdateControl::Hook).get();
 
                 addr = PatternScanner::Get("Events", "ProcessAutomobileControl");
                 ProcessAutomobileControl::sOriginal = injector::MakeCALL(addr, ProcessAutomobileControl::Hook).get();

@@ -2,7 +2,7 @@
 
 #include <functional>
 
-class CPad;
+class CControl;
 class CCam;
 class CVehicle;
 
@@ -40,10 +40,10 @@ namespace IVSDKEx
             void Register(std::function<void()> function);
         };
 
-        // Runs once at the beginning of every frame for each pad. Use to override pad controls.
-        namespace ProcessPad
+        // Runs once at the beginning of every frame for each pad. Use to override controls.
+        namespace UpdateControl
         {
-            void Register(std::function<void(CPad*)> function);
+            void Register(std::function<void(CControl*)> function);
         };
 
         // Runs after CAutomobile::ProcessControl. Use to Override vehicle data like steer & pedals.

@@ -9,31 +9,32 @@ class CVehicleModelInfo;
 class CModelInfo
 {
 public:
-    static __forceinline void Init()
-    {
-        return ms_pInit();
-    }
-
     static __forceinline CBaseModelInfo* GetModelInfo(u32 hashKey, int* index)
     {
         return ms_pGetModelInfo(hashKey, index);
     }
 
-    static __forceinline CPedModelInfo* AddPedModel(char* modelName)
+    static __forceinline CPedModelInfo* AddPedModel(const char* modelName)
     {
         return ms_pAddPedModel(modelName);
     }
 
-    static __forceinline CVehicleModelInfo* AddVehicleModel(char* modelName)
+    static __forceinline CVehicleModelInfo* AddVehicleModel(const char* modelName)
     {
         return ms_pAddVehicleModel(modelName);
     }
 
-    static __forceinline CBaseModelInfo* AddBaseModel(char* modelName)
+    static __forceinline CBaseModelInfo* AddBaseModel(const char* modelName)
     {
         return ms_pAddBaseModel(modelName);
     }
 
+    /*
+    static __forceinline void Init()
+    {
+        return ms_pInit();
+    }
+    */
 public:
     static inline CBaseModelInfo** ms_modelInfoPtrs = *(CBaseModelInfo***)IVSDKEx::PatternScanner::Get("CModelInfo", "ms_modelInfoPtrs", 3); // ms_modelInfoPtrs[31000]
 

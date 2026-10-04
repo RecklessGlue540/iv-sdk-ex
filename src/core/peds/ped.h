@@ -25,11 +25,6 @@ public:
 class CPed : public CPhysical
 {
 public:
-    __forceinline void ProcessWeaponSwitch()
-    {
-        ms_pProcessWeaponSwitch(this);
-    }
-
     __forceinline CControl* GetPlayerControls()
     {
         return ms_pGetPlayerControls(this);
@@ -48,11 +43,6 @@ public:
     __forceinline void AddHealth(float health)
     {
         ((void(__thiscall*)(CPed*, float))(*(void***)this)[62])(this, health);
-    }
-
-    __forceinline void ProcessHeading()
-    {
-        ms_pProcessHeading(this);
     }
 
     __forceinline CPedWeaponMgr& GetWeaponMgr()
@@ -125,6 +115,17 @@ public:
         FIXUP_OFFSET(CPlayerGfxData*, m_PlayerGfxData, ms_VersionOffset);
     }
 
+    /*
+    __forceinline void ProcessWeaponSwitch()
+    {
+        ms_pProcessWeaponSwitch(this);
+    }
+
+    __forceinline void ProcessHeading()
+    {
+        ms_pProcessHeading(this);
+    }
+    */
 public:
     u8 m_Dead;
     u8 m_Injured;
@@ -193,10 +194,10 @@ private:
 
 private:
     static inline u32 ms_VersionOffset  = IVSDKEx::GetGameVersion() > 1080 ? -0x10 : 0;
-    static inline auto ms_pProcessWeaponSwitch = (void(__thiscall*)(CPed*))IVSDKEx::PatternScanner::Get("CPed", "ProcessWeaponSwitch");
+    //static inline auto ms_pProcessWeaponSwitch = (void(__thiscall*)(CPed*))IVSDKEx::PatternScanner::Get("CPed", "ProcessWeaponSwitch");
+    //static inline auto ms_pProcessHeading      = (void(__thiscall*)(CPed*))IVSDKEx::PatternScanner::Get("CPed", "ProcessHeading");
     static inline auto ms_pGetPlayerControls    = (CControl*(__thiscall*)(CPed*))IVSDKEx::PatternScanner::Get("CPed", "GetPlayerControls");
     static inline auto ms_pGetVehicle          = (CVehicle*(__thiscall*)(CPed*))IVSDKEx::PatternScanner::Get("CPed", "GetVehicle");
-    static inline auto ms_pProcessHeading      = (void(__thiscall*)(CPed*))IVSDKEx::PatternScanner::Get("CPed", "ProcessHeading");
 };
 VALIDATE_SIZE(CPed, 0xF00);
 VALIDATE_OFFSET(CPed, m_ClimbAnimRate, 0x278);

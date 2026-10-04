@@ -35,7 +35,7 @@ public:
     {
         return ms_pUndoBuildingSwaps();
     }
-
+    /*
     static __forceinline void Save()
     {
         return ms_pSave();
@@ -45,7 +45,7 @@ public:
     {
         return ms_pLoad();
     }
-
+    */
 public:
     static inline auto BuildingSwapArray = *(building_swap_struct**)IVSDKEx::PatternScanner::Get("CTheScripts", "BuildingSwapArray", 3); // BuildingSwapArray[25]
 
@@ -54,6 +54,6 @@ private:
     static inline auto ms_pGivePedScriptedTask    = (void(__cdecl*)(u32, CTask*, u32))IVSDKEx::PatternScanner::Get("CTheScripts", "GivePedScriptedTask");
     static inline auto ms_pAddToBuildingSwapArray = (void(__cdecl*)(CBuilding*, u32, u32))IVSDKEx::PatternScanner::Get("CTheScripts", "AddToBuildingSwapArray");
     static inline auto ms_pUndoBuildingSwaps      = (void(__cdecl*)())IVSDKEx::PatternScanner::Get("CTheScripts", "UndoBuildingSwaps");
-    static inline auto ms_pSave                   = (void(__cdecl*)())IVSDKEx::PatternScanner::Get("CTheScripts", "Save");
-    static inline auto ms_pLoad                   = (void(__cdecl*)())IVSDKEx::PatternScanner::Get("CTheScripts", "Load");
+    //static inline auto ms_pSave                   = (void(__cdecl*)())IVSDKEx::PatternScanner::Get("CTheScripts", "Save");
+    //static inline auto ms_pLoad                   = (void(__cdecl*)())IVSDKEx::PatternScanner::Get("CTheScripts", "Load");
 };

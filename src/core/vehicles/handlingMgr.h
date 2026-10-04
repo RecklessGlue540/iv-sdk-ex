@@ -192,7 +192,7 @@ VALIDATE_OFFSET(CHandlingData, m_BoatHandling, 0x100);
 class CHandlingDataMgr
 {
 public:
-    static __forceinline void LoadHandlingData(char* path)
+    static __forceinline void LoadHandlingData(const char* path)
     {
         ms_pLoadHandlingData(path);
     }
@@ -202,7 +202,7 @@ public:
         return &ms_aHandlingData[index];
     }
 
-    static __forceinline int GetHandlingId(char* handlingName)
+    static __forceinline int GetHandlingId(const char* handlingName)
     {
         return ms_pGetHandlingId(handlingName);
     }
@@ -215,6 +215,6 @@ public:
 
 private:
     static inline auto ms_pInitialise       = (void(__cdecl*)())IVSDKEx::PatternScanner::Get("CHandlingDataMgr", "Initialise");
-    static inline auto ms_pLoadHandlingData = (void(__cdecl*)(char*))IVSDKEx::PatternScanner::Get("CHandlingDataMgr", "LoadHandlingData");
-    static inline auto ms_pGetHandlingId    = (int(__cdecl*)(char*))IVSDKEx::PatternScanner::Get("CHandlingDataMgr", "GetHandlingId");
+    static inline auto ms_pLoadHandlingData = (void(__cdecl*)(const char*))IVSDKEx::PatternScanner::Get("CHandlingDataMgr", "LoadHandlingData");
+    static inline auto ms_pGetHandlingId    = (int(__cdecl*)(const char*))IVSDKEx::PatternScanner::Get("CHandlingDataMgr", "GetHandlingId");
 };

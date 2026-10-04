@@ -16,12 +16,12 @@ namespace rage
     class fiDevice
     {
     public:
-        __forceinline u32 SetPath(char* path, bool absolute)
+        __forceinline u32 SetPath(const char* path, bool absolute)
         {
             return ms_pSetPath(this, path, absolute);
         }
 
-        __forceinline u32 SetMountPath(char* path)
+        __forceinline u32 SetMountPath(const char* path)
         {
             return ms_pSetMountPath(this, path);
         }
@@ -37,7 +37,7 @@ namespace rage
             ((void(__thiscall*)(fiDevice*))(vft[12]))(this);
         }
 
-        static __forceinline bool Mount(char* path, fiDeviceLocal* device, bool a3)
+        static __forceinline bool Mount(const char* path, fiDeviceLocal* device, bool a3)
         {
             return ms_pMount(path, device, a3);
         }

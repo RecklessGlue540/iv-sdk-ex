@@ -12,12 +12,12 @@ namespace rage
             ms_pCtor(this);
         }
 
-        __forceinline bool OpenPackfile(char* path, char a2, char a3, int a4)
+        __forceinline bool OpenPackfile(const char* path, char a2, char a3, int a4)
         {
             return ms_pOpenPackfile(this, path, a2, a3, a4);
         }
 
-        __forceinline bool Mount(char* mountPoint)
+        __forceinline bool Mount(const char* mountPoint)
         {
             return ms_pMount(this, mountPoint);
         }

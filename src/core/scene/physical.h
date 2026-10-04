@@ -19,16 +19,16 @@ public:
         return ((rage::Vector3*(__thiscall*)(CPhysical*, rage::Vector3*))(*(void***)this)[59])(this, v);
     }
 
-    __forceinline bool UpdatePossiblyTouchesWaterFlag()
-    {
-        return ((char(__thiscall*)(CPhysical*))(*(void***)this)[71])(this);
-    }
-
     __forceinline float GetHealth()
     {
         return ((float(__thiscall*)(CPhysical*))(*(void***)this)[63])(this);
     }
-
+    /*
+    __forceinline bool UpdatePossiblyTouchesWaterFlag()
+    {
+        return ((char(__thiscall*)(CPhysical*))(*(void***)this)[71])(this);
+    }
+    */
 public:
     u8 gap_110[0x8];
     struct

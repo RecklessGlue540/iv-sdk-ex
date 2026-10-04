@@ -7,8 +7,8 @@
 class CBoundBox
 {
 public:
-    rage::Vector4 mMin;
-    rage::Vector4 mMax;
+    rage::Vector4 m_Max;
+    rage::Vector4 m_Min;
 }; 
 
 
@@ -34,6 +34,7 @@ VALIDATE_OFFSET(CStuntJump, m_Passed, 0x54);
 class CStuntJumpManager
 {
 public:
+    /*
     static __forceinline bool Save()
     {
         return ms_pSave();
@@ -43,13 +44,13 @@ public:
     {
         return ms_pLoad();
     }
-
+    */
 public:
     static inline auto& m_bActive = **(bool**)IVSDKEx::PatternScanner::Get("CStuntJumpManager", "m_bActive", 2);
     static inline auto& m_iNumCompleted = **(u32**)IVSDKEx::PatternScanner::Get("CStuntJumpManager", "m_iNumCompleted", 1);
     static inline auto& m_iNumJumps = **(u32**)IVSDKEx::PatternScanner::Get("CStuntJumpManager", "m_iNumJumps");
 
 private:
-    static inline auto ms_pSave = (int(__cdecl*)())IVSDKEx::PatternScanner::Get("CStuntJumpManager", "Save");
-    static inline auto ms_pLoad = (int(__cdecl*)())IVSDKEx::PatternScanner::Get("CStuntJumpManager", "Load");
+    //static inline auto ms_pSave = (int(__cdecl*)())IVSDKEx::PatternScanner::Get("CStuntJumpManager", "Save");
+    //static inline auto ms_pLoad = (int(__cdecl*)())IVSDKEx::PatternScanner::Get("CStuntJumpManager", "Load");
 };

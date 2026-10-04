@@ -33,20 +33,21 @@ public:
     VALIDATE_OFFSET(sAnimAssociation, AnimDesc, 0x44);
 
 public:
-    static __forceinline void InitMap()
-    {
-        ms_pInitMap();
-    }
-
     static __forceinline void AddAnimAssoc(u32 index, const char* name, const char* dictionaryName, u32 count, const char** animNames, AnimDescriptor* animDescs, u32 a7, u32 a8, u32 a9, bool setStreamingIndex)
     {
         ms_pAddAnimAssoc(index, name, dictionaryName, count, animNames, animDescs, a7, a8, a9, setStreamingIndex);
     }
 
+    /*
+    static __forceinline void InitMap()
+    {
+        ms_pInitMap();
+    }
+    */
 public:
     static inline auto& ms_aAnimAssociations = **(rage::atArray<sAnimAssociation>**)IVSDKEx::PatternScanner::Get("CAnimAssociations", "AnimAssociations", 2);
 
 private:
-    static inline auto ms_pInitMap = (void(__cdecl*)())IVSDKEx::PatternScanner::Get("CAnimAssociations", "InitMap");
+    //static inline auto ms_pInitMap = (void(__cdecl*)())IVSDKEx::PatternScanner::Get("CAnimAssociations", "InitMap");
     static inline auto ms_pAddAnimAssoc = (void(__stdcall*)(u32, const char*, const char*, u32, const char**, AnimDescriptor*, u32, u32, u32, bool))IVSDKEx::PatternScanner::Get("CAnimAssociations", "AddAnimAssoc");
 };

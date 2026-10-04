@@ -21,6 +21,7 @@ VALIDATE_SIZE(CGangInfo, 0x14);
 class CGangs
 {
 public:
+    /*
     static __forceinline bool Save()
     {
         return ms_pSave();
@@ -30,11 +31,11 @@ public:
     {
         return ms_pLoad();
     }
-
+    */
 public:
     static inline auto Gang = *(CGangInfo**)IVSDKEx::PatternScanner::Get("CGangs", "Gang", 3); // Gang[12]
 
 private:
-    static inline auto ms_pSave = (int(__cdecl*)())IVSDKEx::PatternScanner::Get("CGangs", "Save");
-    static inline auto ms_pLoad = (int(__cdecl*)())IVSDKEx::PatternScanner::Get("CGangs", "Load");
+    //static inline auto ms_pSave = (int(__cdecl*)())IVSDKEx::PatternScanner::Get("CGangs", "Save");
+    //static inline auto ms_pLoad = (int(__cdecl*)())IVSDKEx::PatternScanner::Get("CGangs", "Load");
 };

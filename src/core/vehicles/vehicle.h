@@ -7,6 +7,7 @@ class phInstGta;
 class CCarDoor;
 class CWheel;
 class CPed;
+class CHandlingData;
 
 enum eVehicleCreatedBy
 {
@@ -20,8 +21,6 @@ enum eHierarchyId : s32
 {
     // TODO: eHierarchyId
 };
-
-struct tHandlingData;
 
 class CVehicle : public CPhysical
 {
@@ -45,14 +44,9 @@ public:
             return shaderEffect->m_Livery;
     }
 
-    __forceinline void ProcessDirtLevel()
+    __forceinline u8 GetVehicleLightsStatus()
     {
-        ms_pProcessDirtLevel(this);
-    }
-
-    __forceinline void GetVehicleLightsStatus()
-    {
-        ms_pGetVehicleLightsStatus(this);
+        return ms_pGetVehicleLightsStatus(this);
     }
 
     // returns VehicleStruct part enum
@@ -65,17 +59,7 @@ public:
         else
             return eHierarchyId(1);
     }
-
-    __forceinline void ProcessRespotCounter(float delta)
-    {
-        ms_pProcessRespot(this, delta);
-    }
-
-    __forceinline void ProcessPlayerStabilityControls(void* a1)
-    {
-        ms_pProcessAirControl(this, a1);
-    }
-
+    
     __forceinline bool IsDriver(CPed* ped)
     {
         return ped && m_Driver == ped;
@@ -106,9 +90,9 @@ public:
         FIXUP_OFFSET(phInstGta*&, m_VehicleFragInst, ms_VersionOffset);
     }
 
-    __forceinline tHandlingData*& GetHandling()
+    __forceinline CHandlingData*& GetHandling()
     {
-        FIXUP_OFFSET(tHandlingData*&, m_Handling, ms_VersionOffset);
+        FIXUP_OFFSET(CHandlingData*&, m_Handling, ms_VersionOffset);
     }
 
     __forceinline auto& GetHandlingFlags()
@@ -389,7 +373,7 @@ private:
     float m_EngineRPM;
     u8 gap_68C[0x788];
     phInstGta* m_VehicleFragInst;
-    tHandlingData* m_Handling;
+    CHandlingData* m_Handling;
     struct
     {
         u32 m_SmoothCompresn   : 1;
@@ -704,12 +688,28 @@ private:
     u8 gap_1F40[0x190];
     //0x260->0xB03 - gps voice (byte ptr, 0-4)
 
+    /*
+    __forceinline void ProcessDirtLevel()
+    {
+        ms_pProcessDirtLevel(this);
+    }
+
+    __forceinline void ProcessRespotCounter(float delta)
+    {
+        ms_pProcessRespot(this, delta);
+    }
+
+    __forceinline void ProcessPlayerStabilityControls(void* a1)
+    {
+        ms_pProcessAirControl(this, a1);
+    }
+    */
 private:
     static inline u32 ms_VersionOffset = IVSDKEx::GetGameVersion() > 1080 ? -0x50 : 0;
-    static inline auto ms_pProcessDirtLevel              = (void(__thiscall*)(CVehicle*))(IVSDKEx::PatternScanner::Get("CVehicle", "ProcessDirtLevel"));
-    static inline auto ms_pGetVehicleLightsStatus = (void(__thiscall*)(CVehicle*))(IVSDKEx::PatternScanner::Get("CVehicle", "GetVehicleLightsStatus"));
-    static inline auto ms_pProcessRespot          = (void(__thiscall*)(CVehicle*, float))(IVSDKEx::PatternScanner::Get("CVehicle", "ProcessRespotCounter"));
-    static inline auto ms_pProcessAirControl      = (void(__thiscall*)(CVehicle*, void*))(IVSDKEx::PatternScanner::Get("CVehicle", "ProcessPlayerStabilityControls"));
+    //static inline auto ms_pProcessDirtLevel       = (void(__thiscall*)(CVehicle*))(IVSDKEx::PatternScanner::Get("CVehicle", "ProcessDirtLevel"));
+    static inline auto ms_pGetVehicleLightsStatus = (u8(__thiscall*)(CVehicle*))(IVSDKEx::PatternScanner::Get("CVehicle", "GetVehicleLightsStatus"));
+    //static inline auto ms_pProcessRespot          = (void(__thiscall*)(CVehicle*, float))(IVSDKEx::PatternScanner::Get("CVehicle", "ProcessRespotCounter"));
+    //static inline auto ms_pProcessAirControl      = (void(__thiscall*)(CVehicle*, void*))(IVSDKEx::PatternScanner::Get("CVehicle", "ProcessPlayerStabilityControls"));
     static inline auto ms_pGetNumContactWheels    = (u32(__thiscall*)(const CVehicle*))(IVSDKEx::PatternScanner::Get("CVehicle", "GetNumContactWheels"));
     static inline auto ms_pHeightAboveCeiling     = (float(__stdcall*)(float, s32))(IVSDKEx::PatternScanner::Get("CVehicle", "HeightAboveCeiling"));
     static inline auto ms_pUsesSiren              = (bool(__cdecl*)(u32))(IVSDKEx::PatternScanner::Get("CVehicle", "IsLawEnforcementCarModelIndex"));

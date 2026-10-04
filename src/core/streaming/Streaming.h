@@ -2,11 +2,6 @@
 
 #include "../../Common.h"
 
-namespace rage 
-{
-    class fiPackfile; 
-}
-
 class CStreaming
 {
 public:

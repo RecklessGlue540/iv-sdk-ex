@@ -29,9 +29,9 @@ namespace rage
     class grcTextureFactoryPC : public grcTextureFactory
     {
     public:
-        __forceinline grcTexturePC* CreateTexture(char* name, u32* a2 = nullptr)
+        __forceinline grcTexturePC* CreateTexture(const char* name, u32* a2 = nullptr)
         {
-            return ((grcTexturePC*(__stdcall*)(grcTextureFactoryPC*, char*, u32*))(*(void***)this)[3])(this, name, a2);
+            return ((grcTexturePC*(__stdcall*)(grcTextureFactoryPC*, const char*, u32*))(*(void***)this)[3])(this, name, a2);
         }
 
         static __forceinline rage::grcTexture* LookupTextureReference(const char* name)

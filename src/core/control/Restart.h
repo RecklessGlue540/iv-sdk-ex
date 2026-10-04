@@ -6,6 +6,7 @@
 class CRestart
 {
 public:
+    /*
     static __forceinline bool Save()
     {
         return ms_pSave();
@@ -15,7 +16,7 @@ public:
     {
         return ms_pLoad();
     }
-
+    */
 public:
     struct SaveHouseStruct
     {
@@ -54,6 +55,6 @@ public:
     static inline auto& ExtraPoliceStationRestartHeading = **(float**)IVSDKEx::PatternScanner::Get("CRestart", "ExtraPoliceStationRestartHeading");
     static inline auto& ExtraPoliceStationRestartWhenToUse = **(u32**)IVSDKEx::PatternScanner::Get("CRestart", "ExtraPoliceStationRestartWhenToUse", 3);
 
-    static inline auto ms_pSave = (int(__cdecl*)())IVSDKEx::PatternScanner::Get("CRestart", "Save");
-    static inline auto ms_pLoad = (int(__cdecl*)())IVSDKEx::PatternScanner::Get("CRestart", "Load");
+    //static inline auto ms_pSave = (int(__cdecl*)())IVSDKEx::PatternScanner::Get("CRestart", "Save");
+    //static inline auto ms_pLoad = (int(__cdecl*)())IVSDKEx::PatternScanner::Get("CRestart", "Load");
 };

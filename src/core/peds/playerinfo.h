@@ -9,13 +9,6 @@ class CVehicle;
 class CPlayerInfo
 {
 public:
-    /*
-    static __forceinline bool IsPlayerActive(int id)
-    {
-        return ms_pIsPlayerActive(id);
-    }
-    */
-
     // Slowly kills the player if they are outside the world's extents.
     __forceinline void WorkOutEnergyFromHunger()
     {
@@ -132,6 +125,12 @@ public:
         FIXUP_OFFSET(CVehicle*, m_OnlyEnterThisVehicle, ms_VersionOffset2);
     }
 
+    /*
+    static __forceinline bool IsPlayerActive(int id)
+    {
+        return ms_pIsPlayerActive(id);
+    }
+    */
 private:
     u8 gap_0[0x4C];
     char m_Name[20];

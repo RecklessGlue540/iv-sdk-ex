@@ -55,7 +55,7 @@ public:
         }
     }
 
-    __forceinline void SetFallbackAnimFile(char* group)
+    __forceinline void SetFallbackAnimFile(const char* group)
     {
         ms_pSetFallbackAnimFile(this, group);
     }
@@ -157,7 +157,7 @@ private:
     static inline auto ms_pSetFragTypeMassAndInertia     = (void(__thiscall*)(CVehicleModelInfo*, CHandlingData*, rage::Vector3*))IVSDKEx::PatternScanner::Get("CVehicleModelInfo", "SetFragTypeMassAndInertia");
     static inline auto ms_pGetMaximumNumberOfPassengers  = (int(__cdecl*)(int))IVSDKEx::PatternScanner::Get("CVehicleModelInfo", "GetMaximumNumberOfPassengers");
     //static inline auto ms_pChooseVehicleColour           = (void(__thiscall*)(CVehicleModelInfo*, u8*, u8*, u8*, u8*, int))IVSDKEx::PatternScanner::Get("CVehicleModelInfo", "ChooseVehicleColour");
-    static inline auto ms_pSetFallbackAnimFile         = (void(__thiscall*)(CVehicleModelInfo*, char* group))IVSDKEx::PatternScanner::Get("CVehicleModelInfo", "SetFallbackAnimFile");
+    static inline auto ms_pSetFallbackAnimFile           = (void(__thiscall*)(CVehicleModelInfo*, const char*))IVSDKEx::PatternScanner::Get("CVehicleModelInfo", "SetFallbackAnimFile");
 };
 VALIDATE_SIZE(CVehicleModelInfo, 0x3D0);
 VALIDATE_OFFSET(CVehicleModelInfo, m_HandlingId, 0x8C);

@@ -22,7 +22,7 @@ public:
         auto ped = CWorld::GetPlayerInfo(CWorld::MainPlayer)->GetPlayerPed();
         if(ped)
         {
-            auto control = ped->GetPlayerControls(); // can also use CPad::GetPad()
+            auto control = ped->GetPlayerControls();
             int value = control->m_Inputs[rage::INPUT_JUMP].m_Value;
             if(ped->m_PhysicsInst->m_RigidBodyIndex != -1 && ped->GetCollider())
             {

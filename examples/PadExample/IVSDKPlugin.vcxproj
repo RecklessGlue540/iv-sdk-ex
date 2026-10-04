@@ -47,7 +47,7 @@
     <OutDir Condition="'$(GTAIV_DIR)' != ''">$(GTAIV_DIR)\</OutDir>
     <OutDir Condition="'$(GTAIV_DIR)' == ''">$(SolutionDir)bin\$(Configuration)\</OutDir>
     <IntDir>$(SolutionDir)obj\$(Configuration)\</IntDir>
-    <IncludePath>../../src/;$(DXSDK_DIR)\Include;$(IncludePath)</IncludePath>
+    <IncludePath>../../include/;$(DXSDK_DIR)\Include;$(IncludePath)</IncludePath>
     <LibraryPath>$(DXSDK_DIR)\Lib\x86;$(LibraryPath)</LibraryPath>
     <TargetExt>.asi</TargetExt>
   </PropertyGroup>
@@ -55,7 +55,7 @@
     <OutDir Condition="'$(GTAIV_DIR)' != ''">$(GTAIV_DIR)\</OutDir>
     <OutDir Condition="'$(GTAIV_DIR)' == ''">$(SolutionDir)bin\$(Configuration)\</OutDir>
     <IntDir>$(SolutionDir)obj\$(Configuration)\</IntDir>
-    <IncludePath>../../src/;$(DXSDK_DIR)\Include;$(IncludePath)</IncludePath>
+    <IncludePath>../../include/;$(DXSDK_DIR)\Include;$(IncludePath)</IncludePath>
     <LibraryPath>$(DXSDK_DIR)\Lib\x86;$(LibraryPath)</LibraryPath>
     <TargetExt>.asi</TargetExt>
   </PropertyGroup>
@@ -98,7 +98,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="src\Main.cpp" />
-    <ClCompile Include="..\..\src\**\*.cpp" />
+    <ClCompile Include="..\..\include\**\*.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

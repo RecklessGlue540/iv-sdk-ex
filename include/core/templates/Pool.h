@@ -95,7 +95,8 @@ public:
         if(!IsFree(slot))
         {
             T* entry = (T*)&m_Objects[m_EntrySize * slot];
-            return ++entry->m_RefCount;
+            SetReference(slot, (m_Flags[slot] & POOL_FLAG_REFERENCEMASK) + 1);
+            return m_Flags[slot] & POOL_FLAG_REFERENCEMASK;
         }
 
         return 0;

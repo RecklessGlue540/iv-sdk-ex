@@ -341,6 +341,8 @@ public:
     u8 m_TertiaryColor2;
     u8 m_QuaternaryColor2;
 
+    static inline auto& _ms_pPool = **(CPool<CVehicle>***)IVSDKEx::PatternScanner::Get("CVehicle", "_ms_pPool", 2);
+
 private:
     /*
     gap_2B1[3] float

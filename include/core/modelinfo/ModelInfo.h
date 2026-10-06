@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../../Common.h"
+#include "../templates/StaticStore.h"
 
 class CBaseModelInfo;
 class CPedModelInfo;
@@ -37,6 +37,8 @@ public:
     */
 public:
     static inline CBaseModelInfo** ms_modelInfoPtrs = *(CBaseModelInfo***)IVSDKEx::PatternScanner::Get("CModelInfo", "ms_modelInfoPtrs", 3); // ms_modelInfoPtrs[31000]
+    static inline CStaticStore<CVehicleModelInfo>& ms_VehicleModelStore = **(CStaticStore<CVehicleModelInfo>**)IVSDKEx::PatternScanner::Get("CModelInfo", "ms_VehicleModelStore");
+    static inline CStaticStore<CPedModelInfo>&     ms_PedModelStore = **(CStaticStore<CPedModelInfo>**)IVSDKEx::PatternScanner::Get("CModelInfo", "ms_PedModelStore");
 
 private:
     static inline auto ms_pGetModelInfo    = (CBaseModelInfo*(__cdecl*)(u32, int*))IVSDKEx::PatternScanner::Get("CModelInfo", "GetModelInfo");

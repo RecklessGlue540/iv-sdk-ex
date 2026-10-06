@@ -1,6 +1,7 @@
 #pragma once
 
 #include "../scene/Physical.h"
+#include "../templates/Pool.h"
 
 class CWeapon; // TODO: CWeapon
 
@@ -34,6 +35,8 @@ public:
     s32 field_288;
     s32 field_28C;
     u8 gap_290[0x90];
+
+    static inline auto& _ms_pPool = **(CPool<CObject>***)IVSDKEx::PatternScanner::Get("CObject", "_ms_pPool", 2);
 };
 VALIDATE_SIZE(CObject, 0x320);
 VALIDATE_OFFSET(CObject, m_Scale, 0x250);

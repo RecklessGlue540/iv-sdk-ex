@@ -3,6 +3,7 @@
 #include "PedVariationMgr.h"
 #include "PedProps.h"
 #include "PedDamageMap.h"
+#include "../templates/Pool.h"
 
 class CPedBase
 {
@@ -38,6 +39,8 @@ public:
     u8 field_17C;
     float field_180;
     u8 gap_184[0x9];
+
+    static inline auto& _ms_pPool = **(CPool<CPedBase>***)IVSDKEx::PatternScanner::Get("CPedBase", "_ms_pPool", 2);
 
     static inline float& ms_lodThreshold = **(float**)IVSDKEx::PatternScanner::Get("CPedBase", "ms_lodThreshold", 2);
     static inline float& ms_inCarLodThreshold = **(float**)IVSDKEx::PatternScanner::Get("CPedBase", "ms_inCarLodThreshold", 2);

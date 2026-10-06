@@ -2,6 +2,7 @@
 
 #include "BaseModelInfo.h"
 #include "../renderer/Color.h"
+#include "../templates/Pool.h"
 #include "../../rage/base/Vector/Vector3.h"
 
 class CHandlingData;
@@ -22,6 +23,8 @@ class CVehicleStructure
 public:
     u32 m_Bones[102];
     u8 gap_198[0x74];
+
+    static inline auto& _ms_pPool = **(CPool<CVehicleStructure>***)IVSDKEx::PatternScanner::Get("CVehicleStructure", "_ms_pPool", 2);
 };
 VALIDATE_SIZE(CVehicleStructure, 0x20C);
 

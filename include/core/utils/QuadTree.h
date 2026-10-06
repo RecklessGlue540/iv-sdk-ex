@@ -1,17 +1,13 @@
 #pragma once
 
 #include "../../Common.h"
+#include "../templates/Pool.h"
 #include "../../rage/base/Rect.h"
 #include "../../rage/base/Vector/Vector2.h"
 
 class CQuadTreeNode
 {
 public:
-    CRect m_Rect;
-    u32* m_ItemList;
-    CQuadTreeNode* m_Children[4];
-    u32 m_Level;
-
     CQuadTreeNode(CRect* rect, int levels)
         : m_Rect(*rect)
         , m_ItemList(nullptr)
@@ -37,6 +33,14 @@ public:
                 break;
         }
     }
+
+public:
+    CRect m_Rect;
+    u32* m_ItemList;
+    CQuadTreeNode* m_Children[4];
+    u32 m_Level;
+
+    static inline auto& _ms_pPool = **(CPool<CQuadTreeNode>***)IVSDKEx::PatternScanner::Get("CQuadTreeNode", "_ms_pPool", 2);
 
 private:
     s32 FindSector(const rage::Vector2& pos) const

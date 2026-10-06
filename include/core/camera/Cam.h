@@ -2,6 +2,7 @@
 
 #include "../../Common.h"
 #include "CamFrame.h"
+#include "../templates/Pool.h"
 
 class CCameraManager;
 
@@ -146,6 +147,8 @@ public:
     u8 field_1CD;
     u8 gap_1CE[0x331];
     u8 field_4FF;
+
+    static inline auto& _ms_pPool = **(CPool<CCam>***)IVSDKEx::PatternScanner::Get("CCam", "_ms_pPool", 2);
 
 private:
     static inline auto ms_pFindCam = (CCam * (__thiscall*)(CCam*, int, int))IVSDKEx::PatternScanner::Get("CCam", "GetCamOfType");

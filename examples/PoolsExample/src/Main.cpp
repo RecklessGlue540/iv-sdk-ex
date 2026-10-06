@@ -2,7 +2,6 @@
 #include "GameEvents.h"
 #include "Scripting/Scripting.h"
 #include "core/templates/Pool.h"
-#include "core/Pools.h"
 #include "core/modelinfo/ModelInfo.h"
 #include "core/modelinfo/VehicleModelInfo.h"
 #include "rage/base/physics/ConstrainedCollider.h"
@@ -21,7 +20,7 @@ public:
     // set all peds to 100% accuracy and firerate, with natives
     static void PoolExample1()
     {
-        auto pool = CPools::ms_pPedPool;
+        auto pool = CPed::_ms_pPool;
         for(uint32_t i = 0; i < pool->m_Count; i++)
         {
             if(auto ped = pool->Get(i))
@@ -39,7 +38,7 @@ public:
         int index;
         auto mdlinfo = (CVehicleModelInfo*)CModelInfo::GetModelInfo(rage::atStringHash("rom"), &index);
 
-        auto pool = CPools::ms_pVehiclePool;
+        auto pool = CVehicle::_ms_pPool;
         for(uint32_t i = 0; i < pool->m_Count; i++)
         {
             if(auto veh = pool->Get(i))

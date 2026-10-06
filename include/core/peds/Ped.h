@@ -2,8 +2,10 @@
 
 #include "../../Common.h"
 #include "PedVariationMgr.h"
+#include "../templates/Pool.h"
 #include "../scene/Physical.h"
 #include "../weapons/PedWeaponMgr.h"
+#include "../templates/Pool.h"
 
 class CPedIntelligenceNY;
 class CPlayerInfo;
@@ -160,6 +162,8 @@ public:
     float m_ClimbAnimRate;
     u8 gap_27C[0x34];
     
+    static inline auto& _ms_pPool = **(CPool<CPed>***)IVSDKEx::PatternScanner::Get("CPed", "_ms_pPool", 1);
+
 private:
     CPedWeaponMgr m_Weapons;
     u8 gap_3D0[0xB2];

@@ -50,7 +50,7 @@ public:
 
 public:
     static inline CQuadTreeNode*& sm_pQuadTree = **(CQuadTreeNode***)IVSDKEx::PatternScanner::Get("CIplStore", "ms_pQuadTree", 2);
-    static inline CPool<IplDef>*& ms_pPool = **(CPool<IplDef>***)IVSDKEx::PatternScanner::Get("CIplStore", "ms_pPool", 1); // dupe of the one in CPools for convenience
+    static inline CPool<IplDef>*& ms_pPool = **(CPool<IplDef>***)IVSDKEx::PatternScanner::Get("CIplStore", "ms_pPool", 1);
     static inline bool& gbIplsNeededAtPosn = **(bool**)IVSDKEx::PatternScanner::Get("CIplStore", "gbIplsNeededAtPosn", 2);
     static inline rage::Vector3& gvecIplsNeededAtPosn = **(rage::Vector3**)IVSDKEx::PatternScanner::Get("CIplStore", "gvecIplsNeededAtPosn", 4);
 

@@ -1,6 +1,6 @@
 #include "Plugin.h"
 #include "GameEvents.h"
-#include "Scripting/Scripting.h"
+#include "iv-sdk/Scripting/Scripting.h"
 #include "core/streaming/Streaming.h"
 #include "core/scene/World.h"
 #include "core/modelinfo/ModelInfo.h"
@@ -27,7 +27,7 @@ class SpawnCarExample : public Plugin<SpawnCarExample>
             CStreaming::LoadAllRequestedObjects(0);
             rage::Matrix34 mtx = *CWorld::FindPlayerPed()->m_TransformMatrix;
             mtx.d.x += 2;
-            CVehicle* veh = VehicleFactory->CreateVehicle(index, RANDOM_VEHICLE, &mtx, 1);
+            CVehicle* veh = CVehicleFactoryNY::sm_pInstance->CreateVehicle(index, RANDOM_VEHICLE, &mtx, 1);
             CWorld::Add(veh, 0);
         }
     }

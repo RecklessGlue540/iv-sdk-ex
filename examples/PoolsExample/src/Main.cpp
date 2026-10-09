@@ -1,6 +1,6 @@
 #include "Plugin.h"
 #include "GameEvents.h"
-#include "Scripting/Scripting.h"
+#include "iv-sdk/Scripting/Scripting.h"
 #include "core/templates/Pool.h"
 #include "core/modelinfo/ModelInfo.h"
 #include "core/modelinfo/VehicleModelInfo.h"

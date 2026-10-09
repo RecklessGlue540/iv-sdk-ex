@@ -1,9 +1,9 @@
 // native calling code by aru, slightly modified to fit
 
-#include "../Common.h"
-#include "../rage/base/vector/Vector3.h"
-#include "../rage/base/vector/Vector4.h"
-#include "../rage/script/Thread.h"
+#include "../../Common.h"
+#include "../../rage/base/vector/Vector3.h"
+#include "../../rage/base/vector/Vector4.h"
+#include "../../rage/script/Thread.h"
 
 class IVNativeCallContext
 {

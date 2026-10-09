@@ -1,6 +1,6 @@
 #include "Plugin.h"
 #include "GameEvents.h"
-#include "Scripting/Scripting.h"
+#include "iv-sdk/Scripting/Scripting.h"
 #include "core/streaming/Streaming.h"
 #include "core/modelinfo/ModelInfo.h"
 #include "core/peds/PlayerInfo.h"
@@ -28,7 +28,7 @@ public:
             CControlledByInfo data = { .m_IsControlledByNetwork = false, .m_IsPlayer = false};
             rage::Matrix34 mtx = *CWorld::FindPlayerPed()->m_TransformMatrix;
             mtx.d.x += 2;
-            CPed* ped = PedFactory->CreatePed(&data, index, &mtx, 1, 1);
+            CPed* ped = CPedFactoryNY::ms_pInstance->CreatePed(&data, index, &mtx, 1, 1);
             CWorld::Add(ped, 0);
         }
     }

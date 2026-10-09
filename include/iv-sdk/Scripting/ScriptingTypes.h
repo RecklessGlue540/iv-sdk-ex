@@ -46,57 +46,57 @@ namespace Scripting
         inline b8 operator != (const u32 handle) { return Handle != handle; }
     } ScriptHandle;
 
-	//calculation range is -2,147,483,648 to 2,147,483,647
-	//any value above or below that will be automatically cast to a signed int
-	typedef unsigned int uint;
-	typedef unsigned char byte;
-	typedef unsigned char uchar;
-	typedef unsigned short ushort;
+    //calculation range is -2,147,483,648 to 2,147,483,647
+    //any value above or below that will be automatically cast to a signed int
+    typedef unsigned int uint;
+    typedef unsigned char byte;
+    typedef unsigned char uchar;
+    typedef unsigned short ushort;
 
-	typedef int Player;
-	typedef int Entity;
-	typedef Entity Ped;
-	typedef Entity Car;
-	typedef Entity Vehicle;
-	typedef Entity Object;
-	typedef uint Hash;
-	typedef int Cam;
-	typedef int FireId;
-	typedef int CarGenerator;
-	typedef int Group;
-	typedef int Train;
-	typedef int Pickup;
-	typedef int Object;
-	typedef int Weapon;
-	typedef int Interior;
-	typedef int Blip;
-	typedef int Texture;
-	typedef int TextureDict;
-	typedef int CoverPoint;
-	typedef int Camera;
-	typedef int TaskSequence;
-	typedef int ColourIndex;
-	typedef int Sphere;
-	typedef int ScrHandle;
-	typedef int DecisionMaker;
-	typedef int ScriptAny;
-	typedef int UnkInt;
-	typedef int Actor;
-	typedef int Controller;
-	typedef int Layout;
-	typedef int Iterator;
-	typedef int IterationSet;
-	typedef int GUIWindow;
-	typedef float Time;
+    typedef int Player;
+    typedef int Entity;
+    typedef Entity Ped;
+    typedef Entity Car;
+    typedef Entity Vehicle;
+    typedef Entity Object;
+    typedef uint Hash;
+    typedef int Cam;
+    typedef int FireId;
+    typedef int CarGenerator;
+    typedef int Group;
+    typedef int Train;
+    typedef int Pickup;
+    typedef int Object;
+    typedef int Weapon;
+    typedef int Interior;
+    typedef int Blip;
+    typedef int Texture;
+    typedef int TextureDict;
+    typedef int CoverPoint;
+    typedef int Camera;
+    typedef int TaskSequence;
+    typedef int ColourIndex;
+    typedef int Sphere;
+    typedef int ScrHandle;
+    typedef int DecisionMaker;
+    typedef int ScriptAny;
+    typedef int UnkInt;
+    typedef int Actor;
+    typedef int Controller;
+    typedef int Layout;
+    typedef int Iterator;
+    typedef int IterationSet;
+    typedef int GUIWindow;
+    typedef float Time;
     
     // Some real structures... these are never passed in directly, but only
     // by reference.
 
-	typedef union vector3
-	{
-		struct { float x, y, z; };
-		float v[3];
-	} vector3;
+    typedef union vector3
+    {
+        struct { float x, y, z; };
+        float v[3];
+    } vector3;
 
-	typedef vector3 Vector3;
+    typedef vector3 Vector3;
 }

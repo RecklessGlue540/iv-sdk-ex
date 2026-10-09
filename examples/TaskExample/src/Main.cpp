@@ -1,6 +1,6 @@
 #include "Plugin.h"
 #include "GameEvents.h"
-#include "Scripting/Scripting.h"
+#include "iv-sdk/Scripting/Scripting.h"
 #include "core/task/TaskGoTo.h"
 #include "core/task/movement/TaskDamageDeath.h"
 #include "core/Pools.h"

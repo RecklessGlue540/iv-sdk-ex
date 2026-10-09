@@ -7,4 +7,4 @@
 #include "../rage/script/Program.h"
 #include "../rage/script/Thread.h"
 
-#include "../Scripting/Scripting.h"
+#include "../iv-sdk/Scripting/Scripting.h"

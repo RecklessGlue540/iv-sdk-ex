@@ -7,7 +7,7 @@
 #include "../weapons/PedWeaponMgr.h"
 #include "../templates/Pool.h"
 
-class CPedIntelligenceNY;
+class CPedIntelligenceNY; // TODO: CPedIntelligenceNY
 class CPlayerInfo;
 class CPedDataNY;
 class CVehicle;

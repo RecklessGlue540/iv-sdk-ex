@@ -145,13 +145,11 @@ public:
         BaseZ = garage->BaseZ;
         Delta1X = garage->Delta1X;
         Delta1Y = garage->Delta1Y;
-        Delta1Z = garage->Delta1Z;
         CeilingZ = garage->CeilingZ;
         Delta1Length = garage->Delta1Length;
         Delta2Length = garage->Delta2Length;
         MinX = garage->MinX;
         MinY = garage->MinY;
-        MinZ = garage->MinZ;
         TimeOfNextEvent = garage->TimeOfNextEvent;
         NameHash = garage->NameHash;
         field_44 = garage->field_4A;

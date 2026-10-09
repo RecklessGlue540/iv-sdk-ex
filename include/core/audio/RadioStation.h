@@ -41,11 +41,12 @@ public:
     bool m_Frozen;
     u8   gap_1928[0xC];
 
+    static inline auto& sm_IsLazlowStationLocked = **(bool**)IVSDKEx::PatternScanner::Get("audRadioStation", "sm_IsLazlowStationLocked", 2);
+    static inline auto& sm_NumRadioStations      = **(u32**)IVSDKEx::PatternScanner::Get("audRadioStation", "sm_NumRadioStations", 3);
+    static inline auto  sm_OrderedRadioStations  = *(audRadioStation***)IVSDKEx::PatternScanner::Get("audRadioStation", "sm_OrderedRadioStations", 2); // audRadioStation*[30]
+
 private:
-    static inline auto& sm_IsLazlowStationLocked = **(bool**)IVSDKEx::PatternScanner::Get("audRadioStation", "IsLazlowStationLocked", 2);
-    static inline auto& sm_NumRadioStations      = **(u32**)IVSDKEx::PatternScanner::Get("audRadioStation", "NumRadioStations", 3);
-    static inline auto  sm_OrderedRadioStations  = *(audRadioStation***)IVSDKEx::PatternScanner::Get("audRadioStation", "OrderedRadioStations", 2); // audRadioStation*[30]
-    static inline auto  sm_pForceTrack           = (void(__thiscall*)(const char*, int, int))IVSDKEx::PatternScanner::Get("audRadioStation", "ForceTrack");
+    static inline auto  sm_pForceTrack = (void(__thiscall*)(const char*, int, int))IVSDKEx::PatternScanner::Get("audRadioStation", "ForceTrack");
 };
 VALIDATE_SIZE(audRadioStation, 0x1934);
 VALIDATE_OFFSET(audRadioStation, m_Name, 0x17FC);

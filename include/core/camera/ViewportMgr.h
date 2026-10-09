@@ -44,4 +44,4 @@ VALIDATE_OFFSET(CViewportManager, m_GameViewportIndex, 0x20);
 VALIDATE_OFFSET(CViewportManager, m_ForceHudWidescreen, 0x453);
 VALIDATE_OFFSET(CViewportManager, m_TimeScrollOnWideScreenBorders, 0x45C);
 
-inline CViewportManager& gVpMan = **(CViewportManager**)IVSDKEx::PatternScanner::Get("CViewportManager", "ViewportManager", 1);
+inline CViewportManager& gVpMan = **(CViewportManager**)IVSDKEx::PatternScanner::Get("CViewportManager", "gVpMan", 1);

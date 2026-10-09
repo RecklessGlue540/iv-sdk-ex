@@ -15,7 +15,7 @@ public:
     float m_Unk;
 
 private:
-    static inline auto ms_pCtor = (void(__thiscall*)(CTaskComplexWander*, u32, float, bool, float, u32))IVSDKEx::PatternScanner::Get("CTaskComplexWander", "CTaskComplexWander");
+    static inline auto ms_pCtor = (void(__thiscall*)(CTaskComplexWander*, u32, float, bool, float, u32))IVSDKEx::PatternScanner::Get("CTaskComplexWander", "ctor");
 };
 
 
@@ -30,5 +30,5 @@ public:
     }
 
 private:
-    static inline u32 ms_pVft = (u32)IVSDKEx::PatternScanner::Get("CTaskComplexWanderStandard", "CTaskComplexWanderStandard");
+    static inline u32 ms_pVft = (u32)IVSDKEx::PatternScanner::Get("CTaskComplexWanderStandard", "vft");
 };

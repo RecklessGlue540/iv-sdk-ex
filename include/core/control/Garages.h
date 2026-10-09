@@ -105,7 +105,7 @@ public:
     u8 gap_44[0x4];
     u8 Type;
     u8 State;
-    u8 gap_4A[0x1];
+    u8 field_4A;
     u8 OriginalType;
     u8 Flags;
     u8 gap_4D[0x1F];
@@ -135,14 +135,54 @@ VALIDATE_OFFSET(CGarage, Flags, 0x4C);
 class CSaveGarage
 {
 public:
-    void __forceinline CopyGarageIntoSaveGarage(CGarage* garage)
+    void __forceinline CopyGarageIntoSaveGarage(const CGarage* garage)
     {
-        ms_pCopyGarageIntoSaveGarage(this, garage);
+        Type = garage->Type;
+        State = garage->State;
+        Flags = garage->Flags;
+        BaseX = garage->BaseX;
+        BaseY = garage->BaseY;
+        BaseZ = garage->BaseZ;
+        Delta1X = garage->Delta1X;
+        Delta1Y = garage->Delta1Y;
+        Delta1Z = garage->Delta1Z;
+        CeilingZ = garage->CeilingZ;
+        Delta1Length = garage->Delta1Length;
+        Delta2Length = garage->Delta2Length;
+        MinX = garage->MinX;
+        MinY = garage->MinY;
+        MinZ = garage->MinZ;
+        TimeOfNextEvent = garage->TimeOfNextEvent;
+        NameHash = garage->NameHash;
+        field_44 = garage->field_4A;
+        OriginalType = garage->OriginalType;
     }
 
-    void __forceinline CopyGarageOutOfSaveGarage(CGarage* garage)
+    void __forceinline CopyGarageOutOfSaveGarage(CGarage* garage) const
     {
-        ms_pCopyGarageOutOfSaveGarage(this, garage);
+        garage->Type = Type;
+        garage->State = State;
+        garage->Flags = Flags;
+        garage->Flags = Flags;
+        garage->BaseX = BaseX;
+        garage->BaseY = BaseY;
+        garage->BaseZ = BaseZ;
+        garage->Delta1X = Delta1X;
+        garage->Delta1Y = Delta1Y;
+        garage->Delta2X = Delta2X;
+        garage->Delta2Y = Delta2Y;
+        garage->CeilingZ = CeilingZ;
+        garage->Delta1Length = Delta1Length;
+        garage->Delta2Length = Delta2Length;
+        garage->MinX = MinX;
+        garage->MaxX = MaxX;
+        garage->MinY = MinY;
+        garage->MaxY = MaxY;
+        garage->TimeOfNextEvent = TimeOfNextEvent;
+        garage->CarToCollect = nullptr;
+        garage->NameHash = NameHash;
+        garage->field_4A = field_44;
+        garage->OriginalType = OriginalType;
     }
 
 public:
@@ -171,8 +211,8 @@ public:
     u8 gap_46[0x2];
 
 private:
-    static inline auto ms_pCopyGarageIntoSaveGarage  = (void(__thiscall*)(CSaveGarage*, CGarage*))IVSDKEx::PatternScanner::Get("CSaveGarage", "CopyGarageIntoSaveGarage");
-    static inline auto ms_pCopyGarageOutOfSaveGarage = (void(__thiscall*)(CSaveGarage*, CGarage*))IVSDKEx::PatternScanner::Get("CSaveGarage", "CopyGarageOutOfSaveGarage");
+    //static inline auto ms_pCopyGarageIntoSaveGarage  = (void(__thiscall*)(CSaveGarage*, CGarage*))IVSDKEx::PatternScanner::Get("CSaveGarage", "CopyGarageIntoSaveGarage");
+    //static inline auto ms_pCopyGarageOutOfSaveGarage = (void(__thiscall*)(CSaveGarage*, CGarage*))IVSDKEx::PatternScanner::Get("CSaveGarage", "CopyGarageOutOfSaveGarage");
 };
 VALIDATE_SIZE(CSaveGarage, 0x48);
 VALIDATE_OFFSET(CSaveGarage, Flags, 0x2);

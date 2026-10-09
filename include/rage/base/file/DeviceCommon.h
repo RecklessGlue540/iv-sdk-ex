@@ -7,7 +7,7 @@ namespace rage
 {
     class fiDeviceLocal
     {
-        u32 vft = **(u32**)IVSDKEx::PatternScanner::Get("fiDeviceLocal", "m_pVFTable", 1);
+        u32 vft = **(u32**)IVSDKEx::PatternScanner::Get("fiDeviceLocal", "vft", 1);
         u8 gap_4[0x20C];
     };
     VALIDATE_SIZE(fiDeviceLocal, 0x210);
@@ -43,7 +43,7 @@ namespace rage
         }
 
     public:
-        u32 vft = **(u32**)IVSDKEx::PatternScanner::Get("fiDevice", "m_pVFTable", 2);
+        u32 vft = **(u32**)IVSDKEx::PatternScanner::Get("fiDevice", "vft", 2);
         u8 gap_4[0x20C];
 
         static inline int& g_nMaxMountPoints = **(int**)IVSDKEx::PatternScanner::Get("fiDevice", "g_nMaxMountPoints", 2);

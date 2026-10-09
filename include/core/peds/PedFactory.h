@@ -15,6 +15,7 @@ public:
     {
         return ((CPed*(__thiscall*)(CPedFactoryNY*, CControlledByInfo*, s32, rage::Matrix34*, s32, bool))(*(void***)this)[5])(this, controlledBy, modelIndex, mtx, networked, unk);
     }
-};
 
-inline CPedFactoryNY*& PedFactory = **(CPedFactoryNY***)IVSDKEx::PatternScanner::Get("CPedFactory", "PedFactory", 2);
+public:
+    static inline CPedFactoryNY*& ms_pInstance = **(CPedFactoryNY***)IVSDKEx::PatternScanner::Get("CPedFactory", "ms_pInstance", 2);
+};

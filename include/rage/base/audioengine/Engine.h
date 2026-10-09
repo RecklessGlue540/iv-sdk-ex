@@ -34,5 +34,5 @@ namespace rage
     VALIDATE_OFFSET(audEngine, m_Config, 0x350);
     VALIDATE_OFFSET(audEngine, m_MusicVolume, 0x538);
 
-    inline audEngine& g_AudioEngine = **(audEngine**)IVSDKEx::PatternScanner::Get("audEngine", "AudioEngine", 1);
+    inline audEngine& g_AudioEngine = **(audEngine**)IVSDKEx::PatternScanner::Get("audEngine", "g_AudioEngine", 1);
 }

@@ -26,7 +26,7 @@ namespace rage
         u8 gap_0[0x478];
 
     private:
-        static inline auto ms_pCtor         = (void(__thiscall*)(fiPackfile*))IVSDKEx::PatternScanner::Get("fiPackfile", "fiPackfile");
+        static inline auto ms_pCtor         = (void(__thiscall*)(fiPackfile*))IVSDKEx::PatternScanner::Get("fiPackfile", "ctor");
         static inline auto ms_pOpenPackfile = (bool(__thiscall*)(fiPackfile*, char*, char, char, int))IVSDKEx::PatternScanner::Get("fiPackfile", "OpenPackfile");
         static inline auto ms_pMount        = (bool(__thiscall*)(fiPackfile*, char*))IVSDKEx::PatternScanner::Get("fiPackfile", "Mount");
     };

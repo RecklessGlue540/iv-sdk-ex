@@ -13,5 +13,5 @@ public:
     }
 
 private:
-    static inline auto ms_pCtor = (void(__thiscall*)(CTaskComplexClimbLadder*, CObject*, u32, u32))IVSDKEx::PatternScanner::Get("CTaskComplexClimbLadder", "CTaskComplexClimbLadder");
+    static inline auto ms_pCtor = (void(__thiscall*)(CTaskComplexClimbLadder*, CObject*, u32, u32))IVSDKEx::PatternScanner::Get("CTaskComplexClimbLadder", "ctor");
 };

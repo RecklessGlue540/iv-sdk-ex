@@ -42,10 +42,10 @@ namespace rage
     public:
         u8 gap_0[0x70];
 
+        static inline grcTextureFactoryPC*& sm_Instance = **(grcTextureFactoryPC***)IVSDKEx::PatternScanner::Get("grcTextureFactoryPC", "sm_Instance", 2);
+
     private:
         static inline auto ms_pLookupTextureReference = (rage::grcTexture*(__stdcall*)(const char*))IVSDKEx::PatternScanner::Get("grcTextureFactoryPC", "LookupTextureReference");
     };
     VALIDATE_SIZE(grcTextureFactoryPC, 0x70);
-
-    inline grcTextureFactoryPC*& TextureFactory = **(grcTextureFactoryPC***)IVSDKEx::PatternScanner::Get("grcTextureFactoryPC", "TextureFactory", 2);
 }

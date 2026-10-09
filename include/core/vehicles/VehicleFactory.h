@@ -15,6 +15,7 @@ public:
     {
         return ((CVehicle*(__thiscall*)(CVehicleFactoryNY*, u32, u32, rage::Matrix34*, bool))(*(void***)this)[1])(this, model, createdBy, mat, network);
     }
-};
 
-inline CVehicleFactoryNY*& VehicleFactory = **(CVehicleFactoryNY***)IVSDKEx::PatternScanner::Get("CVehicleFactory", "VehicleFactory", 2);
+public:
+    static inline CVehicleFactoryNY*& sm_pInstance = **(CVehicleFactoryNY***)IVSDKEx::PatternScanner::Get("CVehicleFactory", "sm_pInstance", 2);
+};

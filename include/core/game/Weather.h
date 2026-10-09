@@ -30,6 +30,7 @@ public:
     static inline auto& InterpolationValue = **(float**)IVSDKEx::PatternScanner::Get("CWeather", "InterpolationValue", 4);
     static inline auto& WeatherTypeInList = **(s32**)IVSDKEx::PatternScanner::Get("CWeather", "WeatherTypeInList", 1);
     static inline auto& Rain = **(float**)IVSDKEx::PatternScanner::Get("CWeather", "Rain", 4);
+    static inline auto& Wind = **(float**)IVSDKEx::PatternScanner::Get("CWeather", "Wind", 4);
 
 private:
     static inline auto ms_pForceWeatherNow = (void(__cdecl*)(int))(IVSDKEx::PatternScanner::Get("CWeather", "ForceWeatherNow"));

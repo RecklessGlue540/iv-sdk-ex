@@ -214,7 +214,7 @@ public:
     static inline CHandlingData* ms_aBoatHandlingData   = *(CHandlingData**)IVSDKEx::PatternScanner::Get("CHandlingDataMgr", "BoatHandlingData", 1); // BoatHandlingData[40]
 
 private:
-    static inline auto ms_pInitialise       = (void(__cdecl*)())IVSDKEx::PatternScanner::Get("CHandlingDataMgr", "Initialise");
+    //static inline auto ms_pInitialise       = (void(__cdecl*)())IVSDKEx::PatternScanner::Get("CHandlingDataMgr", "Initialise");
     static inline auto ms_pLoadHandlingData = (void(__cdecl*)(const char*))IVSDKEx::PatternScanner::Get("CHandlingDataMgr", "LoadHandlingData");
     static inline auto ms_pGetHandlingId    = (int(__cdecl*)(const char*))IVSDKEx::PatternScanner::Get("CHandlingDataMgr", "GetHandlingId");
 };

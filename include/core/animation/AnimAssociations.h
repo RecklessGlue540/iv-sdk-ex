@@ -45,7 +45,7 @@ public:
     }
     */
 public:
-    static inline auto& ms_aAnimAssociations = **(rage::atArray<sAnimAssociation>**)IVSDKEx::PatternScanner::Get("CAnimAssociations", "AnimAssociations", 2);
+    static inline auto& ms_aAnimAssociations = **(rage::atArray<sAnimAssociation>**)IVSDKEx::PatternScanner::Get("CAnimAssociations", "ms_aAnimAssociations", 2);
 
 private:
     //static inline auto ms_pInitMap = (void(__cdecl*)())IVSDKEx::PatternScanner::Get("CAnimAssociations", "InitMap");

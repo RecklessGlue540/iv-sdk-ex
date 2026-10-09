@@ -11,5 +11,5 @@ public:
     }
 
 private:
-    static inline auto ms_pCtor = (void(__thiscall*)(CTaskComplexPlayerOnFoot*))IVSDKEx::PatternScanner::Get("CTaskComplexPlayerOnFoot", "CTaskComplexPlayerOnFoot");
+    static inline auto ms_pCtor = (void(__thiscall*)(CTaskComplexPlayerOnFoot*))IVSDKEx::PatternScanner::Get("CTaskComplexPlayerOnFoot", "ctor");
 };

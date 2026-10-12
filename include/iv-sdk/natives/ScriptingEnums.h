@@ -18,7 +18,7 @@
 
 #pragma once
 
-namespace Scripting
+namespace ScriptNatives
 {
 
     // Enumerations

@@ -18,7 +18,7 @@
 #define DefineScriptHandle(name) typedef struct : ScriptHandle {} name
 #define DefineInheritedScriptHandle(name, baseName) typedef struct : baseName {} name
 
-namespace Scripting
+namespace ScriptNatives
 {
 
     typedef u32 ScriptVoid;     // We shall use ScriptVoid instead of explicit void because some 

@@ -185,4 +185,28 @@ namespace ScriptNatives
     static b8 TASK_SHIMMY_CLIMB_UP(Ped ped) { return NativeInvoke::Invoke< b8>(NATIVE_TASK_SHIMMY_CLIMB_UP, ped); }
     static b8 TASK_SHIMMY_IN_DIRECTION(Ped ped, ScriptAny Unk109) { return NativeInvoke::Invoke< b8>(NATIVE_TASK_SHIMMY_IN_DIRECTION, ped, Unk109); }
     static b8 TASK_SHIMMY_LET_GO(Ped ped) { return NativeInvoke::Invoke< b8>(NATIVE_TASK_SHIMMY_LET_GO, ped); }
+    static void TASK_SAY() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_TASK_SAY); }
+    static void TASK_SPACE_SHIP_GO_TO_COORD() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_TASK_SPACE_SHIP_GO_TO_COORD); }
+    static void TASK_FOLLOW_POINT_ROUTE() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_TASK_FOLLOW_POINT_ROUTE); }
+    static void TASK_FLEE_POINT() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_TASK_FLEE_POINT); }
+    static void TASK_FLEE_CHAR() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_TASK_FLEE_CHAR); }
+    static void GET_NAVMESH_ROUTE_RESULT() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_NAVMESH_ROUTE_RESULT); }
+    static void ADD_PED_QUEUE() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_ADD_PED_QUEUE); }
+    static void REMOVE_PED_QUEUE() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_REMOVE_PED_QUEUE); }
+    static void GET_PED_AT_HEAD_OF_QUEUE() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_PED_AT_HEAD_OF_QUEUE); }
+    static void SET_ALTERNATIVE_HEAD_FOR_PED_QUEUE() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_ALTERNATIVE_HEAD_FOR_PED_QUEUE); }
+    static void SET_PED_QUEUE_MEMBERSHIP_LIST() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_PED_QUEUE_MEMBERSHIP_LIST); }
+    static void BEGIN_PED_QUEUE_MEMBERSHIP_LIST() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_BEGIN_PED_QUEUE_MEMBERSHIP_LIST); }
+    static void END_PED_QUEUE_MEMBERSHIP_LIST() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_END_PED_QUEUE_MEMBERSHIP_LIST); }
+    static void TASK_SIT_DOWN_PLAY_ANIM() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_TASK_SIT_DOWN_PLAY_ANIM); }
+    static void GET_PED_CLIMB_STATE() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_PED_CLIMB_STATE); }
+    static void TASK_SHIMMY_IN_DIRECTION() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_TASK_SHIMMY_IN_DIRECTION); }
+    static void TASK_SHIMMY_LET_GO() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_TASK_SHIMMY_LET_GO); }
+    static void TASK_SHIMMY_CLIMB_UP() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_TASK_SHIMMY_CLIMB_UP); }
+    static void GET_SEQUENCE_PROGRESS_RECURSIVE() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_SEQUENCE_PROGRESS_RECURSIVE); }
+    static void TASK_JETPACK() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_TASK_JETPACK); }
+    static void TASK_CHAR_SLIDE_TO_COORD_AND_PLAY_ANIM_HDG_RATE() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_TASK_CHAR_SLIDE_TO_COORD_AND_PLAY_ANIM_HDG_RATE); }
+    static void TASK_FOLLOW_PATROL_ROUTE() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_TASK_FOLLOW_PATROL_ROUTE); }
+    static void SET_EVENT_PRECEDENCE() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_EVENT_PRECEDENCE); }
+    static void CLEAR_EVENT_PRECEDENCE() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_CLEAR_EVENT_PRECEDENCE); }
 }

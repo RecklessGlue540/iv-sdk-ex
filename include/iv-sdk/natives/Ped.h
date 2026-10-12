@@ -5,7 +5,7 @@ namespace ScriptNatives
     static void CREATE_CHAR(int type, unsigned int model, float x, float y, float z, Ped* pPed, b8 unknownTrue) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_CREATE_CHAR, type, model, x, y, z, pPed, unknownTrue); }
     static void DELETE_CHAR(Ped* pPed) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_DELETE_CHAR, pPed); }
     static void GET_CHAR_COORDINATES(Ped ped, float* pX, float* pY, float* pZ) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_GET_CHAR_COORDINATES, ped, pX, pY, pZ); }
-    //static void GET_DEAD_CHAR_COORDINATES(Ped ped, float* pX, float* pY, float* pZ) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_GET_DEAD_CHAR_COORDINATES, ped, pX, pY, pZ); }
+    static void GET_DEAD_CHAR_COORDINATES(Ped ped, float* pX, float* pY, float* pZ) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_GET_DEAD_CHAR_COORDINATES, ped, pX, pY, pZ); }
     static void SET_CHAR_COORDINATES(Ped ped, float x, float y, float z) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_SET_CHAR_COORDINATES, ped, x, y, z); }
     static void SET_DEAD_CHAR_COORDINATES(Ped ped, float x, float y, float z) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_SET_DEAD_CHAR_COORDINATES, ped, x, y, z); }
     static b8 IS_CHAR_IN_AREA_2D(Ped ped, float x1, float y1, float x2, float y2, b8 unknownFalse) { return NativeInvoke::Invoke< b8>(NATIVE_IS_CHAR_IN_AREA_2D, ped, x1, y1, x2, y2, unknownFalse); }
@@ -434,19 +434,37 @@ namespace ScriptNatives
     static void STOP_PED_WEAPON_FIRING_WHEN_DROPPED(Ped ped) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_STOP_PED_WEAPON_FIRING_WHEN_DROPPED, ped); }
     static void SET_SCRIPTED_ANIM_SEAT_OFFSET(Ped ped, float offset) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_SET_SCRIPTED_ANIM_SEAT_OFFSET, ped, offset); }
     static void SET_CHAR_PROP_INDEX_TEXTURE(Ped ped, unsigned int propType, unsigned int index, unsigned int texture) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_SET_CHAR_PROP_INDEX_TEXTURE, ped, propType, index, texture); }
-    //static void DETACH_PED_FROM_WITHIN_CAR(Ped ped, b8 unknown) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_DETACH_PED_FROM_WITHIN_CAR, ped, unknown); }
+    static void DETACH_PED_FROM_WITHIN_CAR(Ped ped, b8 unknown) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_DETACH_PED_FROM_WITHIN_CAR, ped, unknown); }
     static void SET_PED_ALLOW_MISSION_ONLY_DRIVEBY_USE(Ped ped, b8 set) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_SET_PED_ALLOW_MISSION_ONLY_DRIVEBY_USE, ped, set); }
     static void SET_PED_FALL_OFF_BIKES_WHEN_SHOT(Ped ped, b8 set) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_SET_PED_FALL_OFF_BIKES_WHEN_SHOT, ped, set); }
     static void SET_PED_FORCE_FLY_THROUGH_WINDSCREEN(Ped ped, b8 set) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_SET_PED_FORCE_FLY_THROUGH_WINDSCREEN, ped, set); }
     static void STOP_PED_DOING_FALL_OFF_TESTS_WHEN_SHOT(Ped ped) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_STOP_PED_DOING_FALL_OFF_TESTS_WHEN_SHOT, ped); }
     static void REMOVE_ALL_INACTIVE_GROUPS_FROM_CLEANUP_LIST() { NativeInvoke::Invoke< ScriptVoid>(NATIVE_REMOVE_ALL_INACTIVE_GROUPS_FROM_CLEANUP_LIST); }
-    //static void ADD_COMBAT_DECISION_MAKER_EVENT_RESPONSE(DecisionMaker dm, unsigned int eventid, unsigned int responseid, float param1, float param2, float param3, float param4, unsigned int unknown0_1, unsigned int unknown1_1) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_ADD_COMBAT_DECISION_MAKER_EVENT_RESPONSE, dm, eventid, responseid, param1, param2, param3, param4, unknown0_1, unknown1_1); }
-    //static void CLEAR_CHAR_DECISION_MAKER_EVENT_RESPONSE(DecisionMaker dm, unsigned int eventid) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_CLEAR_CHAR_DECISION_MAKER_EVENT_RESPONSE, dm, eventid); }
-    //static void CLEAR_COMBAT_DECISION_MAKER_EVENT_RESPONSE(DecisionMaker dm, unsigned int eventid) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_CLEAR_COMBAT_DECISION_MAKER_EVENT_RESPONSE, dm, eventid); }
-    //static void LOAD_GROUP_DECISION_MAKER(unsigned int type, DecisionMaker* pDM) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_LOAD_GROUP_DECISION_MAKER, type, pDM); }
-    //static void SET_GROUP_DECISION_MAKER(Group group, DecisionMaker dm) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_SET_GROUP_DECISION_MAKER, group, dm); }
+    static void ADD_COMBAT_DECISION_MAKER_EVENT_RESPONSE(DecisionMaker dm, unsigned int eventid, unsigned int responseid, float param1, float param2, float param3, float param4, unsigned int unknown0_1, unsigned int unknown1_1) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_ADD_COMBAT_DECISION_MAKER_EVENT_RESPONSE, dm, eventid, responseid, param1, param2, param3, param4, unknown0_1, unknown1_1); }
+    static void CLEAR_CHAR_DECISION_MAKER_EVENT_RESPONSE(DecisionMaker dm, unsigned int eventid) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_CLEAR_CHAR_DECISION_MAKER_EVENT_RESPONSE, dm, eventid); }
+    static void CLEAR_COMBAT_DECISION_MAKER_EVENT_RESPONSE(DecisionMaker dm, unsigned int eventid) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_CLEAR_COMBAT_DECISION_MAKER_EVENT_RESPONSE, dm, eventid); }
     static void SET_PED_COMPONENTS_TO_NETWORK_PLAYERSETTINGS_MODEL(Ped ped) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_SET_PED_COMPONENTS_TO_NETWORK_PLAYERSETTINGS_MODEL, ped); }
     static b8 IS_CHAR_VISIBLE(Ped ped) { return NativeInvoke::Invoke< b8>(NATIVE_IS_CHAR_VISIBLE, ped); }
     static b8 IS_PED_CLIMBING(Ped ped) { return NativeInvoke::Invoke< b8>(NATIVE_IS_PED_CLIMBING, ped); }
     static b8 IS_COP_PED_IN_AREA_3D_NO_SAVE(float x0, float y0, float z0, float x1, float y1, float z1) { return NativeInvoke::Invoke< b8>(NATIVE_IS_COP_PED_IN_AREA_3D_NO_SAVE, x0, y0, z0, x1, y1, z1); }
+    static void CREATE_DUMMY_CHAR(u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7, u32 a8, u32 a9, u32 a10) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_CREATE_DUMMY_CHAR, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10); }
+    static void DELETE_DUMMY_CHAR(u32 ped) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_DELETE_DUMMY_CHAR, ped); }
+    static u32 GET_CHAR_MONEY(u32 charId) { return NativeInvoke::Invoke< u32>(NATIVE_GET_CHAR_MONEY, charId); }
+    static void SET_CHAR_MELEE_MOVEMENT_CONSTAINT_BOX(u32 ped, float x0, float y0, float z0, float x1, float y1, float z1) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_SET_CHAR_MELEE_MOVEMENT_CONSTAINT_BOX, ped, x0, y0, z0, x1, y1, z1); }
+    static void UNSET_CHAR_MELEE_MOVEMENT_CONSTAINT_BOX(u32 ped) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_UNSET_CHAR_MELEE_MOVEMENT_CONSTAINT_BOX, ped); }
+    static u32 GET_CHAR_LAST_DAMAGE_BONE(u32 charId, u32* bone) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_GET_CHAR_LAST_DAMAGE_BONE, charId, bone); }
+    static void TOGGLE_CHAR_DUCKING(u32 charId) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_TOGGLE_CHAR_DUCKING, charId); }
+    static void SET_CHAR_DUCKING(u32 charId, bool duck) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_SET_CHAR_DUCKING, charId, duck); }
+    static u32 GET_CHAR_ANIM_EVENT_TIME(u32 a1, u32 a2, u32 a3, u32 a4, u32 a5) { return NativeInvoke::Invoke< u32>(NATIVE_GET_CHAR_ANIM_EVENT_TIME, a1, a2, a3, a4, a5); }
+    static u32 GET_OBJECT_PED_IS_HOLDING(u32 charId) { return NativeInvoke::Invoke< u32>(NATIVE_GET_OBJECT_PED_IS_HOLDING, charId); }
+    static u32 GET_MODEL_PED_IS_HOLDING(u32 charId) { return NativeInvoke::Invoke< u32>(NATIVE_GET_MODEL_PED_IS_HOLDING, charId); }
+    static u32 GET_CHAR_GRAVITY(u32 ped) { return NativeInvoke::Invoke< u32>(NATIVE_GET_CHAR_GRAVITY, ped); }
+    static void GET_CHAR_AREA_VISIBLE(u32 ped) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_GET_CHAR_AREA_VISIBLE, ped); }
+    static const char* GET_ANIM_GROUP_FROM_CHAR(u32 ped) { return NativeInvoke::Invoke< const char*>(NATIVE_GET_ANIM_GROUP_FROM_CHAR, ped); }
+    static void CLEAR_ROOM_FOR_DUMMY_CHAR(u32 ped) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_CLEAR_ROOM_FOR_DUMMY_CHAR, ped); }
+    static u32 GET_KEY_FOR_DUMMY_CHAR_IN_ROOM(u32 ped, s32* room) { return NativeInvoke::Invoke< u32>(NATIVE_GET_KEY_FOR_DUMMY_CHAR_IN_ROOM, ped, room); }
+    static void GET_INTERIOR_FROM_DUMMY_CHAR() { NativeInvoke::Invoke< ScriptVoid>(NATIVE_GET_INTERIOR_FROM_DUMMY_CHAR); }
+    static void SET_CHAR_DEFENSIVE_AREA_ATTACHED_TO_CAR() { NativeInvoke::Invoke< ScriptVoid>(NATIVE_SET_CHAR_DEFENSIVE_AREA_ATTACHED_TO_CAR); }
+    static void ATTACH_PED_TO_WORLD_PHYSICALLY() { NativeInvoke::Invoke< ScriptVoid>(NATIVE_ATTACH_PED_TO_WORLD_PHYSICALLY); }
+    static u32 GET_DAMAGE_TO_PED_BODY_PART(u32 charId, u32 bodyPart) { return NativeInvoke::Invoke< u32>(NATIVE_GET_DAMAGE_TO_PED_BODY_PART, charId, bodyPart); }
 }

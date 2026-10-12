@@ -138,10 +138,13 @@ namespace ScriptNatives
     static void SET_MISSION_PICKUP_SOUND(unsigned int model, const char* SoundName) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_SET_MISSION_PICKUP_SOUND, model, SoundName); }
     static void SET_LOBBY_MUTE_OVERRIDE(b8 set) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_SET_LOBBY_MUTE_OVERRIDE, set); }
     static void FORCE_FULL_VOICE(Ped ped) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_FORCE_FULL_VOICE, ped); }
-    //static void SET_STREAM_PARAMS(float rolloff, int UnkTime) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_SET_STREAM_PARAMS, rolloff, UnkTime); }
+    static void SET_STREAM_PARAMS(float rolloff, int UnkTime) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_SET_STREAM_PARAMS, rolloff, UnkTime); }
     static b8 GET_PLAYER_HAS_TRACKS() { return NativeInvoke::Invoke< b8>(NATIVE_GET_PLAYER_HAS_TRACKS); }
     static b8 IS_RADIO_HUD_ON() { return NativeInvoke::Invoke< b8>(NATIVE_IS_RADIO_HUD_ON); }
     static u32 GET_AUDIO_ROOM_ID() { return NativeInvoke::Invoke< u32>(NATIVE_GET_AUDIO_ROOM_ID); }
     static u32 GET_PLAYER_RADIO_MODE() { return NativeInvoke::Invoke< u32>(NATIVE_GET_PLAYER_RADIO_MODE); }
     static u32 GET_STREAM_PLAYTIME() { return NativeInvoke::Invoke< u32>(NATIVE_GET_STREAM_PLAYTIME); }
+    static u32 ABORT_SCRIPTED_CONVERSATION(bool abort) { return NativeInvoke::Invoke< u32>(NATIVE_ABORT_SCRIPTED_CONVERSATION, abort); }
+    static u32 GET_SPEECH_FOR_EMERGENCY_SERVICE_CALL() { return NativeInvoke::Invoke< u32>(NATIVE_GET_SPEECH_FOR_EMERGENCY_SERVICE_CALL); }
+    static const char* GET_RADIO_NAME() { return NativeInvoke::Invoke< const char*>(NATIVE_GET_RADIO_NAME); }
 }

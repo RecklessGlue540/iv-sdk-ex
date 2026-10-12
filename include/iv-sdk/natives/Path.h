@@ -43,4 +43,21 @@ namespace ScriptNatives
     static void GENERATE_DIRECTIONS(float x, float y, float z, int* direction, Vector3* Unk811) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_GENERATE_DIRECTIONS, x, y, z, direction, Unk811); }
     static void SET_IGNORE_NO_GPS_FLAG(b8 set) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_SET_IGNORE_NO_GPS_FLAG, set); }
     static b8 GET_RANDOM_CAR_NODE_INCLUDE_SWITCHED_OFF_NODES(float x, float y, float z, float radius, b8 flag0, b8 flag1, b8 flag2, float* pX, float* pY, float* pZ, float* heading) { return NativeInvoke::Invoke< b8>(NATIVE_GET_RANDOM_CAR_NODE_INCLUDE_SWITCHED_OFF_NODES, x, y, z, radius, flag0, flag1, flag2, pX, pY, pZ, heading); }
+    static void DEFINE_PED_GENERATION_CONSTRAINT_AREA() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_DEFINE_PED_GENERATION_CONSTRAINT_AREA); }
+    static void DESTROY_PED_GENERATION_CONSTRAINT_AREA() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_DESTROY_PED_GENERATION_CONSTRAINT_AREA); }
+    static void GET_CLOSEST_STRAIGHT_ROAD() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_CLOSEST_STRAIGHT_ROAD); }
+    static void LOAD_ALL_PATH_NODES() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_LOAD_ALL_PATH_NODES); }
+    static void GET_PARKING_NODE_IN_AREA() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_PARKING_NODE_IN_AREA); }
+    static void CALCULATE_TRAVEL_DISTANCE_BETWEEN_NODES() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_CALCULATE_TRAVEL_DISTANCE_BETWEEN_NODES); }
+    static void GET_RANDOM_NETWORK_RESTART_NODE() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_RANDOM_NETWORK_RESTART_NODE); }
+    static void GET_RANDOM_NETWORK_RESTART_NODE_OF_GROUP() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_RANDOM_NETWORK_RESTART_NODE_OF_GROUP); }
+    static void GET_RANDOM_NETWORK_RESTART_NODE_EXCLUDING_GROUP() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_RANDOM_NETWORK_RESTART_NODE_EXCLUDING_GROUP); }
+    static void GET_RANDOM_NETWORK_RESTART_NODE_USING_GROUP_LIST() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_RANDOM_NETWORK_RESTART_NODE_USING_GROUP_LIST); }
+    static void GET_SORTED_NETWORK_RESTART_NODE() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_SORTED_NETWORK_RESTART_NODE); }
+    static void GET_SORTED_NETWORK_RESTART_NODE_OF_GROUP() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_SORTED_NETWORK_RESTART_NODE_OF_GROUP); }
+    static void GET_SORTED_NETWORK_RESTART_NODE_EXCLUDING_GROUP() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_SORTED_NETWORK_RESTART_NODE_EXCLUDING_GROUP); }
+    static void GET_SORTED_NETWORK_RESTART_NODE_USING_GROUP_LIST() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_SORTED_NETWORK_RESTART_NODE_USING_GROUP_LIST); }
+    static void CALCULATE_FURTHEST_NETWORK_RESTART_NODES() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_CALCULATE_FURTHEST_NETWORK_RESTART_NODES); }
+    static void GET_FURTHEST_NETWORK_RESTART_NODE() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_FURTHEST_NETWORK_RESTART_NODE); }
+    static void ADD_NAVMESH_REQUIRED_REGION() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_ADD_NAVMESH_REQUIRED_REGION); }
 }

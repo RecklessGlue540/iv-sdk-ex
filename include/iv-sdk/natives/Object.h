@@ -154,4 +154,21 @@ namespace ScriptNatives
     static void DETACH_OBJECT_NO_COLLIDE(Object obj, b8 flag) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_DETACH_OBJECT_NO_COLLIDE, obj, flag); }
     static b8 DOES_OBJECT_HAVE_PHYSICS(Object obj) { return NativeInvoke::Invoke< b8>(NATIVE_DOES_OBJECT_HAVE_PHYSICS, obj); }
     static void DISABLE_LOCAL_PLAYER_PICKUPS(b8 b1) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_DISABLE_LOCAL_PLAYER_PICKUPS, b1); }
+    static void COUNT_PICKUPS_OF_TYPE() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_COUNT_PICKUPS_OF_TYPE); }
+    static void RESET_WEAPON_PICKUP_NETWORK_REGEN_TIME() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_RESET_WEAPON_PICKUP_NETWORK_REGEN_TIME); }
+    static void RESET_HEALTH_PICKUP_NETWORK_REGEN_TIME() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_RESET_HEALTH_PICKUP_NETWORK_REGEN_TIME); }
+    static void RESET_ARMOUR_PICKUP_NETWORK_REGEN_TIME() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_RESET_ARMOUR_PICKUP_NETWORK_REGEN_TIME); }
+    static void SET_MONEY_PICKUP_NETWORK_REGEN_TIME() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_MONEY_PICKUP_NETWORK_REGEN_TIME); }
+    static void RESET_MONEY_PICKUP_NETWORK_REGEN_TIME() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_RESET_MONEY_PICKUP_NETWORK_REGEN_TIME); }
+    static void ATTACH_OBJECT_TO_OBJECT_PHYSICALLY() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_ATTACH_OBJECT_TO_OBJECT_PHYSICALLY); }
+    static void GET_CAR_OBJECT_IS_ATTACHED_TO() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_CAR_OBJECT_IS_ATTACHED_TO); }
+    static void GET_PED_OBJECT_IS_ATTACHED_TO() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_PED_OBJECT_IS_ATTACHED_TO); }
+    static void GET_ROPE_HEIGHT_FOR_OBJECT() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_ROPE_HEIGHT_FOR_OBJECT); }
+    static void SET_ROPE_HEIGHT_FOR_OBJECT() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_ROPE_HEIGHT_FOR_OBJECT); }
+    static void GRAB_ENTITY_ON_ROPE_FOR_OBJECT() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GRAB_ENTITY_ON_ROPE_FOR_OBJECT); }
+    static void RELEASE_ENTITY_FROM_ROPE_FOR_OBJECT() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_RELEASE_ENTITY_FROM_ROPE_FOR_OBJECT); }
+    static void GET_LEVEL_DESIGN_COORDS_FOR_OBJECT() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_LEVEL_DESIGN_COORDS_FOR_OBJECT); }
+    static void IS_OBJECT_IN_ANGLED_AREA_2D() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_IS_OBJECT_IN_ANGLED_AREA_2D); }
+    static void GET_OBJECT_FRAGMENT_DAMAGE_HEALTH() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_OBJECT_FRAGMENT_DAMAGE_HEALTH); }
+    static void GET_FRAGMENT_DAMAGE_HEALTH_OF_CLOSEST_OBJECT_OF_TYPE() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_FRAGMENT_DAMAGE_HEALTH_OF_CLOSEST_OBJECT_OF_TYPE); }
 }

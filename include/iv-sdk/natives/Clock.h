@@ -14,4 +14,6 @@ namespace ScriptNatives
     static void SET_TIME_OF_NEXT_APPOINTMENT(int time) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_SET_TIME_OF_NEXT_APPOINTMENT, time); }
     static void FORCE_TIME_OF_DAY(unsigned int hour, unsigned int minute) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_FORCE_TIME_OF_DAY, hour, minute); }
     static void RELEASE_TIME_OF_DAY() { NativeInvoke::Invoke< ScriptVoid>(NATIVE_RELEASE_TIME_OF_DAY); }
+    static void GET_MINUTES_TO_TIME_OF_DAY() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_MINUTES_TO_TIME_OF_DAY); }
+    static void COMPARE_TWO_DATES() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_COMPARE_TWO_DATES); }
 }

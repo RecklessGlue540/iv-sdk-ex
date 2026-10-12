@@ -44,4 +44,11 @@ namespace ScriptNatives
     static void PLAYSTATS_INT_FLOAT(ScriptAny Unk789, int Unk790, float Unk791) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_PLAYSTATS_INT_FLOAT, Unk789, Unk790, Unk791); }
     static void PLAYSTATS_CHEAT(int stat) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_PLAYSTATS_CHEAT, stat); }
     static void REGISTER_MULTIPLAYER_GAME_WIN(Player playerIndex, b8 Unk949) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_REGISTER_MULTIPLAYER_GAME_WIN, playerIndex, Unk949); }
+    static void CONVERT_METRES_TO_FEET() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_CONVERT_METRES_TO_FEET); }
+    static void CONVERT_METRES_TO_FEET_INT() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_CONVERT_METRES_TO_FEET_INT); }
+    static void GET_PROGRESS_PERCENTAGE() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_PROGRESS_PERCENTAGE); }
+    static void GET_INT_STAT() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_INT_STAT); }
+    static void GET_FLOAT_STAT() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_FLOAT_STAT); }
+    static void GET_GAMER_NETWORK_SCORE() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_GAMER_NETWORK_SCORE); }
+    static void GET_STAT_FRONTEND_DISPLAY_TYPE() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_STAT_FRONTEND_DISPLAY_TYPE); }
 }

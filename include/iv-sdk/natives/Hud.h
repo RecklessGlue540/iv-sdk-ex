@@ -216,4 +216,31 @@ namespace ScriptNatives
     static b8 DOES_TEXT_LABEL_EXIST(char* gxtentry) { return NativeInvoke::Invoke< b8>(NATIVE_DOES_TEXT_LABEL_EXIST, gxtentry); }
     static void LOOP_RACE_TRACK(b8 b1) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_LOOP_RACE_TRACK, b1); }
     static u32 GET_ROUTE_SIZE() { return NativeInvoke::Invoke< u32>(NATIVE_GET_ROUTE_SIZE); }
+    static u32 IS_THIS_PRINT_BEING_DISPLAYED(const char* textLabel, s32 extraParamFlag, const char* literalString1, const char* literalString2, s32 numberToInsert1, s32 numberToInsert2, s32 numberToInsert3, s32 numberToInsert4, s32 numberToInsert5, s32 numberToInsert6) { return NativeInvoke::Invoke< u32>(NATIVE_IS_THIS_PRINT_BEING_DISPLAYED, textLabel, extraParamFlag, literalString1, literalString2, numberToInsert1, numberToInsert2, numberToInsert3, numberToInsert4, numberToInsert5, numberToInsert6); }
+    static const char* GET_FIRST_N_CHARACTERS_OF_STRING(const char* textLabel, u32 bufferLen) { return NativeInvoke::Invoke< const char*>(NATIVE_GET_FIRST_N_CHARACTERS_OF_STRING, textLabel, bufferLen); }
+    static const char* GET_FIRST_N_CHARACTERS_OF_LITERAL_STRING(const char* literalString, u32 bufferLen) { return NativeInvoke::Invoke< const char*>(NATIVE_GET_FIRST_N_CHARACTERS_OF_LITERAL_STRING, literalString, bufferLen); }
+    static const char* GET_LENGTH_OF_STRING_WITH_THIS_TEXT_LABEL(const char* literalString) { return NativeInvoke::Invoke< const char*>(NATIVE_GET_LENGTH_OF_STRING_WITH_THIS_TEXT_LABEL, literalString); }
+    static const char* GET_STRING_FROM_STRING(const char* textLabel, u32 start, u32 end) { return NativeInvoke::Invoke< const char*>(NATIVE_GET_STRING_FROM_STRING, textLabel, start, end); }
+    static u32 GET_LENGTH_OF_LITERAL_STRING(const char* literalString) { return NativeInvoke::Invoke< u32>(NATIVE_GET_LENGTH_OF_LITERAL_STRING, literalString); }
+    static const char* GET_STRING_FROM_HASH_KEY(u32 hashKey) { return NativeInvoke::Invoke< const char*>(NATIVE_GET_STRING_FROM_HASH_KEY, hashKey); }
+    static u32 GET_NTH_INTEGER_IN_STRING(const char* textLabel, u32 characterIndex) { return NativeInvoke::Invoke< u32>(NATIVE_GET_NTH_INTEGER_IN_STRING, textLabel, characterIndex); }
+    static u32 GET_NUMBER_LINES(float x, float y, const char* textLabel) { return NativeInvoke::Invoke< u32>(NATIVE_GET_NUMBER_LINES, x, y, textLabel); }
+    static u32 GET_NUMBER_LINES_WITH_SUBSTRINGS(float x, float y, const char* textLabel, const char* subString1Label, const char* subString2Label) { return NativeInvoke::Invoke< u32>(NATIVE_GET_NUMBER_LINES_WITH_SUBSTRINGS, x, y, textLabel, subString1Label, subString2Label); }
+    static u32 GET_NUMBER_LINES_WITH_LITERAL_STRINGS(float x, float y, const char* textLabel, const char* literalString1, const char* literalString2) { return NativeInvoke::Invoke< u32>(NATIVE_GET_NUMBER_LINES_WITH_SUBSTRINGS, x, y, textLabel, literalString1, literalString2); }
+    static u32 GET_MENU_ITEM_SELECTED(u32 menuID) { return NativeInvoke::Invoke< u32>(NATIVE_GET_MENU_ITEM_SELECTED, menuID); }
+    static u32 GET_MENU_ITEM_ACCEPTED(u32 menuID) { return NativeInvoke::Invoke< u32>(NATIVE_GET_MENU_ITEM_ACCEPTED, menuID); }
+    static u32 GET_NEXT_BLIP_INFO_ID(u32 blipSprite) { return NativeInvoke::Invoke< u32>(NATIVE_GET_NEXT_BLIP_INFO_ID, blipSprite); }
+    static u32 GET_BLIP_INFO_ID_POSITION() { return NativeInvoke::Invoke< u32>(NATIVE_GET_BLIP_INFO_ID_POSITION); }
+    static u32 GET_BLIP_INFO_ID_TYPE(u32 blipId) { return NativeInvoke::Invoke< u32>(NATIVE_GET_BLIP_INFO_ID_TYPE, blipId); }
+    static u32 GET_BLIP_INFO_ID_CAR_INDEX(u32 blipId) { return NativeInvoke::Invoke< u32>(NATIVE_GET_BLIP_INFO_ID_CAR_INDEX, blipId); }
+    static u32 GET_BLIP_INFO_ID_PED_INDEX(u32 blipId) { return NativeInvoke::Invoke< u32>(NATIVE_GET_BLIP_INFO_ID_PED_INDEX, blipId); }
+    static u32 GET_BLIP_INFO_ID_OBJECT_INDEX(u32 blipId) { return NativeInvoke::Invoke< u32>(NATIVE_GET_BLIP_INFO_ID_OBJECT_INDEX, blipId); }
+    static u32 GET_BLIP_INFO_ID_PICKUP_INDEX(u32 blipId) { return NativeInvoke::Invoke< u32>(NATIVE_GET_BLIP_INFO_ID_PICKUP_INDEX, blipId); }
+    static u32 GET_BLIP_SPRITE(u32 blipId) { return NativeInvoke::Invoke< u32>(NATIVE_GET_BLIP_SPRITE, blipId); }
+    static void RENDER_LOADING_CLOCK() { NativeInvoke::Invoke< ScriptVoid>(NATIVE_RENDER_LOADING_CLOCK); }
+    static void RENDER_RADIOHUD_SPRITE_IN_MOBILE_PHONE() { NativeInvoke::Invoke< ScriptVoid>(NATIVE_RENDER_RADIOHUD_SPRITE_IN_MOBILE_PHONE); }
+    static u32 CAN_RENDER_RADIOHUD_SPRITE_IN_MOBILE_PHONE() { return NativeInvoke::Invoke< u32>(NATIVE_CAN_RENDER_RADIOHUD_SPRITE_IN_MOBILE_PHONE); }
+    static void RENDER_RADIOHUD_SPRITE_IN_LOBBY() { NativeInvoke::Invoke< ScriptVoid>(NATIVE_RENDER_RADIOHUD_SPRITE_IN_LOBBY); }
+    static void TURN_ON_RADIOHUD_IN_LOBBY() { NativeInvoke::Invoke< ScriptVoid>(NATIVE_TURN_ON_RADIOHUD_IN_LOBBY); }
+    static void SET_MULTIPLAYER_BRIEF(const char* title, const char* content) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_SET_MULTIPLAYER_BRIEF, title, content); }
 }

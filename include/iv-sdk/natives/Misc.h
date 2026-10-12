@@ -81,8 +81,6 @@ namespace ScriptNatives
     static void SET_GRAVITY_OFF(b8 set) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_SET_GRAVITY_OFF, set); }
     static b8 IS_XBOX360_VERSION() { return NativeInvoke::Invoke< b8>(NATIVE_IS_XBOX360_VERSION); }
     static b8 IS_JAPANESE_VERSION() { return NativeInvoke::Invoke< b8>(NATIVE_IS_JAPANESE_VERSION); }
-    //static b8 IS_AUSSIE_VERSION() { return NativeInvoke::Invoke< b8>(NATIVE_IS_AUSSIE_VERSION); }
-    //static b8 IS_GERMAN_VERSION() { return NativeInvoke::Invoke< b8>(NATIVE_IS_GERMAN_VERSION); }
     static void GET_OFFSET_FROM_INTERIOR_IN_WORLD_COORDS(Interior interior, float x, float y, float z, float* pOffset) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_GET_OFFSET_FROM_INTERIOR_IN_WORLD_COORDS, interior, x, y, z, pOffset); }
     static void GET_INTERIOR_HEADING(Interior interior, float* pHeading) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_GET_INTERIOR_HEADING, interior, pHeading); }
     static b8 IS_STRING_NULL(const char* str) { return NativeInvoke::Invoke< b8>(NATIVE_IS_STRING_NULL, str); }
@@ -132,4 +130,26 @@ namespace ScriptNatives
     static b8 SPOT_CHECK7() { return NativeInvoke::Invoke< b8>(NATIVE_SPOT_CHECK7); }
     static b8 SPOT_CHECK8() { return NativeInvoke::Invoke< b8>(NATIVE_SPOT_CHECK8); }
     static u32 GET_CURRENT_STACK_SIZE() { return NativeInvoke::Invoke< u32>(NATIVE_GET_CURRENT_STACK_SIZE); }
+    static float ASIN(float x) { return NativeInvoke::Invoke< float>(NATIVE_ASIN, x); }
+    static float ACOS(float x) { return NativeInvoke::Invoke< float>(NATIVE_ACOS, x); }
+    static float TAN(float x) { return NativeInvoke::Invoke< float>(NATIVE_TAN, x); }
+    static float ATAN(float x) { return NativeInvoke::Invoke< float>(NATIVE_ATAN, x); }
+    static float ATAN2(float x) { return NativeInvoke::Invoke< float>(NATIVE_ATAN2, x); }
+    static void SET_UP_TRIP_SKIP() { NativeInvoke::Invoke< ScriptVoid>(NATIVE_SET_UP_TRIP_SKIP); }
+    static void CLEAR_UP_TRIP_SKIP() { NativeInvoke::Invoke< ScriptVoid>(NATIVE_CLEAR_UP_TRIP_SKIP); }
+    static void SET_UP_TRIP_SKIP_AFTER_MISSION() { NativeInvoke::Invoke< ScriptVoid>(NATIVE_SET_UP_TRIP_SKIP_AFTER_MISSION); }
+    static void SET_UP_TRIP_SKIP_TO_BE_FINISHED_BY_SCRIPT() { NativeInvoke::Invoke< ScriptVoid>(NATIVE_SET_UP_TRIP_SKIP_TO_BE_FINISHED_BY_SCRIPT); }
+    static void SET_UP_TRIP_SKIP_FOR_VEHICLE_FINISHED_BY_SCRIPT() { NativeInvoke::Invoke< ScriptVoid>(NATIVE_SET_UP_TRIP_SKIP_FOR_VEHICLE_FINISHED_BY_SCRIPT); }
+    static u32 REGISTER_SAVE_HOUSE(float x, float y, float z, float heading, const char* roomName, s32 mapAreaName) { return NativeInvoke::Invoke< u32>(NATIVE_REGISTER_SAVE_HOUSE, x, y, z, heading, roomName, mapAreaName); }
+    static s32 GET_PROFILE_SETTING(u32 settingId) { return NativeInvoke::Invoke< s32>(NATIVE_GET_PROFILE_SETTING, settingId); }
+    static float GET_LINE_HEIGHT() { return NativeInvoke::Invoke< float>(NATIVE_GET_LINE_HEIGHT); }
+    static float GET_STRING_WIDTH(const char* textLabel) { return NativeInvoke::Invoke< float>(NATIVE_GET_STRING_WIDTH, textLabel); }
+    static float GET_STRING_WIDTH_WITH_NUMBER(const char* textLabel, s32 number) { return NativeInvoke::Invoke< float>(NATIVE_GET_STRING_WIDTH_WITH_NUMBER, textLabel, number); }
+    static s32 COMPARE_STRING(const char* literalString1, const char* literalString2) { return NativeInvoke::Invoke< s32>(NATIVE_COMPARE_STRING, literalString1, literalString2); }
+    static u32 ABSI(s32 value) { return NativeInvoke::Invoke< u32>(NATIVE_ABSI, value); }
+    static float ABSF(float value) { return NativeInvoke::Invoke< float>(NATIVE_ABSF, value); }
+    static u32 IS_SNIPER_BULLET_IN_AREA(float minX, float minY, float minZ, float maxX, float maxY, float maxZ) { return NativeInvoke::Invoke< u32>(NATIVE_IS_SNIPER_BULLET_IN_AREA, minX, minY, minZ, maxX, maxY, maxZ); }
+    static void GET_OVERRIDE_NO_SPRINTING_ON_PHONE_IN_MULTIPLAYER() { NativeInvoke::Invoke< ScriptVoid>(NATIVE_GET_OVERRIDE_NO_SPRINTING_ON_PHONE_IN_MULTIPLAYER); }
+    static s32 GET_BITS_IN_RANGE(s32 value, u32 start, u32 end) { return NativeInvoke::Invoke< s32>(NATIVE_GET_BITS_IN_RANGE, value, start, end); }
+    static const char* GET_EPISODE_NAME(u32 episodeId) { return NativeInvoke::Invoke< const char*>(NATIVE_GET_EPISODE_NAME, episodeId); }
 }

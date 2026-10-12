@@ -123,4 +123,41 @@ namespace ScriptNatives
     static void GET_TRAIN_PLAYER_WOULD_ENTER(int player, int* train) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_GET_TRAIN_PLAYER_WOULD_ENTER, player, train); }
     static b8 IS_IN_LAN_MODE() { return NativeInvoke::Invoke< b8>(NATIVE_IS_IN_LAN_MODE); }
     static u32 GET_NO_LAW_VEHICLES_DESTROYED_BY_LOCAL_PLAYER() { return NativeInvoke::Invoke< u32>(NATIVE_GET_NO_LAW_VEHICLES_DESTROYED_BY_LOCAL_PLAYER); }
+    static u32 GET_PLAYER_COLOUR(u32 playerId) { return NativeInvoke::Invoke< u32>(NATIVE_GET_PLAYER_COLOUR, playerId); }
+    static u32 GET_NO_OF_PLAYERS_IN_TEAM(u32 teamIndex) { return NativeInvoke::Invoke< u32>(NATIVE_GET_NO_OF_PLAYERS_IN_TEAM, teamIndex); }
+    static void SET_PLAYER_COLOUR(u32 playerId, u32 color) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_SET_PLAYER_COLOUR, playerId, color); }
+    static u32 PLAYER_HAS_FLASHING_STAR_AFTER_OFFENCE(u32 playerId) { return NativeInvoke::Invoke< u32>(NATIVE_PLAYER_HAS_FLASHING_STAR_AFTER_OFFENCE, playerId); }
+    static u32 IS_PLAYER_IN_INFO_ZONE(u32 playerId, u32 zoneId) { return NativeInvoke::Invoke< u32>(NATIVE_IS_PLAYER_IN_INFO_ZONE, playerId, zoneId); }
+    static void IS_PLAYER_IN_SHORTCUT_TAXI() { NativeInvoke::Invoke< ScriptVoid>(NATIVE_IS_PLAYER_IN_SHORTCUT_TAXI); }
+    static void DISABLE_PLAYER_SPRINT(u32 playerId, bool disable) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_DISABLE_PLAYER_SPRINT, playerId, disable); }
+    static void RELEASE_TWO_PLAYER_DISTANCE() { NativeInvoke::Invoke< ScriptVoid>(NATIVE_RELEASE_TWO_PLAYER_DISTANCE); }
+    static void SET_PLAYERS_CAN_BE_IN_SEPARATE_CARS(bool canThey) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_SET_PLAYERS_CAN_BE_IN_SEPARATE_CARS, canThey); }
+    static void IS_2PLAYER_GAME_GOING_ON() { NativeInvoke::Invoke< ScriptVoid>(NATIVE_IS_2PLAYER_GAME_GOING_ON); }
+    static void SET_HEADING_FOR_ATTACHED_PLAYER() { NativeInvoke::Invoke< ScriptVoid>(NATIVE_SET_HEADING_FOR_ATTACHED_PLAYER); }
+    static void IS_ATTACHED_PLAYER_HEADING_ACHIEVED() { NativeInvoke::Invoke< ScriptVoid>(NATIVE_IS_ATTACHED_PLAYER_HEADING_ACHIEVED); }
+    static void MAKE_ROOM_IN_PLAYER_GANG_FOR_MISSION_PEDS() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_MAKE_ROOM_IN_PLAYER_GANG_FOR_MISSION_PEDS); }
+    static void FORCE_INTERIOR_LIGHTING_FOR_PLAYER() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_FORCE_INTERIOR_LIGHTING_FOR_PLAYER); }
+    static void USE_DETONATOR() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_USE_DETONATOR); }
+    static void DO_WEAPON_STUFF_AT_START_OF_2P_GAME() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_DO_WEAPON_STUFF_AT_START_OF_2P_GAME); }
+    static void GIVE_REMOTE_CONTROLLED_MODEL_TO_PLAYER() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GIVE_REMOTE_CONTROLLED_MODEL_TO_PLAYER); }
+    static void GET_REMOTE_CONTROLLED_CAR() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_REMOTE_CONTROLLED_CAR); }
+    static void REMOVE_RC_BUGGY() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_REMOVE_RC_BUGGY); }
+    static void TAKE_REMOTE_CONTROL_OF_CAR() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_TAKE_REMOTE_CONTROL_OF_CAR); }
+    static void GET_TIME_SINCE_PLAYER_HIT_CAR() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_TIME_SINCE_PLAYER_HIT_CAR); }
+    static void GET_TIME_SINCE_PLAYER_HIT_PED() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_TIME_SINCE_PLAYER_HIT_PED); }
+    static void GET_TIME_SINCE_PLAYER_HIT_BUILDING() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_TIME_SINCE_PLAYER_HIT_BUILDING); }
+    static void GET_TIME_SINCE_PLAYER_HIT_OBJECT() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_TIME_SINCE_PLAYER_HIT_OBJECT); }
+    static void GET_TIME_SINCE_PLAYER_DROVE_ON_PAVEMENT() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_TIME_SINCE_PLAYER_DROVE_ON_PAVEMENT); }
+    static void GET_TIME_SINCE_PLAYER_RAN_LIGHT() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_TIME_SINCE_PLAYER_RAN_LIGHT); }
+    static void GET_TIME_SINCE_PLAYER_DROVE_AGAINST_TRAFFIC() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_TIME_SINCE_PLAYER_DROVE_AGAINST_TRAFFIC); }
+    static void FORCE_NET_PLAYER_INVISIBLE() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_FORCE_NET_PLAYER_INVISIBLE); }
+    static void AWARD_ACHIEVEMENT() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_AWARD_ACHIEVEMENT); }
+    static void IS_PLAYER_LOGGING_IN_NP() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_IS_PLAYER_LOGGING_IN_NP); }
+    static void IS_PLAYER_ONLINE_NP() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_IS_PLAYER_ONLINE_NP); }
+    static void IS_PLAYER_ONLINE_GAMESPY() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_IS_PLAYER_ONLINE_GAMESPY); }
+    static void GIVE_PLAYER_HELMET() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GIVE_PLAYER_HELMET); }
+    static void WHAT_WILL_PLAYER_PICKUP() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_WHAT_WILL_PLAYER_PICKUP); }
+    static void HAS_PLAYER_RANK_BEEN_UPGRADED() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_HAS_PLAYER_RANK_BEEN_UPGRADED); }
+    static void GET_LEFT_PLAYER_CASH_TO_REACH_LEVEL() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_LEFT_PLAYER_CASH_TO_REACH_LEVEL); }
+    static void GET_NEEDED_PLAYER_CASH_FOR_LEVEL() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_NEEDED_PLAYER_CASH_FOR_LEVEL); }
 }

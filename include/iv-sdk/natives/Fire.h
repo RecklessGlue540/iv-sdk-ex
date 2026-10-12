@@ -14,5 +14,12 @@ namespace ScriptNatives
     static void EXTINGUISH_FIRE_AT_POINT(float x, float y, float z, float radius) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_EXTINGUISH_FIRE_AT_POINT, x, y, z, radius); }
     static void ADD_EXPLOSION(float x, float y, float z, int exptype, float radius, b8 playsound, b8 novisual, float camshake) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_ADD_EXPLOSION, x, y, z, exptype, radius, playsound, novisual, camshake); }
     static b8 IS_EXPLOSION_IN_AREA(int expnum, float x0, float y0, float z0, float x1, float y1, float z1) { return NativeInvoke::Invoke< b8>(NATIVE_IS_EXPLOSION_IN_AREA, expnum, x0, y0, z0, x1, y1, z1); }
-    static b8 IS_EXPLOSION_IN_SPHERE(int expnum, float x, float y, float z, float radius) { return NativeInvoke::Invoke< b8>(NATIVE_IS_EXPLOSION_IN_SPHERE, expnum, x, y, z, radius); }
+    static b8 IS_EXPLOSION_IN_SPHERE(int expnum, float x, float y, float z, float radius) { return NativeInvoke::Invoke< b8>(NATIVE_IS_EXPLOSION_IN_SPHERE, expnum, x, y, z, radius); }static void START_SCRIPT_FIRE() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_START_SCRIPT_FIRE); }
+    static void REMOVE_ALL_SCRIPT_FIRES() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_REMOVE_ALL_SCRIPT_FIRES); }
+    static void START_CAR_FIRE() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_START_CAR_FIRE); }
+    static void START_CHAR_FIRE() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_START_CHAR_FIRE); }
+    static void START_OBJECT_FIRE() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_START_OBJECT_FIRE); }
+    static void SET_SCRIPT_FIRE_AUDIO() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_SCRIPT_FIRE_AUDIO); }
+    static void GET_NUMBER_OF_FIRES_IN_RANGE() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_NUMBER_OF_FIRES_IN_RANGE); }
+    static void GET_NUMBER_OF_FIRES_IN_AREA() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_NUMBER_OF_FIRES_IN_AREA); }
 }

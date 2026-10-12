@@ -20,4 +20,5 @@ namespace ScriptNatives
     static u32 TIMERA() { return NativeInvoke::Invoke< u32>(NATIVE_TIMERA); }
     static u32 TIMERB() { return NativeInvoke::Invoke< u32>(NATIVE_TIMERB); }
     static u32 TIMERC() { return NativeInvoke::Invoke< u32>(NATIVE_TIMERC); }
-    static u32 TIMESTEP() { return NativeInvoke::Invoke< u32>(NATIVE_TIMESTEP); }    static u32 TIMESTEP() { return NativeInvoke::Invoke< u32>(NATIVE_TIMESTEP); }}
+    static u32 TIMESTEP() { return NativeInvoke::Invoke< u32>(NATIVE_TIMESTEP); }
+}

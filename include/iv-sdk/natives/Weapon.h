@@ -33,4 +33,5 @@ namespace ScriptNatives
     static b8 GET_AMMO_IN_CLIP(Ped ped, unsigned int weapon, unsigned int* pAmmo) { return NativeInvoke::Invoke< b8>(NATIVE_GET_AMMO_IN_CLIP, ped, weapon, pAmmo); }
     static b8 GET_MAX_AMMO(Ped ped, unsigned int weapon, unsigned int* pMaxAmmo) { return NativeInvoke::Invoke< b8>(NATIVE_GET_MAX_AMMO, ped, weapon, pMaxAmmo); }
     static void ENABLE_MAX_AMMO_CAP(b8 enable) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_ENABLE_MAX_AMMO_CAP, enable); }
+    static void SET_AMMO_IN_CLIP() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_AMMO_IN_CLIP); }
 }

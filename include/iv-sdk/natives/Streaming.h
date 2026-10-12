@@ -39,4 +39,7 @@ namespace ScriptNatives
     static b8 IS_STREAMING_PRIORITY_REQUESTS() { return NativeInvoke::Invoke< b8>(NATIVE_IS_STREAMING_PRIORITY_REQUESTS); }
     static void SET_DITCH_POLICE_MODELS(b8 set) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_SET_DITCH_POLICE_MODELS, set); }
     static void SIMULATE_UPDATE_LOAD_SCENE() { NativeInvoke::Invoke< ScriptVoid>(NATIVE_SIMULATE_UPDATE_LOAD_SCENE); }
+    static void GET_PED_MODEL_FROM_INDEX() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_PED_MODEL_FROM_INDEX); }
+    static void GET_VEHICLE_MODEL_FROM_INDEX() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_VEHICLE_MODEL_FROM_INDEX); }
+    static void ALLOW_NETWORK_POPULATION_GROUP_CYCLING() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_ALLOW_NETWORK_POPULATION_GROUP_CYCLING); }
 }

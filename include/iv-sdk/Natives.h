@@ -21,6 +21,7 @@ file is licensed as part of the ScriptHook SDK.
 
 #include "natives/Audio.h"
 #include "natives/Brain.h"
+#include "natives/BuiltIn.h"
 #include "natives/Camera.h"
 #include "natives/Clock.h"
 #include "natives/Cutscene.h"

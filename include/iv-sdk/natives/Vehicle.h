@@ -317,4 +317,27 @@ namespace ScriptNatives
     static b8 CREATE_EMERGENCY_SERVICES_CAR_RETURN_DRIVER(unsigned int model, float x, float y, float z, Vehicle* car, Ped* cardriver, Ped* carpass) { return NativeInvoke::Invoke< b8>(NATIVE_CREATE_EMERGENCY_SERVICES_CAR_RETURN_DRIVER, model, x, y, z, car, cardriver, carpass); }
     static b8 CREATE_EMERGENCY_SERVICES_CAR_THEN_WALK(unsigned int model, float x, float y, float z) { return NativeInvoke::Invoke< b8>(NATIVE_CREATE_EMERGENCY_SERVICES_CAR_THEN_WALK, model, x, y, z); }
     static b8 HAS_RESPRAY_HAPPENED() { return NativeInvoke::Invoke< b8>(NATIVE_HAS_RESPRAY_HAPPENED); }
+    static void CREATE_CAR_GENERATOR_WITH_PLATE() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_CREATE_CAR_GENERATOR_WITH_PLATE); }
+    static void SET_CAR_ON_GROUND_PROPERLY() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_CAR_ON_GROUND_PROPERLY); }
+    static void IS_CAR_STOPPED_IN_AREA_2D() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_IS_CAR_STOPPED_IN_AREA_2D); }
+    static void GET_CAR_SIREN_HEALTH() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_CAR_SIREN_HEALTH); }
+    static void GET_CURRENT_PLAYBACK_NUMBER_FOR_CAR() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_CURRENT_PLAYBACK_NUMBER_FOR_CAR); }
+    static void ATTACH_CAR_TO_OBJECT_PHYSICALLY() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_ATTACH_CAR_TO_OBJECT_PHYSICALLY); }
+    static void IS_RECORDING_GOING_ON_FOR_CAR() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_IS_RECORDING_GOING_ON_FOR_CAR); }
+    static void FIND_POSITION_IN_RECORDING() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_FIND_POSITION_IN_RECORDING); }
+    static void FIND_TIME_POSITION_IN_RECORDING() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_FIND_TIME_POSITION_IN_RECORDING); }
+    static void GET_CLOSEST_CAR() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_CLOSEST_CAR); }
+    static void STOP_RECORDING_CAR() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_STOP_RECORDING_CAR); }
+    static void DISPLAY_PLAYBACK_RECORDED_CAR() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_DISPLAY_PLAYBACK_RECORDED_CAR); }
+    static void GET_VEHICLE_CLASS() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_VEHICLE_CLASS); }
+    static void FIND_TRAIN_DIRECTION() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_FIND_TRAIN_DIRECTION); }
+    static void GET_NEXT_STATION_FOR_TRAIN() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_NEXT_STATION_FOR_TRAIN); }
+    static void GET_CURRENT_STATION_FOR_TRAIN() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_CURRENT_STATION_FOR_TRAIN); }
+    static void GET_TIME_TIL_NEXT_STATION() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_TIME_TIL_NEXT_STATION); }
+    static void GET_STATION_NAME() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_STATION_NAME); }
+    static void SET_CAR_HAS_BEEN_CREATED_IN_INTERIOR() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_CAR_HAS_BEEN_CREATED_IN_INTERIOR); }
+    static void GET_HEIGHT_OF_VEHICLE() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_HEIGHT_OF_VEHICLE); }
+    static void GET_TOTAL_DURATION_OF_CAR_RECORDING() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_TOTAL_DURATION_OF_CAR_RECORDING); }
+    static void GET_ENGINE_HEALTH() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_ENGINE_HEALTH); }
+    static void GET_PETROL_TANK_HEALTH() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_PETROL_TANK_HEALTH); }
 }

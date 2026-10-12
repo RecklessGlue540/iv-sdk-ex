@@ -201,7 +201,6 @@ namespace ScriptNatives
     static b8 NETWORK_IS_NETWORK_AVAILABLE() { return NativeInvoke::Invoke< b8>(NATIVE_NETWORK_IS_NETWORK_AVAILABLE); }
     static b8 NETWORK_IS_PLAYER_TYPING(Player playerIndex) { return NativeInvoke::Invoke< b8>(NATIVE_NETWORK_IS_PLAYER_TYPING, playerIndex); }
     static b8 NETWORK_IS_ROCKSTART_SESSION_ID_VALID() { return NativeInvoke::Invoke< b8>(NATIVE_NETWORK_IS_ROCKSTART_SESSION_ID_VALID); }
-    //static b8 NETWORK_IS_SESSION_ADVERTISED() { return NativeInvoke::Invoke< b8>(NATIVE_NETWORK_IS_SESSION_ADVERTISED); }
     static b8 NETWORK_IS_SESSION_ADVERTISE() { return NativeInvoke::Invoke< b8>(NATIVE_NETWORK_IS_SESSION_ADVERTISE); }
     static b8 NETWORK_PLAYER_HAS_COMM_PRIVS() { return NativeInvoke::Invoke< b8>(NATIVE_NETWORK_PLAYER_HAS_COMM_PRIVS); }
     static b8 NETWORK_PLAYER_HAS_KEYBOARD(Player playerIndex) { return NativeInvoke::Invoke< b8>(NATIVE_NETWORK_PLAYER_HAS_KEYBOARD, playerIndex); }
@@ -214,4 +213,39 @@ namespace ScriptNatives
     static u32 NETWORK_GET_NUM_OPEN_PUBLIC_SLOTS() { return NativeInvoke::Invoke< u32>(NATIVE_NETWORK_GET_NUM_OPEN_PUBLIC_SLOTS); }
     static u32 NETWORK_GET_NUM_PARTY_MEMBERS() { return NativeInvoke::Invoke< u32>(NATIVE_NETWORK_GET_NUM_PARTY_MEMBERS); }
     static u32 NETWORK_GET_PLAYER_ID_OF_NEXT_TEXT_CHAT() { return NativeInvoke::Invoke< u32>(NATIVE_NETWORK_GET_PLAYER_ID_OF_NEXT_TEXT_CHAT); }
+    static void ADD_NETWORK_RESTART() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_ADD_NETWORK_RESTART); }
+    static void REMOVE_ALL_NETWORK_RESTART_POINTS() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_REMOVE_ALL_NETWORK_RESTART_POINTS); }
+    static void HOW_LONG_HAS_NETWORK_PLAYER_BEEN_DEAD_FOR() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_HOW_LONG_HAS_NETWORK_PLAYER_BEEN_DEAD_FOR); }
+    static void FIND_NETWORK_KILLER_OF_PLAYER() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_FIND_NETWORK_KILLER_OF_PLAYER); }
+    static void GET_DESTROYER_OF_NETWORK_ID() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_DESTROYER_OF_NETWORK_ID); }
+    static void IS_CHAR_ON_PLAYER_MACHINE() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_IS_CHAR_ON_PLAYER_MACHINE); }
+    static void IS_VEHICLE_ON_PLAYER_MACHINE() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_IS_VEHICLE_ON_PLAYER_MACHINE); }
+    static void IS_OBJECT_ON_PLAYER_MACHINE() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_IS_OBJECT_ON_PLAYER_MACHINE); }
+    static void SET_TEAM_COLOUR() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_TEAM_COLOUR); }
+    static void GET_TEAM_COLOUR() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_TEAM_COLOUR); }
+    static void NETWORK_IS_LINK_CONNECTED() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_NETWORK_IS_LINK_CONNECTED); }
+    static void NETWORK_GET_FRIEND_NAME() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_NETWORK_GET_FRIEND_NAME); }
+    static void NETWORK_IS_FRIEND_ONLINE() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_NETWORK_IS_FRIEND_ONLINE); }
+    static void NETWORK_GET_MET_PLAYER_NAME() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_NETWORK_GET_MET_PLAYER_NAME); }
+    static void NETWORK_GET_UNACCEPTED_INVITER_NAME() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_NETWORK_GET_UNACCEPTED_INVITER_NAME); }
+    static void NETWORK_ACCEPT_INVITE() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_NETWORK_ACCEPT_INVITE); }
+    static void NETWORK_JOIN_GAME() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_NETWORK_JOIN_GAME); }
+    static void NETWORK_GET_FRIENDLY_FIRE_OPTION() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_NETWORK_GET_FRIENDLY_FIRE_OPTION); }
+    static void NETWORK_GET_HEALTH_RETICULE_OPTION() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_NETWORK_GET_HEALTH_RETICULE_OPTION); }
+    static void NETWORK_GET_TEAM_OPTION() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_NETWORK_GET_TEAM_OPTION); }
+    static void NETWORK_RESTORE_GAME_CONFIG() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_NETWORK_RESTORE_GAME_CONFIG); }
+    static void RESTORE_SCRIPT_VALUES_FOR_NETWORK_GAME() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_RESTORE_SCRIPT_VALUES_FOR_NETWORK_GAME); }
+    static void SET_NETWORK_ID_STOP_CLONING_FOR_ENEMIES() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_NETWORK_ID_STOP_CLONING_FOR_ENEMIES); }
+    static void SET_CAR_STOP_CLONING() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_CAR_STOP_CLONING); }
+    static void SET_OBJECT_STOP_CLONING() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_OBJECT_STOP_CLONING); }
+    static void STORE_DAMAGE_TRACKER_FOR_NETWORK_PLAYER() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_STORE_DAMAGE_TRACKER_FOR_NETWORK_PLAYER); }
+    static void IS_SPHERE_VISIBLE_TO_ANOTHER_MACHINE() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_IS_SPHERE_VISIBLE_TO_ANOTHER_MACHINE); }
+    static void HAS_NET_ID_BEEN_CLONED() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_HAS_NET_ID_BEEN_CLONED); }
+    static void RESERVE_NETWORK_MISSION_OBJECTS() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_RESERVE_NETWORK_MISSION_OBJECTS); }
+    static void RESERVE_NETWORK_MISSION_PEDS() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_RESERVE_NETWORK_MISSION_PEDS); }
+    static void CAN_REGISTER_MISSION_ENTITIES() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_CAN_REGISTER_MISSION_ENTITIES); }
+    static void SET_IGNORE_SERVER_UPDATE() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_IGNORE_SERVER_UPDATE); }
+    static void IS_IN_MP_TUTORIAL() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_IS_IN_MP_TUTORIAL); }
+    static void GET_SAFE_LOCAL_RESTART_COORDS() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_SAFE_LOCAL_RESTART_COORDS); }
+    static void GET_PLAYER_RANK_LEVEL_DURING_MP() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_PLAYER_RANK_LEVEL_DURING_MP); }
 }

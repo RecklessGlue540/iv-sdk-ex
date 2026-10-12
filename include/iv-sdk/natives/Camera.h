@@ -185,4 +185,8 @@ namespace ScriptNatives
     static void SET_BLOCK_CAMERA_TOGGLE(b8 b1) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_SET_BLOCK_CAMERA_TOGGLE, b1); }
     static void SET_FOV_CHANNEL_SCRIPT(b8 b1) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_SET_FOV_CHANNEL_SCRIPT, b1); }
     static void SET_TIME_CYCLE_FAR_CLIP_DISABLED(b8 b1) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_SET_TIME_CYCLE_FAR_CLIP_DISABLED, b1); }
+    static u32 IS_CAM_COLLIDING(u32 a1, u32 a2) { return NativeInvoke::Invoke< u32>(NATIVE_IS_CAM_COLLIDING, a1, a2); }
+    static void SET_CAM_STATE(u32 cam, u32 state) { NativeInvoke::Invoke< u32>(NATIVE_SET_CAM_STATE, cam, state); }
+    static u32 GET_CAM_STATE(u32 cam) { return NativeInvoke::Invoke< u32>(NATIVE_GET_CAM_STATE, cam); }
+    static u32 COUNT_SCRIPT_CAMS_BY_TYPE_AND_OR_STATE(u32 type, u32 a2, u32, u32 a3) { return NativeInvoke::Invoke< u32>(NATIVE_COUNT_SCRIPT_CAMS_BY_TYPE_AND_OR_STATE, type, a2, a3); }
 }

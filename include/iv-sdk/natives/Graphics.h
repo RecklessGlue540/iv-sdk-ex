@@ -66,6 +66,15 @@ namespace ScriptNatives
     static void DRAW_TOPLEVEL_SPRITE(unsigned int texture, float Unk760, float Unk761, float Unk762, float Unk763, float angle, int r, int g, int b, int a) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_DRAW_TOPLEVEL_SPRITE, texture, Unk760, Unk761, Unk762, Unk763, angle, r, g, b, a); }
     static void GET_PHYSICAL_SCREEN_RESOLUTION(float* x, float* y) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_GET_PHYSICAL_SCREEN_RESOLUTION, x, y); }
     static void TOGGLE_TOPLEVEL_SPRITE(b8 toggle) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_TOGGLE_TOPLEVEL_SPRITE, toggle); }
-    //static void REMOVE_SPHERE(unsigned int sphere) { NativeInvoke::Invoke< ScriptVoid>(NATIVE_REMOVE_SPHERE, sphere); }
-    static Texture GET_TEXTURE_FROM_STREAMED_TXD(const ch* txdName, const ch* textureName) { return NativeInvoke::Invoke< Texture>(NATIVE_GET_TEXTURE_FROM_STREAMED_TXD, txdName, textureName); }
+    static Texture GET_TEXTURE_FROM_STREAMED_TXD(const char* txdName, const char* textureName) { return NativeInvoke::Invoke< Texture>(NATIVE_GET_TEXTURE_FROM_STREAMED_TXD, txdName, textureName); }
+    static void ADD_SPHERE() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_ADD_SPHERE); }
+    static void REMOVE_SPHERE() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_REMOVE_SPHERE); }
+    static void CREATE_USER_3D_MARKER() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_CREATE_USER_3D_MARKER); }
+    static void LOAD_TXD() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_LOAD_TXD); }
+    static void GET_TEXTURE_FROM_STREAMED_TXD() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_TEXTURE_FROM_STREAMED_TXD); }
+    static void START_PTFX() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_START_PTFX); }
+    static void START_PTFX_ON_PED() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_START_PTFX_ON_PED); }
+    static void START_PTFX_ON_PED_BONE() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_START_PTFX_ON_PED_BONE); }
+    static void START_PTFX_ON_VEH() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_START_PTFX_ON_VEH); }
+    static void START_PTFX_ON_OBJ_BONE() { NativeInvoke::Invoke<ScriptVoid>(NATIVE_START_PTFX_ON_OBJ_BONE); }
 }

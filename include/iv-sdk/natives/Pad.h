@@ -40,4 +40,9 @@ namespace ScriptNatives
     static b8 IS_NUMLOCK_ENABLED() { return NativeInvoke::Invoke< b8>(NATIVE_IS_NUMLOCK_ENABLED); }
     static b8 IS_USING_CONTROLLER() { return NativeInvoke::Invoke< b8>(NATIVE_IS_USING_CONTROLLER); }
     static b8 GET_TEXT_INPUT_ACTIVE() { return NativeInvoke::Invoke< b8>(NATIVE_GET_TEXT_INPUT_ACTIVE); }
+    static s32 GET_CONTROL_VALUE(u32 control, u32 inputType) { return NativeInvoke::Invoke< s32>(NATIVE_GET_CONTROL_VALUE, control, inputType); }
+    static void GET_MOTION_SENSOR_VALUES() { NativeInvoke::Invoke< ScriptVoid>(NATIVE_GET_MOTION_SENSOR_VALUES); }
+    static void GET_PAD_ORIENTATION() { NativeInvoke::Invoke< ScriptVoid>(NATIVE_GET_PAD_ORIENTATION); }
+    static void GET_MOTION_CONTROLS_ENABLED() { NativeInvoke::Invoke< ScriptVoid>(NATIVE_GET_MOTION_CONTROLS_ENABLED); }
+    static void SET_ALL_MOTION_CONTROL_PREFERENCES_ON_OFF() { NativeInvoke::Invoke< ScriptVoid>(NATIVE_SET_ALL_MOTION_CONTROL_PREFERENCES_ON_OFF); }
 }

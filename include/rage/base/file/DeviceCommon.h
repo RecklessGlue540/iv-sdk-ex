@@ -49,7 +49,7 @@ namespace rage
         static inline int& g_nMaxMountPoints = **(int**)IVSDKEx::PatternScanner::Get("fiDevice", "g_nMaxMountPoints", 2);
 
     private:
-        static inline auto ms_pSetPath      = (u32(__thiscall*)(fiDevice*, char*, bool))IVSDKEx::PatternScanner::Get("fiDevice", "SetPath");
+        static inline auto ms_pSetPath      = (u32(__thiscall*)(fiDevice*, const char*, bool))IVSDKEx::PatternScanner::Get("fiDevice", "SetPath");
         static inline auto ms_pSetMountPath = (u32(__thiscall*)(fiDevice*, const char*))IVSDKEx::PatternScanner::Get("fiDevice", "SetMountPath");
         static inline auto ms_pClose        = (u32(__thiscall*)(fiDevice*))injector::GetBranchDestination(IVSDKEx::PatternScanner::Get("fiDevice", "Close")).get();
         static inline auto ms_pMount        = (char(__cdecl*)(const char*, fiDeviceLocal*, int))IVSDKEx::PatternScanner::Get("fiDevice", "Mount");

@@ -27,8 +27,8 @@ namespace rage
 
     private:
         static inline auto ms_pCtor         = (void(__thiscall*)(fiPackfile*))IVSDKEx::PatternScanner::Get("fiPackfile", "ctor");
-        static inline auto ms_pOpenPackfile = (bool(__thiscall*)(fiPackfile*, char*, char, char, int))IVSDKEx::PatternScanner::Get("fiPackfile", "OpenPackfile");
-        static inline auto ms_pMount        = (bool(__thiscall*)(fiPackfile*, char*))IVSDKEx::PatternScanner::Get("fiPackfile", "Mount");
+        static inline auto ms_pOpenPackfile = (bool(__thiscall*)(fiPackfile*, const char*, char, char, int))IVSDKEx::PatternScanner::Get("fiPackfile", "OpenPackfile");
+        static inline auto ms_pMount        = (bool(__thiscall*)(fiPackfile*, const char*))IVSDKEx::PatternScanner::Get("fiPackfile", "Mount");
     };
     VALIDATE_SIZE(fiPackfile, 0x478);
 }

@@ -2,6 +2,7 @@
 
 #include "../../Common.h"
 #include "../../deps/injector/injector.hpp"
+#include "../base/vector/Vector4.h"
 
 namespace rage
 {
@@ -10,11 +11,14 @@ namespace rage
     public:
         struct Info
         {
-            u32* ReturnValue;
+            u32* ResultPtr;
             u32 ParamCount;
             u32* Params;
-            u32 field_C; // always 0?
+            u32 BufferCount;
+            float* Orig[4];
+            Vector4 Buffer[4];
         };
+        VALIDATE_SIZE(Info, 0x60);
 
         using CommandFunction = void(__cdecl*)(scrThread::Info&);
 
@@ -58,6 +62,6 @@ namespace rage
     private:
         static inline auto ms_pRegisterCommandNoChecks = (u32(__stdcall*)(u32, CommandFunction))injector::GetBranchDestination(IVSDKEx::PatternScanner::Get("scrThread", "RegisterCommandNoChecks")).get();
         static inline auto ms_pRegisterCommand         = (u32(__cdecl*)(u32, CommandFunction))IVSDKEx::PatternScanner::Get("scrThread", "RegisterCommand");
-        static inline auto ms_pLookupCommandFunction       = (CommandFunction(__stdcall*)(u32))injector::GetBranchDestination(IVSDKEx::PatternScanner::Get("scrThread", "LookupCommandFunction")).get();
+        static inline auto ms_pLookupCommandFunction   = (CommandFunction(__stdcall*)(u32))injector::GetBranchDestination(IVSDKEx::PatternScanner::Get("scrThread", "LookupCommandFunction")).get();
     };
 }

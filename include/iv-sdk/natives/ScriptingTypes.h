@@ -16,7 +16,11 @@
 // We shall use ScriptVoid instead of explicit void because some 
 // of our template code return values.
 using ScriptVoid = u32;
+// A PoolHandle is the handle of an object in a pool.
+// For example, CPeds are part of CPed::_ms_pPool,
+// you can get the CPed pointer of a ped handle by calling CPed::GetAt(handle) and the handle of that pointer by calling CPed::GetIndex(pointer).
 using PoolHandle = u32;
+// A ScriptTxd is the index of a texture dictionary.
 using ScriptTxd = u32;
 using ScriptTexture = u32;
 using ScriptBlip = u32;

@@ -100,12 +100,12 @@ namespace ScriptNatives
         return NativeInvoke::Invoke<bool>(NATIVE_IS_AUTO_AIMING_ON);
     }
 
-    static bool IS_BUTTON_JUST_PRESSED(u32 padIndex, u32 button)
+    static bool IS_BUTTON_JUST_PRESSED(u32 padIndex, eButton button)
     {
         return NativeInvoke::Invoke<bool>(NATIVE_IS_BUTTON_JUST_PRESSED, padIndex, button);
     }
 
-    static bool IS_BUTTON_PRESSED(u32 padIndex, u32 button)
+    static bool IS_BUTTON_PRESSED(u32 padIndex, eButton button)
     {
         return NativeInvoke::Invoke<bool>(NATIVE_IS_BUTTON_PRESSED, padIndex, button);
     }

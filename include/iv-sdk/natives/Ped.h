@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../../core/peds/PedVariationMgr.h"
+
 namespace ScriptNatives
 {
     static void ADD_ARMOUR_TO_CHAR(PoolHandle ped, u32 amount)
@@ -63,7 +65,7 @@ namespace ScriptNatives
     }
 
     // type: force = 0, impulse = 1, external force = 2, external impulse = 3, torque = 4
-    static void APPLY_FORCE_TO_PED(PoolHandle ped, u32 type, float forceX, float forceY, float forceZ, float offsetX, float offsetY, float offsetZ, u32 component, bool localForce, bool localOffset, bool scaleByMass)
+    static void APPLY_FORCE_TO_PED(PoolHandle ped, u32 type, float forceX, float forceY, float forceZ, float offsetX, float offsetY, float offsetZ, ePedVarComp component, bool localForce, bool localOffset, bool scaleByMass)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_APPLY_FORCE_TO_PED, ped, type, forceX, forceY, forceZ, offsetX, offsetY, offsetZ, component, localForce, localOffset, scaleByMass);
     }
@@ -505,7 +507,7 @@ namespace ScriptNatives
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_CHAR_COORDINATES, ped, x, y, z);
     }
 
-    static u32 GET_CHAR_DRAWABLE_VARIATION(PoolHandle ped, u32 component)
+    static u32 GET_CHAR_DRAWABLE_VARIATION(PoolHandle ped, ePedVarComp component)
     {
         return NativeInvoke::Invoke<u32>(NATIVE_GET_CHAR_DRAWABLE_VARIATION, ped, component);
     }
@@ -605,7 +607,7 @@ namespace ScriptNatives
         return NativeInvoke::Invoke<bool>(NATIVE_GET_CHAR_SWIM_STATE, ped, state);
     }
 
-    static u32 GET_CHAR_TEXTURE_VARIATION(PoolHandle ped, u32 component)
+    static u32 GET_CHAR_TEXTURE_VARIATION(PoolHandle ped, ePedVarComp component)
     {
         return NativeInvoke::Invoke<u32>(NATIVE_GET_CHAR_TEXTURE_VARIATION, ped, component);
     }
@@ -715,12 +717,12 @@ namespace ScriptNatives
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_NTH_GROUP_MEMBER, pedGroupIndex, n, ped);
     }
 
-    static u32 GET_NUMBER_OF_CHAR_DRAWABLE_VARIATIONS(PoolHandle ped, u32 component)
+    static u32 GET_NUMBER_OF_CHAR_DRAWABLE_VARIATIONS(PoolHandle ped, ePedVarComp component)
     {
         return NativeInvoke::Invoke<u32>(NATIVE_GET_NUMBER_OF_CHAR_DRAWABLE_VARIATIONS, ped, component);
     }
 
-    static u32 GET_NUMBER_OF_CHAR_TEXTURE_VARIATIONS(PoolHandle ped, u32 component, u32 drawableNumber)
+    static u32 GET_NUMBER_OF_CHAR_TEXTURE_VARIATIONS(PoolHandle ped, ePedVarComp component, u32 drawableNumber)
     {
         return NativeInvoke::Invoke<u32>(NATIVE_GET_NUMBER_OF_CHAR_TEXTURE_VARIATIONS, ped, component, drawableNumber);
     }
@@ -1550,7 +1552,7 @@ namespace ScriptNatives
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_CHAR_COLLISION, ped, set);
     }
 
-    static void SET_CHAR_COMPONENT_VARIATION(PoolHandle ped, u32 component, s32 modelVariation, u32 textureVariation)
+    static void SET_CHAR_COMPONENT_VARIATION(PoolHandle ped, ePedVarComp component, s32 modelVariation, u32 textureVariation)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_CHAR_COMPONENT_VARIATION, ped, component, modelVariation, textureVariation);
     }

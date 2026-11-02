@@ -1,10 +1,13 @@
 #pragma once
 
+#include "../../core/weapons/WeaponType.h"
+#include "../../core/weapons/WeaponSlot.h"
+
 namespace ScriptNatives
 {
-    static void ADD_AMMO_TO_CHAR(PoolHandle ped, u32 weapon, u32 amount)
+    static void ADD_AMMO_TO_CHAR(PoolHandle ped, eWeaponType weaponType, u32 amount)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_ADD_AMMO_TO_CHAR, ped, weapon, amount);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_ADD_AMMO_TO_CHAR, ped, weaponType, amount);
     }
 
     static void CLEAR_CAR_LAST_WEAPON_DAMAGE(PoolHandle vehicle)
@@ -32,74 +35,74 @@ namespace ScriptNatives
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_FORCE_CHAR_TO_DROP_WEAPON, ped);
     }
 
-    static void GET_AMMO_IN_CHAR_WEAPON(PoolHandle ped, u32 weapon, u32* ammo)
+    static void GET_AMMO_IN_CHAR_WEAPON(PoolHandle ped, eWeaponType weaponType, u32* ammo)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_AMMO_IN_CHAR_WEAPON, ped, weapon, ammo);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_AMMO_IN_CHAR_WEAPON, ped, weaponType, ammo);
     }
 
-    static bool GET_AMMO_IN_CLIP(PoolHandle ped, u32 weapon, u32* ammo)
+    static bool GET_AMMO_IN_CLIP(PoolHandle ped, eWeaponType weaponType, u32* ammo)
     {
-        return NativeInvoke::Invoke<bool>(NATIVE_GET_AMMO_IN_CLIP, ped, weapon, ammo);
+        return NativeInvoke::Invoke<bool>(NATIVE_GET_AMMO_IN_CLIP, ped, weaponType, ammo);
     }
 
-    static void GET_CHAR_WEAPON_IN_SLOT(PoolHandle ped, u32 slot, u32* weaponType, u32* ammo, s32* modelHash)
+    static void GET_CHAR_WEAPON_IN_SLOT(PoolHandle ped, eWeaponSlot slot, eWeaponType* weaponType, u32* ammo, s32* modelHash)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_CHAR_WEAPON_IN_SLOT, ped, slot, weaponType, ammo, modelHash);
     }
 
-    static bool GET_CURRENT_CHAR_WEAPON(PoolHandle ped, u32* weaponType)
+    static bool GET_CURRENT_CHAR_WEAPON(PoolHandle ped, eWeaponSlot* weaponType)
     {
         return NativeInvoke::Invoke<bool>(NATIVE_GET_CURRENT_CHAR_WEAPON, ped, weaponType);
     }
 
-    static bool GET_MAX_AMMO(PoolHandle ped, u32 weaponType, u32* maxAmmo)
+    static bool GET_MAX_AMMO(PoolHandle ped, eWeaponType weaponType, u32* maxAmmo)
     {
         return NativeInvoke::Invoke<bool>(NATIVE_GET_MAX_AMMO, ped, weaponType, maxAmmo);
     }
 
-    static void GET_MAX_AMMO_IN_CLIP(PoolHandle ped, u32 weaponType, u32* maxAmmo)
+    static void GET_MAX_AMMO_IN_CLIP(PoolHandle ped, eWeaponType weaponType, u32* maxAmmo)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_MAX_AMMO_IN_CLIP, ped, weaponType, maxAmmo);
     }
 
-    static void GET_WEAPONTYPE_MODEL(u32 weapontype, u32* modelHash)
+    static void GET_WEAPONTYPE_MODEL(eWeaponType weaponType, u32* modelHash)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_WEAPONTYPE_MODEL, weapontype, modelHash);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_WEAPONTYPE_MODEL, weaponType, modelHash);
     }
 
-    static void GET_WEAPONTYPE_SLOT(u32 weapontype, u32* slot)
+    static void GET_WEAPONTYPE_SLOT(eWeaponType weaponType, eWeaponSlot* slot)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_WEAPONTYPE_SLOT, weapontype, slot);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_WEAPONTYPE_SLOT, weaponType, slot);
     }
 
-    static void GIVE_DELAYED_WEAPON_TO_CHAR(PoolHandle ped, u32 weapontype, s32 delaytime, bool setAsActiveWeapon)
+    static void GIVE_DELAYED_WEAPON_TO_CHAR(PoolHandle ped, eWeaponType weaponType, s32 delaytime, bool setAsActiveWeapon)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GIVE_DELAYED_WEAPON_TO_CHAR, ped, weapontype, delaytime, setAsActiveWeapon);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GIVE_DELAYED_WEAPON_TO_CHAR, ped, weaponType, delaytime, setAsActiveWeapon);
     }
 
-    static void GIVE_WEAPON_TO_CHAR(PoolHandle ped, u32 weapontype, u32 ammo, bool setAsActiveWeapon)
+    static void GIVE_WEAPON_TO_CHAR(PoolHandle ped, eWeaponType weaponType, u32 ammo, bool setAsActiveWeapon)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GIVE_WEAPON_TO_CHAR, ped, weapontype, ammo, setAsActiveWeapon);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GIVE_WEAPON_TO_CHAR, ped, weaponType, ammo, setAsActiveWeapon);
     }
 
-    static bool HAS_CAR_BEEN_DAMAGED_BY_WEAPON(PoolHandle vehicle, u32 weapontype)
+    static bool HAS_CAR_BEEN_DAMAGED_BY_WEAPON(PoolHandle vehicle, eWeaponType weaponType)
     {
-        return NativeInvoke::Invoke<bool>(NATIVE_HAS_CAR_BEEN_DAMAGED_BY_WEAPON, vehicle, weapontype);
+        return NativeInvoke::Invoke<bool>(NATIVE_HAS_CAR_BEEN_DAMAGED_BY_WEAPON, vehicle, weaponType);
     }
 
-    static bool HAS_CHAR_BEEN_DAMAGED_BY_WEAPON(PoolHandle ped, u32 weapontype)
+    static bool HAS_CHAR_BEEN_DAMAGED_BY_WEAPON(PoolHandle ped, eWeaponType weaponType)
     {
-        return NativeInvoke::Invoke<bool>(NATIVE_HAS_CHAR_BEEN_DAMAGED_BY_WEAPON, ped, weapontype);
+        return NativeInvoke::Invoke<bool>(NATIVE_HAS_CHAR_BEEN_DAMAGED_BY_WEAPON, ped, weaponType);
     }
 
-    static bool HAS_CHAR_GOT_WEAPON(PoolHandle ped, u32 weapontype)
+    static bool HAS_CHAR_GOT_WEAPON(PoolHandle ped, eWeaponType weaponType)
     {
-        return NativeInvoke::Invoke<bool>(NATIVE_HAS_CHAR_GOT_WEAPON, ped, weapontype);
+        return NativeInvoke::Invoke<bool>(NATIVE_HAS_CHAR_GOT_WEAPON, ped, weaponType);
     }
 
-    static bool HAS_OBJECT_BEEN_DAMAGED_BY_WEAPON(PoolHandle obj, u32 weapontype)
+    static bool HAS_OBJECT_BEEN_DAMAGED_BY_WEAPON(PoolHandle obj, eWeaponType weaponType)
     {
-        return NativeInvoke::Invoke<bool>(NATIVE_HAS_OBJECT_BEEN_DAMAGED_BY_WEAPON, obj, weapontype);
+        return NativeInvoke::Invoke<bool>(NATIVE_HAS_OBJECT_BEEN_DAMAGED_BY_WEAPON, obj, weaponType);
     }
 
     static void HIDE_CHAR_WEAPON_FOR_SCRIPTED_CUTSCENE(PoolHandle ped, bool hide)
@@ -118,22 +121,22 @@ namespace ScriptNatives
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_REMOVE_ALL_CHAR_WEAPONS, ped);
     }
 
-    static void REMOVE_WEAPON_FROM_CHAR(PoolHandle ped, u32 weaponType)
+    static void REMOVE_WEAPON_FROM_CHAR(PoolHandle ped, eWeaponType weaponType)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_REMOVE_WEAPON_FROM_CHAR, ped, weaponType);
     }
 
-    static void SELECT_WEAPONS_FOR_VEHICLE(PoolHandle vehicle, u32 weaponType)
+    static void SELECT_WEAPONS_FOR_VEHICLE(PoolHandle vehicle, eWeaponType weaponType)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_SELECT_WEAPONS_FOR_VEHICLE, vehicle, weaponType);
     }
 
-    static void SET_AMMO_IN_CLIP(PoolHandle ped, u32 weaponType, u32 ammo)
+    static void SET_AMMO_IN_CLIP(PoolHandle ped, eWeaponType weaponType, u32 ammo)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_AMMO_IN_CLIP, ped, weaponType, ammo);
     }
 
-    static void SET_CHAR_AMMO(PoolHandle ped, u32 weaponType, u32 ammo)
+    static void SET_CHAR_AMMO(PoolHandle ped, eWeaponType weaponType, u32 ammo)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_CHAR_AMMO, ped, weaponType, ammo);
     }
@@ -155,7 +158,7 @@ namespace ScriptNatives
     }
     */
 
-    static void SET_CURRENT_CHAR_WEAPON(PoolHandle ped, u32 weaponType, bool handPedWeapon)
+    static void SET_CURRENT_CHAR_WEAPON(PoolHandle ped, eWeaponType weaponType, bool handPedWeapon)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_CURRENT_CHAR_WEAPON, ped, weaponType, handPedWeapon);
     }

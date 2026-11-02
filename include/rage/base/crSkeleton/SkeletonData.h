@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../../../Common.h"
+#include "BoneIds.h"
 
 namespace rage
 {
@@ -9,7 +9,7 @@ namespace rage
     public:
         char* m_Name;
         u8 gap_4[0x10];
-        u16 m_BoneID;
+        AnimationBoneTags m_BoneID;
         u8 gap_16[0xCA];
     };
     VALIDATE_SIZE(crSkeletonData, 0xE0);

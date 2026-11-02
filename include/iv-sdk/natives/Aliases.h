@@ -1856,47 +1856,47 @@ namespace ScriptNatives
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_TASK_WARP_CHAR_INTO_CAR_AS_PASSENGER, ped, vehicle, seatIndex);
     }
 
-    static void TASK_VEHICLE_DRIVE_TO_COORD(PoolHandle ped, PoolHandle vehicle, float x, float y, float z, float speed, s32 drivingStyle, s32 carModelHash, s32 drivingMode, float targetRadius, float straightLineDist)
+    static void TASK_VEHICLE_DRIVE_TO_COORD(PoolHandle ped, PoolHandle vehicle, float x, float y, float z, float speed, eDrivingStyle drivingStyle, s32 carModelHash, s32 drivingMode, float targetRadius, float straightLineDist)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_TASK_CAR_DRIVE_TO_COORD, ped, vehicle, x, y, z, speed, drivingStyle, carModelHash, drivingMode, targetRadius, straightLineDist);
     }
 
-    static void TASK_VEHICLE_DRIVE_TO_COORD_NOT_AGAINST_TRAFFIC(PoolHandle ped, PoolHandle vehicle, float x, float y, float z, float speed, s32 drivingStyle, s32 carModelHash, s32 drivingMode, float targetRadius, float straightLineDist)
+    static void TASK_VEHICLE_DRIVE_TO_COORD_NOT_AGAINST_TRAFFIC(PoolHandle ped, PoolHandle vehicle, float x, float y, float z, float speed, eDrivingStyle drivingStyle, s32 carModelHash, s32 drivingMode, float targetRadius, float straightLineDist)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_TASK_CAR_DRIVE_TO_COORD_NOT_AGAINST_TRAFFIC, ped, vehicle, x, y, z, speed, drivingStyle, carModelHash, drivingMode, targetRadius, straightLineDist);
     }
 
-    static void TASK_VEHICLE_DRIVE_WANDER(PoolHandle ped, PoolHandle vehicle, float speed, s32 drivingStyle)
+    static void TASK_VEHICLE_DRIVE_WANDER(PoolHandle ped, PoolHandle vehicle, float speed, eDrivingStyle drivingStyle)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_TASK_CAR_DRIVE_WANDER, ped, vehicle, speed, drivingStyle);
     }
 
-    static void TASK_VEHICLE_MISSION(PoolHandle ped, PoolHandle vehicle, PoolHandle targetCar, u32 missionType, float speed, s32 drivingStyle, float targetReachedDist, u32 straightLineDist)
+    static void TASK_VEHICLE_MISSION(PoolHandle ped, PoolHandle vehicle, PoolHandle targetCar, u32 missionType, float speed, eDrivingStyle drivingStyle, float targetReachedDist, u32 straightLineDist)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_TASK_CAR_MISSION, ped, vehicle, targetCar, missionType, speed, drivingStyle, targetReachedDist, straightLineDist);
     }
 
-    static void TASK_VEHICLE_MISSION_COORS_TARGET(PoolHandle ped, PoolHandle vehicle, float x, float y, float z, u32 missionType, float speed, s32 drivingStyle, float targetReachedDist, u32 straightLineDist)
+    static void TASK_VEHICLE_MISSION_COORS_TARGET(PoolHandle ped, PoolHandle vehicle, float x, float y, float z, u32 missionType, float speed, eDrivingStyle drivingStyle, float targetReachedDist, u32 straightLineDist)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_TASK_CAR_MISSION_COORS_TARGET, ped, vehicle, x, y, z, missionType, speed, drivingStyle, targetReachedDist, straightLineDist);
     }
 
-    static void TASK_VEHICLE_MISSION_COORS_TARGET_NOT_AGAINST_TRAFFIC(PoolHandle ped, PoolHandle vehicle, float x, float y, float z, u32 missionType, float speed, s32 drivingStyle, float targetReachedDist, u32 straightLineDist)
+    static void TASK_VEHICLE_MISSION_COORS_TARGET_NOT_AGAINST_TRAFFIC(PoolHandle ped, PoolHandle vehicle, float x, float y, float z, u32 missionType, float speed, eDrivingStyle drivingStyle, float targetReachedDist, u32 straightLineDist)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_TASK_CAR_MISSION_COORS_TARGET_NOT_AGAINST_TRAFFIC, ped, vehicle, x, y, z, missionType, speed, drivingStyle, targetReachedDist, straightLineDist);
     }
 
-    static void TASK_VEHICLE_MISSION_NOT_AGAINST_TRAFFIC(PoolHandle ped, PoolHandle vehicle, PoolHandle targetCar, u32 missionType, float speed, s32 drivingStyle, float targetReachedDist, u32 straightLineDist)
+    static void TASK_VEHICLE_MISSION_NOT_AGAINST_TRAFFIC(PoolHandle ped, PoolHandle vehicle, PoolHandle targetCar, u32 missionType, float speed, eDrivingStyle drivingStyle, float targetReachedDist, u32 straightLineDist)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_TASK_CAR_MISSION_NOT_AGAINST_TRAFFIC, ped, vehicle, targetCar, missionType, speed, drivingStyle, targetReachedDist, straightLineDist);
     }
 
-    static void TASK_VEHICLE_MISSION_PED_TARGET(PoolHandle ped, PoolHandle vehicle, PoolHandle pedTarget, u32 missionType, float speed, s32 drivingStyle, float targetReachedDist, u32 straightLineDist)
+    static void TASK_VEHICLE_MISSION_PED_TARGET(PoolHandle ped, PoolHandle vehicle, PoolHandle pedTarget, u32 missionType, float speed, eDrivingStyle drivingStyle, float targetReachedDist, u32 straightLineDist)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_TASK_CAR_MISSION_PED_TARGET, ped, vehicle, pedTarget, missionType, speed, drivingStyle, targetReachedDist, straightLineDist);
     }
 
-    static void TASK_VEHICLE_MISSION_PED_TARGET_NOT_AGAINST_TRAFFIC(PoolHandle ped, PoolHandle vehicle, PoolHandle pedTarget, u32 missionType, float speed, s32 drivingStyle, float targetReachedDist, u32 straightLineDist)
+    static void TASK_VEHICLE_MISSION_PED_TARGET_NOT_AGAINST_TRAFFIC(PoolHandle ped, PoolHandle vehicle, PoolHandle pedTarget, u32 missionType, float speed, eDrivingStyle drivingStyle, float targetReachedDist, u32 straightLineDist)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_TASK_CAR_MISSION_PED_TARGET_NOT_AGAINST_TRAFFIC, ped, vehicle, pedTarget, missionType, speed, drivingStyle, targetReachedDist, straightLineDist);
     }

@@ -1,8 +1,10 @@
 #pragma once
 
+#include "../../core/weapons/ExplosionTags.h"
+
 namespace ScriptNatives
 {
-    static void ADD_EXPLOSION(float x, float y, float z, s32 type, float radius, bool playsound, bool novisual, float camshake)
+    static void ADD_EXPLOSION(float x, float y, float z, eExplosionTag type, float radius, bool playsound, bool novisual, float camshake)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_ADD_EXPLOSION, x, y, z, type, radius, playsound, novisual, camshake);
     }
@@ -47,9 +49,9 @@ namespace ScriptNatives
         return NativeInvoke::Invoke<bool>(NATIVE_IS_CHAR_ON_FIRE, ped);
     }
 
-    static bool IS_EXPLOSION_IN_AREA(s32 explosion, float minX, float minY, float minZ, float maxX, float maxY, float maxZ)
+    static bool IS_EXPLOSION_IN_AREA(s32 explosionIndex, float minX, float minY, float minZ, float maxX, float maxY, float maxZ)
     {
-        return NativeInvoke::Invoke<bool>(NATIVE_IS_EXPLOSION_IN_AREA, explosion, minX, minY, minZ, maxX, maxY, maxZ);
+        return NativeInvoke::Invoke<bool>(NATIVE_IS_EXPLOSION_IN_AREA, explosionIndex, minX, minY, minZ, maxX, maxY, maxZ);
     }
 
     static bool IS_EXPLOSION_IN_SPHERE(s32 explosion, float x, float y, float z, float radius)

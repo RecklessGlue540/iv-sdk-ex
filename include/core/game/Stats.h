@@ -1,12 +1,7 @@
 #pragma once
 
 #include "../../Common.h"
-
-// TODO: eStatId
-enum eStatId : u32
-{
-};
-
+#include "StatIds.h"
 
 class CStats
 {

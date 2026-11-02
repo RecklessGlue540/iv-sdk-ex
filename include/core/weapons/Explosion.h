@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../../Common.h"
+#include "ExplosionTags.h"
 
 struct ExplosionTagData_t
 {
@@ -42,5 +42,6 @@ VALIDATE_OFFSET(ExplosionTagData_t, m_LightsScale, 0x60);
 class CExplosionManager
 {
 public:
+    // Index with eExplosionTag
     static inline ExplosionTagData_t* m_explosionTagData = *(ExplosionTagData_t**)IVSDKEx::PatternScanner::Get("CExplosionManager", "m_explosionTagData", 2); // m_explosionTagData[25]
 };

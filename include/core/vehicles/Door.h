@@ -2,6 +2,17 @@
 
 #include "../../Common.h"
 
+enum eVehicleDoor : u32
+{
+    VEHICLE_DOOR_LEFT_FRONT = 0,
+    VEHICLE_DOOR_RIGHT_FRONT,
+    VEHICLE_DOOR_LEFT_REAR,
+    VEHICLE_DOOR_RIGHT_REAR,
+    VEHICLE_DOOR_HOOD,
+    VEHICLE_DOOR_TRUNK,
+};
+
+
 class CCarDoor
 {
 public:

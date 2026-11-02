@@ -4,6 +4,7 @@
 #include "../../deps/injector/injector.hpp"
 #include "../../rage/base/StringHash.h"
 #include "../../rage/base/Vector/Vector3.h"
+#include "WeaponType.h"
 
 class CWeaponInfo
 {
@@ -43,7 +44,7 @@ public:
 
 public:
     u32 m_WeaponType;
-    u32 m_WeaponSlot;
+    eWeaponType m_WeaponSlot;
     u32 m_FireType;	
     u32 m_DamageType;
     u32 m_Group;

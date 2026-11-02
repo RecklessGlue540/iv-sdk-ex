@@ -5,7 +5,7 @@
 #include "../../rage/base/Vector/Vector4.h"
 #include "../renderer/Sprite2d.h"
 
-enum eRadarSprite
+enum eRADAR_SPRITE
 {
     SPRITE_HIGHER,
     SPRITE_LEVEL,
@@ -140,17 +140,22 @@ enum eRadarSprite
 
 enum eRADAR_BLIP_TYPE : u32
 {
-    BLIP_CAR = 1,
-    BLIP_ENEMY,
-    BLIP_OBJECT,
-    BLIP_DEST,
-    BLIP_CONT,
-    BLIP_PICK,
+    BLIP_TYPE_CAR = 1,
+    BLIP_TYPE_CHAR,    // ENEMY
+    BLIP_TYPE_OBJECT,
+    BLIP_TYPE_COORDS,
+    BLIP_TYPE_CONTACT, // FRIEND
+    BLIP_TYPE_PICKUP,
+    BLIP_TYPE_RADIUS,
+    BLIP_TYPE_WEAPON_PICKUP,
 };
 
-// TODO: eRADAR_DISPLAY_TYPE
 enum eRADAR_DISPLAY_TYPE : u32
 {
+    BLIP_DISPLAY_HIDDEN = 0,
+    BLIP_DISPLAY_ARROW_ONLY = 1,
+    BLIP_DISPLAY_MAP_ONLY = 2,
+    BLIP_DISPLAY_ARROW_AND_MAP = 4,
 };
 
 // TODO: eRADAR_BLIP_PARAMS

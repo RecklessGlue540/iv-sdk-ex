@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../../core/vehicles/Door.h"
+
 namespace ScriptNatives
 {
     static void ABORT_ALL_GARAGE_ACTIVITY()
@@ -68,7 +70,7 @@ namespace ScriptNatives
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_ATTACH_CAR_TO_OBJECT_PHYSICALLY, car, obj, objBoneIndex, carBoneIndex, carOffsetX, carOffsetY, carOffsetZ, obj2OffsetX, obj2OffsetY, objOffsetZ, rotationX, rotationY, rotationZ, a14, a15);
     }
 
-    static void BREAK_CAR_DOOR(PoolHandle car, u32 door, bool deleteDoorProp)
+    static void BREAK_CAR_DOOR(PoolHandle car, eVehicleDoor door, bool deleteDoorProp)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_BREAK_CAR_DOOR, car, door, deleteDoorProp);
     }
@@ -118,7 +120,7 @@ namespace ScriptNatives
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_CLOSE_GARAGE, garageName);
     }
 
-    static void CONTROL_CAR_DOOR(PoolHandle car, u32 door, s32 latch, float angle)
+    static void CONTROL_CAR_DOOR(PoolHandle car, eVehicleDoor door, s32 latch, float angle)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_CONTROL_CAR_DOOR, car, door, latch, angle);
     }
@@ -488,7 +490,7 @@ namespace ScriptNatives
         return NativeInvoke::Invoke<char*>(NATIVE_GET_DISPLAY_NAME_FROM_VEHICLE_MODEL, modelHash);
     }
 
-    static void GET_DOOR_ANGLE_RATIO(PoolHandle vehicle, u32 door, float* angleRatio)
+    static void GET_DOOR_ANGLE_RATIO(PoolHandle vehicle, eVehicleDoor door, float* angleRatio)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_DOOR_ANGLE_RATIO, vehicle, door, angleRatio);
     }
@@ -720,12 +722,12 @@ namespace ScriptNatives
         return NativeInvoke::Invoke<bool>(NATIVE_IS_CAR_DEAD, vehicle);
     }
 
-    static bool IS_CAR_DOOR_DAMAGED(PoolHandle vehicle, u32 door)
+    static bool IS_CAR_DOOR_DAMAGED(PoolHandle vehicle, eVehicleDoor door)
     {
         return NativeInvoke::Invoke<bool>(NATIVE_IS_CAR_DOOR_DAMAGED, vehicle, door);
     }
 
-    static bool IS_CAR_DOOR_FULLY_OPEN(PoolHandle vehicle, u32 door)
+    static bool IS_CAR_DOOR_FULLY_OPEN(PoolHandle vehicle, eVehicleDoor door)
     {
         return NativeInvoke::Invoke<bool>(NATIVE_IS_CAR_DOOR_FULLY_OPEN, vehicle, door);
     }
@@ -997,7 +999,7 @@ namespace ScriptNatives
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_MARK_MISSION_TRAIN_AS_NO_LONGER_NEEDED, train);
     }
 
-    static void OPEN_CAR_DOOR(PoolHandle vehicle, u32 door)
+    static void OPEN_CAR_DOOR(PoolHandle vehicle, eVehicleDoor door)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_OPEN_CAR_DOOR, vehicle, door);
     }
@@ -1172,7 +1174,7 @@ namespace ScriptNatives
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_CAR_DISTANCE_AHEAD_MULTIPLIER, car, multiplier);
     }
 
-    static void SET_CAR_DOOR_LATCHED(PoolHandle car, s32 door, bool a3, bool a4)
+    static void SET_CAR_DOOR_LATCHED(PoolHandle car, eVehicleDoor door, bool a3, bool a4)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_CAR_DOOR_LATCHED, car, door, a3, a4);
     }
@@ -1553,7 +1555,7 @@ namespace ScriptNatives
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_VEH_INTERIORLIGHT, vehicle, set);
     }
 
-    static void SHUT_CAR_DOOR(PoolHandle vehicle, u32 door)
+    static void SHUT_CAR_DOOR(PoolHandle vehicle, eVehicleDoor door)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_SHUT_CAR_DOOR, vehicle, door);
     }

@@ -2,6 +2,7 @@
 
 #include "../../Common.h"
 #include "../../rage/base/Vector/Vector4.h"
+#include "WeaponType.h"
 
 class CObject;
 class CWeapon; // TODO: CWeapon
@@ -9,7 +10,7 @@ class CWeapon; // TODO: CWeapon
 class CWeaponStorage
 {
 public:
-    u32 m_Type;
+    eWeaponType m_Type;
     u32* m_Ammo;
     bool m_HasModelLoaded;
     u8 gap_9[0x3];

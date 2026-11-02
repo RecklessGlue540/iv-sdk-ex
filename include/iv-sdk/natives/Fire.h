@@ -2,15 +2,17 @@
 
 namespace ScriptNatives
 {
-    static void ADD_EXPLOSION(float x, float y, float z, int exptype, float radius, b8 playsound, b8 novisual, float camshake)
+    static void ADD_EXPLOSION(float x, float y, float z, s32 type, float radius, bool playsound, bool novisual, float camshake)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_ADD_EXPLOSION, x, y, z, exptype, radius, playsound, novisual, camshake);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_ADD_EXPLOSION, x, y, z, type, radius, playsound, novisual, camshake);
     }
-    static b8 DOES_SCRIPT_FIRE_EXIST(int fire)
+
+    static bool DOES_SCRIPT_FIRE_EXIST(s32 fire)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_DOES_SCRIPT_FIRE_EXIST, fire);
+        return NativeInvoke::Invoke<bool>(NATIVE_DOES_SCRIPT_FIRE_EXIST, fire);
     }
-    static void EXTINGUISH_CHAR_FIRE(Ped ped)
+
+    static void EXTINGUISH_CHAR_FIRE(PoolHandle ped)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_EXTINGUISH_CHAR_FIRE, ped);
     }
@@ -20,70 +22,74 @@ namespace ScriptNatives
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_EXTINGUISH_FIRE_AT_POINT, x, y, z, radius);
     }
 
-    static void EXTINGUISH_OBJECT_FIRE(Object obj)
+    static void EXTINGUISH_OBJECT_FIRE(PoolHandle obj)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_EXTINGUISH_OBJECT_FIRE, obj);
     }
 
-    static void GET_NUMBER_OF_FIRES_IN_AREA()
+    static u32 GET_NUMBER_OF_FIRES_IN_AREA(float minX, float minY, float minZ, float maxX, float maxY, float maxZ)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_NUMBER_OF_FIRES_IN_AREA);
+        return NativeInvoke::Invoke<u32>(NATIVE_GET_NUMBER_OF_FIRES_IN_AREA, minX, minY, minZ, maxX, maxY, maxZ);
     }
 
-    static void GET_NUMBER_OF_FIRES_IN_RANGE()
+    static u32 GET_NUMBER_OF_FIRES_IN_RANGE(float x, float y, float z, float radius)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_NUMBER_OF_FIRES_IN_RANGE);
+        return NativeInvoke::Invoke<u32>(NATIVE_GET_NUMBER_OF_FIRES_IN_RANGE, x, y, z, radius);
     }
 
-    static void GET_SCRIPT_FIRE_COORDS(int fire, float* x, float* y, float* z)
+    static void GET_SCRIPT_FIRE_COORDS(u32 fire, float* x, float* y, float* z)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_SCRIPT_FIRE_COORDS, fire, x, y, z);
     }
 
-    static b8 IS_CHAR_ON_FIRE(Ped ped)
+    static bool IS_CHAR_ON_FIRE(PoolHandle ped)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_IS_CHAR_ON_FIRE, ped);
+        return NativeInvoke::Invoke<bool>(NATIVE_IS_CHAR_ON_FIRE, ped);
     }
 
-    static b8 IS_EXPLOSION_IN_AREA(int expnum, float x0, float y0, float z0, float x1, float y1, float z1)
+    static bool IS_EXPLOSION_IN_AREA(s32 explosion, float minX, float minY, float minZ, float maxX, float maxY, float maxZ)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_IS_EXPLOSION_IN_AREA, expnum, x0, y0, z0, x1, y1, z1);
+        return NativeInvoke::Invoke<bool>(NATIVE_IS_EXPLOSION_IN_AREA, explosion, minX, minY, minZ, maxX, maxY, maxZ);
     }
 
-    static b8 IS_EXPLOSION_IN_SPHERE(int expnum, float x, float y, float z, float radius)
+    static bool IS_EXPLOSION_IN_SPHERE(s32 explosion, float x, float y, float z, float radius)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_IS_EXPLOSION_IN_SPHERE, expnum, x, y, z, radius);
-    }
-    static void START_SCRIPT_FIRE()
-    {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_START_SCRIPT_FIRE);
+        return NativeInvoke::Invoke<bool>(NATIVE_IS_EXPLOSION_IN_SPHERE, explosion, x, y, z, radius);
     }
 
-    static b8 IS_OBJECT_ON_FIRE(Object obj)
+    static void START_SCRIPT_FIRE(float x, float y, float z, float a4)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_IS_OBJECT_ON_FIRE, obj);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_START_SCRIPT_FIRE, x, y, z, a4);
     }
 
-    static b8 IS_SCRIPT_FIRE_EXTINGUISHED(FireId fire)
+    static bool IS_OBJECT_ON_FIRE(PoolHandle obj)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_IS_SCRIPT_FIRE_EXTINGUISHED, fire);
+        return NativeInvoke::Invoke<bool>(NATIVE_IS_OBJECT_ON_FIRE, obj);
     }
 
+    static bool IS_SCRIPT_FIRE_EXTINGUISHED(s32 fire)
+    {
+        return NativeInvoke::Invoke<bool>(NATIVE_IS_SCRIPT_FIRE_EXTINGUISHED, fire);
+    }
+
+    /*
     static void REMOVE_ALL_SCRIPT_FIRES()
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_REMOVE_ALL_SCRIPT_FIRES);
     }
 
-    static void REMOVE_SCRIPT_FIRE(FireId fire)
+    static void REMOVE_SCRIPT_FIRE(s32 fire)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_REMOVE_SCRIPT_FIRE, fire);
     }
+    */
 
-    static void SET_MAX_FIRE_GENERATIONS(int max)
+    static void SET_MAX_FIRE_GENERATIONS(s32 max)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_MAX_FIRE_GENERATIONS, max);
     }
 
+    /*
     static void SET_SCRIPT_FIRE_AUDIO()
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_SCRIPT_FIRE_AUDIO);
@@ -93,14 +99,15 @@ namespace ScriptNatives
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_START_CAR_FIRE);
     }
+    */
 
-    static void START_CHAR_FIRE()
+    static void START_CHAR_FIRE(PoolHandle ped)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_START_CHAR_FIRE);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_START_CHAR_FIRE, ped);
     }
 
-    static void START_OBJECT_FIRE()
+    static void START_OBJECT_FIRE(PoolHandle obj)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_START_OBJECT_FIRE);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_START_OBJECT_FIRE, obj);
     }
 }

@@ -12,6 +12,7 @@ namespace ScriptNatives
         return NativeInvoke::Invoke<float>(NATIVE_COS, value);
     }
 
+    /*
     static u32 GET_CONSOLE_COMMAND_TOKEN()
     {
         return NativeInvoke::Invoke<u32>(NATIVE_GET_CONSOLE_COMMAND_TOKEN);
@@ -42,7 +43,6 @@ namespace ScriptNatives
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_PRINTVECTOR, x, y, z);
     }
 
-    /*
     static void WAIT(int timeMS) 
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_WAIT, timeMS); 
@@ -54,7 +54,8 @@ namespace ScriptNatives
         return NativeInvoke::Invoke<int>(NATIVE_ROUND, value);
     }
 
-    static void SETTIMERA(unsigned int value)
+    /*
+    static void SETTIMERA(s32 value)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_SETTIMERA, value);
     }
@@ -68,6 +69,7 @@ namespace ScriptNatives
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_SETTIMERC, Unk1088);
     }
+    */
 
     static float SIN(float value)
     {
@@ -79,6 +81,7 @@ namespace ScriptNatives
         return NativeInvoke::Invoke<unsigned int>(NATIVE_START_NEW_SCRIPT, scriptName, stacksize);
     }
 
+    /*
     static u32 TIMERA()
     {
         return NativeInvoke::Invoke<u32>(NATIVE_TIMERA);
@@ -93,9 +96,10 @@ namespace ScriptNatives
     {
         return NativeInvoke::Invoke<u32>(NATIVE_TIMERC);
     }
+    */
 
-    static u32 TIMESTEP()
+    static float TIMESTEP()
     {
-        return NativeInvoke::Invoke<u32>(NATIVE_TIMESTEP);
+        return NativeInvoke::Invoke<float>(NATIVE_TIMESTEP);
     }
 }

@@ -2,24 +2,25 @@
 
 namespace ScriptNatives
 {
-    static void ADD_GROUP_TO_NETWORK_RESTART_NODE_GROUP_LIST(int Unk899)
+    static void ADD_GROUP_TO_NETWORK_RESTART_NODE_GROUP_LIST(u32 someIndex)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_ADD_GROUP_TO_NETWORK_RESTART_NODE_GROUP_LIST, Unk899);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_ADD_GROUP_TO_NETWORK_RESTART_NODE_GROUP_LIST, someIndex);
     }
 
-    static void ADD_NAVMESH_REQUIRED_REGION()
+    static u32 ADD_NAVMESH_REQUIRED_REGION(float a1, float a2, float a3)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_ADD_NAVMESH_REQUIRED_REGION);
+        return NativeInvoke::Invoke<u32>(NATIVE_ADD_NAVMESH_REQUIRED_REGION, a1, a2, a3);
     }
 
-    static void ADD_SPAWN_BLOCKING_AREA(ScriptAny Unk900, ScriptAny Unk901, ScriptAny Unk902, ScriptAny Unk903)
+    // Spawning will avoid this area, build these as a list each frame, calling FLUSH_ALL_SPAWN_BLOCKING_AREAS before rebuilding the list
+    static void ADD_SPAWN_BLOCKING_AREA(float x, float y, float z, float radius)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_ADD_SPAWN_BLOCKING_AREA, Unk900, Unk901, Unk902, Unk903);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_ADD_SPAWN_BLOCKING_AREA, x, y, z, radius);
     }
 
-    static b8 ARE_ALL_NAVMESH_REGIONS_LOADED()
+    static bool ARE_ALL_NAVMESH_REGIONS_LOADED()
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_ARE_ALL_NAVMESH_REGIONS_LOADED);
+        return NativeInvoke::Invoke<bool>(NATIVE_ARE_ALL_NAVMESH_REGIONS_LOADED);
     }
 
     static void CALCULATE_FURTHEST_NETWORK_RESTART_NODES()
@@ -27,9 +28,9 @@ namespace ScriptNatives
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_CALCULATE_FURTHEST_NETWORK_RESTART_NODES);
     }
 
-    static void CALCULATE_TRAVEL_DISTANCE_BETWEEN_NODES()
+    static float CALCULATE_TRAVEL_DISTANCE_BETWEEN_NODES(float x0, float y0, float z0, float x1, float y1, float z1)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_CALCULATE_TRAVEL_DISTANCE_BETWEEN_NODES);
+        return NativeInvoke::Invoke<float>(NATIVE_CALCULATE_TRAVEL_DISTANCE_BETWEEN_NODES, x0, y0, z0, x1, y1, z1);
     }
 
     static void CLEAR_NETWORK_RESTART_NODE_GROUP_LIST()
@@ -37,9 +38,9 @@ namespace ScriptNatives
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_CLEAR_NETWORK_RESTART_NODE_GROUP_LIST);
     }
 
-    static void DEFINE_PED_GENERATION_CONSTRAINT_AREA()
+    static void DEFINE_PED_GENERATION_CONSTRAINT_AREA(float x, float y, float z, float radius)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_DEFINE_PED_GENERATION_CONSTRAINT_AREA);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_DEFINE_PED_GENERATION_CONSTRAINT_AREA, x, y, z, radius);
     }
 
     static void DESTROY_PED_GENERATION_CONSTRAINT_AREA()
@@ -47,9 +48,10 @@ namespace ScriptNatives
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_DESTROY_PED_GENERATION_CONSTRAINT_AREA);
     }
 
-    static void FIND_STREET_NAME_AT_POSITION(float pX, float pY, float pZ, unsigned int* strHash0, unsigned int* strHash1)
+    // Finds the two nearest nodes that have a road name set up for them.
+    static void FIND_STREET_NAME_AT_POSITION(float x, float y, float z, s32* streetNameHash1, s32* streetNameHash2)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_FIND_STREET_NAME_AT_POSITION, pX, pY, pZ, strHash0, strHash1);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_FIND_STREET_NAME_AT_POSITION, x, y, z, streetNameHash1, streetNameHash2);
     }
 
     static void FLUSH_ALL_PLAYER_RESPAWN_COORDS()
@@ -62,164 +64,167 @@ namespace ScriptNatives
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_FLUSH_ALL_SPAWN_BLOCKING_AREAS);
     }
 
-    static void GENERATE_DIRECTIONS(float x, float y, float z, int* direction, Vector3* Unk811)
+    static void GENERATE_DIRECTIONS(float x, float y, float z, u32* a4, s32* streetNameHash)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GENERATE_DIRECTIONS, x, y, z, direction, Unk811);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GENERATE_DIRECTIONS, x, y, z, a4, streetNameHash);
     }
 
-    static b8 GET_CLOSEST_CAR_NODE(float x, float y, float z, float* pResX, float* pResY, float* pResZ)
+    static bool GET_CLOSEST_CAR_NODE(float x, float y, float z, float* outX, float* outY, float* outZ)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_GET_CLOSEST_CAR_NODE, x, y, z, pResX, pResY, pResZ);
+        return NativeInvoke::Invoke<bool>(NATIVE_GET_CLOSEST_CAR_NODE, x, y, z, outX, outY, outZ);
     }
 
-    static b8 GET_CLOSEST_CAR_NODE_FAVOUR_DIRECTION(int Unk802, float x, float y, float z, float* pX, float* pY, float* pZ, float* heading)
+    // Returns if can the closest vehicle node, tries to return a heading which points the car in the right direction to reach face coords.
+    static bool GET_CLOSEST_CAR_NODE_FAVOUR_DIRECTION(float x, float y, float z, float faceX, float faceY, float faceZ, float* outX, float* outY, float* outZ, float* outHeading)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_GET_CLOSEST_CAR_NODE_FAVOUR_DIRECTION, Unk802, x, y, z, pX, pY, pZ, heading);
+        return NativeInvoke::Invoke<bool>(NATIVE_GET_CLOSEST_CAR_NODE_FAVOUR_DIRECTION, x, y, z, faceX, faceY, faceZ, outX, outY, outZ, outHeading);
     }
 
-    static b8 GET_CLOSEST_CAR_NODE_WITH_HEADING(float x, float y, float z, float* pResX, float* pResY, float* pResZ, float* pHeading)
+    // Returns if can the closest car node with a heading, to a coord.
+    static bool GET_CLOSEST_CAR_NODE_WITH_HEADING(float x, float y, float z, float* outX, float* outY, float* outZ, float* outHeading)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_GET_CLOSEST_CAR_NODE_WITH_HEADING, x, y, z, pResX, pResY, pResZ, pHeading);
+        return NativeInvoke::Invoke<bool>(NATIVE_GET_CLOSEST_CAR_NODE_WITH_HEADING, x, y, z, outX, outY, outZ, outHeading);
     }
 
-    static b8 GET_CLOSEST_MAJOR_CAR_NODE(float x, float y, float z, float* pResX, float* pResY, float* pResZ)
+    static bool GET_CLOSEST_MAJOR_CAR_NODE(float x, float y, float z, float* outX, float* outY, float* outZ)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_GET_CLOSEST_MAJOR_CAR_NODE, x, y, z, pResX, pResY, pResZ);
+        return NativeInvoke::Invoke<bool>(NATIVE_GET_CLOSEST_MAJOR_CAR_NODE, x, y, z, outX, outY, outZ);
     }
 
-    static b8 GET_CLOSEST_NETWORK_RESTART_NODE(Vector3 v, Vector3* ret, float* heading)
+    static bool GET_CLOSEST_NETWORK_RESTART_NODE(rage::Vector3 pos, rage::Vector3* outPos, float* heading)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_GET_CLOSEST_NETWORK_RESTART_NODE, v, ret, heading);
+        return NativeInvoke::Invoke<bool>(NATIVE_GET_CLOSEST_NETWORK_RESTART_NODE, pos, outPos, heading);
     }
 
-    static b8 GET_CLOSEST_ROAD(float x, float y, float z, float Unk803, int Unk804, Vector3* Unk805, Vector3* Unk806, float* Unk807, float* Unk808, float* Unk809)
+    // Returns if can the closest road segment of a certein length with a certain number of lanes.
+    static bool GET_CLOSEST_ROAD(float x, float y, float z, float minLength, u32 minLanes, rage::Vector3* southEndNode, rage::Vector3* northEndNode, s32* lanesGoingSouth, s32* lanesGoingNorth, float* centralReservationWidth)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_GET_CLOSEST_ROAD, x, y, z, Unk803, Unk804, Unk805, Unk806, Unk807, Unk808, Unk809);
+        return NativeInvoke::Invoke<bool>(NATIVE_GET_CLOSEST_ROAD, x, y, z, minLength, minLanes, southEndNode, northEndNode, lanesGoingSouth, lanesGoingNorth, centralReservationWidth);
     }
 
-    static void GET_CLOSEST_STRAIGHT_ROAD()
+    static bool GET_CLOSEST_STRAIGHT_ROAD(float x, float y, float z, float a4, float a5, float* outPosX, float* outPosY, float* outPosZ, float* outPosX_, float* outPosY_, float* outPosZ_, float* outHeading)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_CLOSEST_STRAIGHT_ROAD);
+        return NativeInvoke::Invoke<bool>(NATIVE_GET_CLOSEST_STRAIGHT_ROAD, x, y, z, a4, a5, outPosX, outPosY, outPosZ, outPosX_, outPosY_, outPosZ_, outHeading);
     }
 
-    static void GET_COORDINATES_FOR_NETWORK_RESTART_NODE(ScriptAny Unk914, ScriptAny Unk915, ScriptAny Unk916)
+    static void GET_COORDINATES_FOR_NETWORK_RESTART_NODE(u32 nodeIndex, rage::Vector3* outPos, float* outHeading)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_COORDINATES_FOR_NETWORK_RESTART_NODE, Unk914, Unk915, Unk916);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_COORDINATES_FOR_NETWORK_RESTART_NODE, nodeIndex, outPos, outHeading);
     }
 
-    static void GET_FURTHEST_NETWORK_RESTART_NODE()
+    static void GET_FURTHEST_NETWORK_RESTART_NODE(rage::Vector3* outPos, u32 areaId)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_FURTHEST_NETWORK_RESTART_NODE);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_FURTHEST_NETWORK_RESTART_NODE, outPos, areaId);
     }
 
-    static b8 GET_NEXT_CLOSEST_CAR_NODE(float x, float y, float z, float* pX, float* pY, float* pZ)
+    static bool GET_NEXT_CLOSEST_CAR_NODE(float x, float y, float z, float* outX, float* outY, float* outZ)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_GET_NEXT_CLOSEST_CAR_NODE, x, y, z, pX, pY, pZ);
+        return NativeInvoke::Invoke<bool>(NATIVE_GET_NEXT_CLOSEST_CAR_NODE, x, y, z, outX, outY, outZ);
     }
 
-    static b8 GET_NEXT_CLOSEST_CAR_NODE_FAVOUR_DIRECTION(float x, float y, float z, float* pX, float* pY, float* pZ, float* direction)
+    static bool GET_NEXT_CLOSEST_CAR_NODE_FAVOUR_DIRECTION(float x, float y, float z, float* outX, float* outY, float* outZ, float* outHeading)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_GET_NEXT_CLOSEST_CAR_NODE_FAVOUR_DIRECTION, x, y, z, pX, pY, pZ, direction);
+        return NativeInvoke::Invoke<bool>(NATIVE_GET_NEXT_CLOSEST_CAR_NODE_FAVOUR_DIRECTION, x, y, z, outX, outY, outZ, outHeading);
     }
 
-    static b8 GET_NEXT_CLOSEST_CAR_NODE_WITH_HEADING(float x, float y, float z, float* pX, float* pY, float* pZ, float* heading)
+    static bool GET_NEXT_CLOSEST_CAR_NODE_WITH_HEADING(float x, float y, float z, float* outX, float* outY, float* outZ, float* outHeading)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_GET_NEXT_CLOSEST_CAR_NODE_WITH_HEADING, x, y, z, pX, pY, pZ, heading);
+        return NativeInvoke::Invoke<bool>(NATIVE_GET_NEXT_CLOSEST_CAR_NODE_WITH_HEADING, x, y, z, outX, outY, outZ, outHeading);
     }
 
-    static b8 GET_NEXT_CLOSEST_CAR_NODE_WITH_HEADING_ON_ISLAND(float x, float y, float z, float* pX, float* pY, float* pZ, float* heading)
+    static bool GET_NEXT_CLOSEST_CAR_NODE_WITH_HEADING_ON_ISLAND(float x, float y, float z, float* outX, float* outY, float* outZ, float* outHeading)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_GET_NEXT_CLOSEST_CAR_NODE_WITH_HEADING_ON_ISLAND, x, y, z, pX, pY, pZ, heading);
+        return NativeInvoke::Invoke<bool>(NATIVE_GET_NEXT_CLOSEST_CAR_NODE_WITH_HEADING_ON_ISLAND, x, y, z, outX, outY, outZ, outHeading);
     }
 
-    static b8 GET_NTH_CLOSEST_CAR_NODE(float x, float y, float z, int n, float* pX, float* pY, float* pZ)
+    static bool GET_NTH_CLOSEST_CAR_NODE(float x, float y, float z, u32 n, float* outX, float* outY, float* outZ)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_GET_NTH_CLOSEST_CAR_NODE, x, y, z, n, pX, pY, pZ);
+        return NativeInvoke::Invoke<bool>(NATIVE_GET_NTH_CLOSEST_CAR_NODE, x, y, z, n, outX, outY, outZ);
     }
 
-    static b8 GET_NTH_CLOSEST_CAR_NODE_FAVOUR_DIRECTION(int Unk810, float x, float y, float z, int n, float* pX, float* pY, float* pZ, float* direction)
+    static bool GET_NTH_CLOSEST_CAR_NODE_FAVOUR_DIRECTION(float x1, float y1, float z1, float x2, float y2, s32 unused, s32 a7, rage::Vector3* outPos, float* heading)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_GET_NTH_CLOSEST_CAR_NODE_FAVOUR_DIRECTION, Unk810, x, y, z, n, pX, pY, pZ, direction);
+        return NativeInvoke::Invoke<bool>(NATIVE_GET_NTH_CLOSEST_CAR_NODE_FAVOUR_DIRECTION, x1, y1, z1, x2, y2, unused, a7, outPos, heading);
     }
 
-    static b8 GET_NTH_CLOSEST_CAR_NODE_WITH_HEADING(float x, float y, float z, unsigned int nodeNum, float* pResX, float* pResY, float* pResZ, float* pHeading)
+    static bool GET_NTH_CLOSEST_CAR_NODE_WITH_HEADING(float x, float y, float z, u32 nodeIndex, float* outX, float* outY, float* outZ, float* outHeading)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_GET_NTH_CLOSEST_CAR_NODE_WITH_HEADING, x, y, z, nodeNum, pResX, pResY, pResZ, pHeading);
+        return NativeInvoke::Invoke<bool>(NATIVE_GET_NTH_CLOSEST_CAR_NODE_WITH_HEADING, x, y, z, nodeIndex, outX, outY, outZ, outHeading);
     }
 
-    static b8 GET_NTH_CLOSEST_CAR_NODE_WITH_HEADING_ON_ISLAND(float x, float y, float z, unsigned int nodeNum, unsigned int areaId, float* pResX, float* pResY, float* pResZ, float* pHeading, unsigned int* pUnknownMaybeAreaId)
+    static bool GET_NTH_CLOSEST_CAR_NODE_WITH_HEADING_ON_ISLAND(float x, float y, float z, u32 nodeIndex, u32 areaId, float* outX, float* outY, float* outZ, float* outHeading, u32* a11)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_GET_NTH_CLOSEST_CAR_NODE_WITH_HEADING_ON_ISLAND, x, y, z, nodeNum, areaId, pResX, pResY, pResZ, pHeading, pUnknownMaybeAreaId);
+        return NativeInvoke::Invoke<bool>(NATIVE_GET_NTH_CLOSEST_CAR_NODE_WITH_HEADING_ON_ISLAND, x, y, z, nodeIndex, areaId, outX, outY, outZ, outHeading, a11);
     }
 
-    static void GET_PARKING_NODE_IN_AREA()
+    static void GET_PARKING_NODE_IN_AREA(float x1, float y1, float z1, float x2, float y2, float z2, float* outX, float* outY, float* outZ)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_PARKING_NODE_IN_AREA);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_PARKING_NODE_IN_AREA, x1, y1, z1, x2, y2, z2, outX, outY, outZ);
     }
 
-    static b8 GET_RANDOM_CAR_NODE(float x, float y, float z, float radius, b8 flag0, b8 flag1, b8 flag2, float* pX, float* pY, float* pZ, float* heading)
+    static bool GET_RANDOM_CAR_NODE(float x, float y, float z, float radius, u32 minLanes, bool avoidDeadEnds, bool avoidHighways, rage::Vector3* outPos, u32* nodeIndex)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_GET_RANDOM_CAR_NODE, x, y, z, radius, flag0, flag1, flag2, pX, pY, pZ, heading);
+        return NativeInvoke::Invoke<bool>(NATIVE_GET_RANDOM_CAR_NODE, x, y, z, radius, minLanes, avoidDeadEnds, avoidHighways, outPos, nodeIndex);
     }
 
-    static b8 GET_RANDOM_CAR_NODE_INCLUDE_SWITCHED_OFF_NODES(float x, float y, float z, float radius, b8 flag0, b8 flag1, b8 flag2, float* pX, float* pY, float* pZ, float* heading)
+    static bool GET_RANDOM_CAR_NODE_INCLUDE_SWITCHED_OFF_NODES(float x, float y, float z, float radius, u32 minLanes, bool avoidDeadEnds, bool avoidHighways, rage::Vector3* outPos, u32* nodeIndex)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_GET_RANDOM_CAR_NODE_INCLUDE_SWITCHED_OFF_NODES, x, y, z, radius, flag0, flag1, flag2, pX, pY, pZ, heading);
+        return NativeInvoke::Invoke<bool>(NATIVE_GET_RANDOM_CAR_NODE_INCLUDE_SWITCHED_OFF_NODES, x, y, z, radius, minLanes, avoidDeadEnds, avoidHighways, outPos, nodeIndex);
     }
 
-    static void GET_RANDOM_NETWORK_RESTART_NODE()
+    static void GET_RANDOM_NETWORK_RESTART_NODE(float x, float y, float z, float radius, rage::Vector3* outPos, s32* areaId)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_RANDOM_NETWORK_RESTART_NODE);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_RANDOM_NETWORK_RESTART_NODE, x, y, z, radius, outPos, areaId);
     }
 
-    static void GET_RANDOM_NETWORK_RESTART_NODE_EXCLUDING_GROUP()
+    static void GET_RANDOM_NETWORK_RESTART_NODE_EXCLUDING_GROUP(float x, float y, float z, float radius, rage::Vector3* outPos, s32* areaId, u32 groupIndex)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_RANDOM_NETWORK_RESTART_NODE_EXCLUDING_GROUP);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_RANDOM_NETWORK_RESTART_NODE_EXCLUDING_GROUP, x, y, z, radius, outPos, areaId, groupIndex);
     }
 
-    static void GET_RANDOM_NETWORK_RESTART_NODE_OF_GROUP()
+    static void GET_RANDOM_NETWORK_RESTART_NODE_OF_GROUP(float x, float y, float z, float radius, rage::Vector3* outPos, s32* areaId, u32 groupIndex)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_RANDOM_NETWORK_RESTART_NODE_OF_GROUP);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_RANDOM_NETWORK_RESTART_NODE_OF_GROUP, x, y, z, radius, outPos, areaId, groupIndex);
     }
 
-    static void GET_RANDOM_NETWORK_RESTART_NODE_USING_GROUP_LIST()
+    static void GET_RANDOM_NETWORK_RESTART_NODE_USING_GROUP_LIST(float x, float y, float z, float radius, rage::Vector3* outPos, u32* areaId)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_RANDOM_NETWORK_RESTART_NODE_USING_GROUP_LIST);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_RANDOM_NETWORK_RESTART_NODE_USING_GROUP_LIST, x, y, z, radius, outPos, areaId);
     }
 
-    static b8 GET_SAFE_POSITION_FOR_CHAR(float x, float y, float z, b8 unknownTrue, float* pSafeX, float* pSafeY, float* pSafeZ)
+    static bool GET_SAFE_POSITION_FOR_CHAR(float x, float y, float z, bool a4, float* outX, float* outY, float* outZ)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_GET_SAFE_POSITION_FOR_CHAR, x, y, z, unknownTrue, pSafeX, pSafeY, pSafeZ);
+        return NativeInvoke::Invoke<bool>(NATIVE_GET_SAFE_POSITION_FOR_CHAR, x, y, z, a4, outX, outY, outZ);
     }
 
-    static void GET_SORTED_NETWORK_RESTART_NODE()
+    static void GET_SORTED_NETWORK_RESTART_NODE(float x, float y, float z, float radius, rage::Vector3* outPos, u32* areaId, u32 playerIndex, s32 flags, float a9)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_SORTED_NETWORK_RESTART_NODE);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_SORTED_NETWORK_RESTART_NODE, x, y, z, radius, outPos, areaId, playerIndex, flags, a9);
     }
 
-    static void GET_SORTED_NETWORK_RESTART_NODE_EXCLUDING_GROUP()
+    static void GET_SORTED_NETWORK_RESTART_NODE_EXCLUDING_GROUP(float x, float y, float z, float radius, rage::Vector3* outPos, u32* areaId, u32 groupIndex, u32 playerIndex, s32 flags, float a10)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_SORTED_NETWORK_RESTART_NODE_EXCLUDING_GROUP);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_SORTED_NETWORK_RESTART_NODE_EXCLUDING_GROUP, x, y, z, radius, outPos, areaId, groupIndex, playerIndex, flags, a10);
     }
 
-    static void GET_SORTED_NETWORK_RESTART_NODE_OF_GROUP()
+    static void GET_SORTED_NETWORK_RESTART_NODE_OF_GROUP(float x, float y, float z, float radius, rage::Vector3* outPos, u32* areaId, u32 groupIndex, u32 playerIndex, s32 flags, float a10)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_SORTED_NETWORK_RESTART_NODE_OF_GROUP);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_SORTED_NETWORK_RESTART_NODE_OF_GROUP, x, y, z, radius, outPos, areaId, groupIndex, playerIndex, flags, a10);
     }
 
-    static void GET_SORTED_NETWORK_RESTART_NODE_USING_GROUP_LIST()
+    static void GET_SORTED_NETWORK_RESTART_NODE_USING_GROUP_LIST(float x, float y, float z, float radius, rage::Vector3* outPos, u32* areaId, u32 playerIndex, s32 flags, float a9)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_SORTED_NETWORK_RESTART_NODE_USING_GROUP_LIST);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_SORTED_NETWORK_RESTART_NODE_USING_GROUP_LIST, x, y, z, radius, outPos, areaId, playerIndex, flags, a9);
     }
 
-    static void GET_SPAWN_COORDINATES_FOR_CAR_NODE(ScriptAny Unk918, ScriptAny Unk919, ScriptAny Unk920, ScriptAny Unk921, ScriptAny Unk922, ScriptAny Unk923)
+    static void GET_SPAWN_COORDINATES_FOR_CAR_NODE(u32 nodeIndex, float towardsPosX, float towardsPosY, float towardsPosZ, rage::Vector3* outPos, float* outHeading)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_SPAWN_COORDINATES_FOR_CAR_NODE, Unk918, Unk919, Unk920, Unk921, Unk922, Unk923);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_SPAWN_COORDINATES_FOR_CAR_NODE, nodeIndex, towardsPosX, towardsPosY, towardsPosZ, outPos, outHeading);
     }
 
-    static b8 HAVE_REQUESTED_PATH_NODES_BEEN_LOADED(unsigned int requestId)
+    static bool HAVE_REQUESTED_PATH_NODES_BEEN_LOADED(u32 requestId)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_HAVE_REQUESTED_PATH_NODES_BEEN_LOADED, requestId);
+        return NativeInvoke::Invoke<bool>(NATIVE_HAVE_REQUESTED_PATH_NODES_BEEN_LOADED, requestId);
     }
 
     static void LOAD_ALL_PATH_NODES()
@@ -237,7 +242,7 @@ namespace ScriptNatives
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_MARK_ROAD_NODE_AS_DONT_WANDER, x, y, z);
     }
 
-    static void REGISTER_PLAYER_RESPAWN_COORDS(Player playerIndex, float x, float y, float z)
+    static void REGISTER_PLAYER_RESPAWN_COORDS(u32 playerIndex, float x, float y, float z)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_REGISTER_PLAYER_RESPAWN_COORDS, playerIndex, x, y, z);
     }
@@ -247,12 +252,12 @@ namespace ScriptNatives
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_RELEASE_PATH_NODES);
     }
 
-    static b8 REMOVE_NAVMESH_REQUIRED_REGION(float Unk599, float Unk600)
+    static bool REMOVE_NAVMESH_REQUIRED_REGION(float unused1, float unused2)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_REMOVE_NAVMESH_REQUIRED_REGION, Unk599, Unk600);
+        return NativeInvoke::Invoke<bool>(NATIVE_REMOVE_NAVMESH_REQUIRED_REGION, unused1, unused2);
     }
 
-    static void SET_IGNORE_NO_GPS_FLAG(b8 set)
+    static void SET_IGNORE_NO_GPS_FLAG(bool set)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_IGNORE_NO_GPS_FLAG, set);
     }

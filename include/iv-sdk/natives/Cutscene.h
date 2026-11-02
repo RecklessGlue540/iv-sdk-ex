@@ -12,9 +12,9 @@ namespace ScriptNatives
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_CLEAR_NAMED_CUTSCENE, name);
     }
 
-    static void GET_CUTSCENE_PED_POSITION(int unkped, Vector3* pos)
+    static void GET_CUTSCENE_PED_POSITION(s32 a1, rage::Vector3* pos)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_CUTSCENE_PED_POSITION, unkped, pos);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_CUTSCENE_PED_POSITION, a1, pos);
     }
 
     static u32 GET_CUTSCENE_SECTION_PLAYING()
@@ -27,14 +27,14 @@ namespace ScriptNatives
         return NativeInvoke::Invoke<u32>(NATIVE_GET_CUTSCENE_TIME);
     }
 
-    static b8 HAS_CUTSCENE_FINISHED()
+    static bool HAS_CUTSCENE_FINISHED()
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_HAS_CUTSCENE_FINISHED);
+        return NativeInvoke::Invoke<bool>(NATIVE_HAS_CUTSCENE_FINISHED);
     }
 
-    static b8 HAS_CUTSCENE_LOADED()
+    static bool HAS_CUTSCENE_LOADED()
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_HAS_CUTSCENE_LOADED);
+        return NativeInvoke::Invoke<bool>(NATIVE_HAS_CUTSCENE_LOADED);
     }
 
     static void INIT_CUTSCENE(const char* name)
@@ -62,13 +62,15 @@ namespace ScriptNatives
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_STOP_CUTSCENE);
     }
 
+    /*
     static void STREAM_CUTSCENE()
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_STREAM_CUTSCENE);
     }
+    */
 
-    static b8 WAS_CUTSCENE_SKIPPED()
+    static bool WAS_CUTSCENE_SKIPPED()
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_WAS_CUTSCENE_SKIPPED);
+        return NativeInvoke::Invoke<bool>(NATIVE_WAS_CUTSCENE_SKIPPED);
     }
 }

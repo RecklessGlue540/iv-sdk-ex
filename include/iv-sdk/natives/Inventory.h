@@ -2,23 +2,23 @@
 
 namespace ScriptNatives
 {
-    static b8 GET_IS_DEPOSIT_ANIM_RUNNING()
+    static bool GET_IS_DEPOSIT_ANIM_RUNNING()
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_GET_IS_DEPOSIT_ANIM_RUNNING);
+        return NativeInvoke::Invoke<bool>(NATIVE_GET_IS_DEPOSIT_ANIM_RUNNING);
     }
 
-    static void GET_PLAYER_TO_PLACE_BOMB_IN_CAR()
+    static bool GET_PLAYER_TO_PLACE_BOMB_IN_CAR(PoolHandle car)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_PLAYER_TO_PLACE_BOMB_IN_CAR);
+        return NativeInvoke::Invoke<bool>(NATIVE_GET_PLAYER_TO_PLACE_BOMB_IN_CAR, car);
     }
 
-    static b8 GET_TASK_PLACE_CAR_BOMB_UNSUCCESSFUL()
+    static bool GET_TASK_PLACE_CAR_BOMB_UNSUCCESSFUL()
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_GET_TASK_PLACE_CAR_BOMB_UNSUCCESSFUL);
+        return NativeInvoke::Invoke<bool>(NATIVE_GET_TASK_PLACE_CAR_BOMB_UNSUCCESSFUL);
     }
 
-    static b8 IS_PLACE_CAR_BOMB_ACTIVE()
+    static bool IS_PLACE_CAR_BOMB_ACTIVE()
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_IS_PLACE_CAR_BOMB_ACTIVE);
+        return NativeInvoke::Invoke<bool>(NATIVE_IS_PLACE_CAR_BOMB_ACTIVE);
     }
 }

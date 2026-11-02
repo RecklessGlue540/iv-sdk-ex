@@ -89,9 +89,9 @@ public:
     }
 
     template<typename T>
-    inline T GetArgument(size_t idx)
+    inline T GetArgument(u32 idx)
     {
-        uintptr_t* arguments = (uintptr_t*)m_pArgs;
+        u32* arguments = (u32*)m_pArgs;
 
         if (arguments)
         {
@@ -107,9 +107,9 @@ public:
     }
 
     template<typename T>
-    inline void SetResult(size_t idx, T value)
+    inline void SetResult(u32 idx, T value)
     {
-        uintptr_t* returnValues = (uintptr_t*)m_pReturn;
+        u32* returnValues = (u32*)m_pReturn;
 
         *(T*)&returnValues[idx] = value;
     }
@@ -133,13 +133,13 @@ private:
     }
 
 public:
-    static inline void Invoke2(NativeContext* cxt, uint32_t Hash)
+    static inline void Invoke2(NativeContext* cxt, u32 Hash)
     {
         Invoke(Hash, cxt);
     }
 
     template <typename R>
-    static inline R Invoke(uint32_t hash)
+    static inline R Invoke(u32 hash)
     {
         NativeContext cxt;
         Invoke(hash, &cxt);
@@ -147,7 +147,7 @@ public:
     }
 
     template <typename R, typename T1>
-    static inline R Invoke(uint32_t hash, T1 p1)
+    static inline R Invoke(u32 hash, T1 p1)
     {
         NativeContext cxt;
         cxt.Push(p1);
@@ -156,7 +156,7 @@ public:
     }
 
     template <typename R, typename T1, typename T2>
-    static inline R Invoke(uint32_t hash, T1 p1, T2 p2)
+    static inline R Invoke(u32 hash, T1 p1, T2 p2)
     {
         NativeContext cxt;
         cxt.Push(p1);
@@ -166,7 +166,7 @@ public:
     }
 
     template <typename R, typename T1, typename T2, typename T3>
-    static inline R Invoke(uint32_t hash, T1 p1, T2 p2, T3 p3)
+    static inline R Invoke(u32 hash, T1 p1, T2 p2, T3 p3)
     {
         NativeContext cxt;
         cxt.Push(p1);
@@ -177,7 +177,7 @@ public:
     }
 
     template <typename R, typename T1, typename T2, typename T3, typename T4>
-    static inline R Invoke(uint32_t hash, T1 p1, T2 p2, T3 p3, T4 p4)
+    static inline R Invoke(u32 hash, T1 p1, T2 p2, T3 p3, T4 p4)
     {
         NativeContext cxt;
         cxt.Push(p1);
@@ -190,7 +190,7 @@ public:
 
     template <typename R, typename T1, typename T2, typename T3, typename T4,
         typename T5>
-        static inline R Invoke(uint32_t hash, T1 p1, T2 p2, T3 p3, T4 p4, T5 p5)
+        static inline R Invoke(u32 hash, T1 p1, T2 p2, T3 p3, T4 p4, T5 p5)
     {
         NativeContext cxt;
         cxt.Push(p1);
@@ -204,7 +204,7 @@ public:
 
     template <typename R, typename T1, typename T2, typename T3, typename T4,
         typename T5, typename T6>
-        static inline R Invoke(uint32_t hash, T1 p1, T2 p2, T3 p3, T4 p4, T5 p5, T6 p6)
+        static inline R Invoke(u32 hash, T1 p1, T2 p2, T3 p3, T4 p4, T5 p5, T6 p6)
     {
         NativeContext cxt;
         cxt.Push(p1);
@@ -219,7 +219,7 @@ public:
 
     template <typename R, typename T1, typename T2, typename T3, typename T4,
         typename T5, typename T6, typename T7>
-        static inline R Invoke(uint32_t hash, T1 p1, T2 p2, T3 p3, T4 p4, T5 p5, T6 p6, T7 p7)
+        static inline R Invoke(u32 hash, T1 p1, T2 p2, T3 p3, T4 p4, T5 p5, T6 p6, T7 p7)
     {
         NativeContext cxt;
         cxt.Push(p1);
@@ -235,7 +235,7 @@ public:
 
     template <typename R, typename T1, typename T2, typename T3, typename T4,
         typename T5, typename T6, typename T7, typename T8>
-        static inline R Invoke(uint32_t hash, T1 p1, T2 p2, T3 p3, T4 p4, T5 p5, T6 p6, T7 p7, T8 p8)
+        static inline R Invoke(u32 hash, T1 p1, T2 p2, T3 p3, T4 p4, T5 p5, T6 p6, T7 p7, T8 p8)
     {
         NativeContext cxt;
         cxt.Push(p1);
@@ -252,7 +252,7 @@ public:
 
     template <typename R, typename T1, typename T2, typename T3, typename T4,
         typename T5, typename T6, typename T7, typename T8, typename T9>
-        static inline R Invoke(uint32_t hash, T1 p1, T2 p2, T3 p3, T4 p4, T5 p5, T6 p6, T7 p7, T8 p8,
+        static inline R Invoke(u32 hash, T1 p1, T2 p2, T3 p3, T4 p4, T5 p5, T6 p6, T7 p7, T8 p8,
             T9 p9)
     {
         NativeContext cxt;
@@ -272,7 +272,7 @@ public:
     template <typename R, typename T1, typename T2, typename T3, typename T4,
         typename T5, typename T6, typename T7, typename T8, typename T9,
         typename T10>
-        static inline R Invoke(uint32_t hash, T1 p1, T2 p2, T3 p3, T4 p4, T5 p5, T6 p6, T7 p7, T8 p8,
+        static inline R Invoke(u32 hash, T1 p1, T2 p2, T3 p3, T4 p4, T5 p5, T6 p6, T7 p7, T8 p8,
             T9 p9, T10 p10)
     {
         NativeContext cxt;
@@ -293,7 +293,7 @@ public:
     template <typename R, typename T1, typename T2, typename T3, typename T4,
         typename T5, typename T6, typename T7, typename T8, typename T9,
         typename T10, typename T11>
-        static inline R Invoke(uint32_t hash, T1 p1, T2 p2, T3 p3, T4 p4, T5 p5, T6 p6, T7 p7, T8 p8,
+        static inline R Invoke(u32 hash, T1 p1, T2 p2, T3 p3, T4 p4, T5 p5, T6 p6, T7 p7, T8 p8,
             T9 p9, T10 p10, T11 p11)
     {
         NativeContext cxt;
@@ -315,7 +315,7 @@ public:
     template <typename R, typename T1, typename T2, typename T3, typename T4,
         typename T5, typename T6, typename T7, typename T8, typename T9,
         typename T10, typename T11, typename T12>
-        static inline R Invoke(uint32_t hash, T1 p1, T2 p2, T3 p3, T4 p4, T5 p5, T6 p6, T7 p7, T8 p8,
+        static inline R Invoke(u32 hash, T1 p1, T2 p2, T3 p3, T4 p4, T5 p5, T6 p6, T7 p7, T8 p8,
             T9 p9, T10 p10, T11 p11, T12 p12)
     {
         NativeContext cxt;
@@ -338,7 +338,7 @@ public:
     template <typename R, typename T1, typename T2, typename T3, typename T4,
         typename T5, typename T6, typename T7, typename T8, typename T9,
         typename T10, typename T11, typename T12, typename T13>
-        static inline R Invoke(uint32_t hash, T1 p1, T2 p2, T3 p3, T4 p4, T5 p5, T6 p6, T7 p7, T8 p8,
+        static inline R Invoke(u32 hash, T1 p1, T2 p2, T3 p3, T4 p4, T5 p5, T6 p6, T7 p7, T8 p8,
             T9 p9, T10 p10, T11 p11, T12 p12, T13 p13)
     {
         NativeContext cxt;
@@ -362,7 +362,7 @@ public:
     template <typename R, typename T1, typename T2, typename T3, typename T4,
         typename T5, typename T6, typename T7, typename T8, typename T9,
         typename T10, typename T11, typename T12, typename T13, typename T14>
-        static inline R Invoke(uint32_t hash, T1 p1, T2 p2, T3 p3, T4 p4, T5 p5, T6 p6, T7 p7, T8 p8,
+        static inline R Invoke(u32 hash, T1 p1, T2 p2, T3 p3, T4 p4, T5 p5, T6 p6, T7 p7, T8 p8,
             T9 p9, T10 p10, T11 p11, T12 p12, T13 p13, T14 p14)
     {
         NativeContext cxt;
@@ -388,7 +388,7 @@ public:
         typename T5, typename T6, typename T7, typename T8, typename T9,
         typename T10, typename T11, typename T12, typename T13, typename T14,
         typename T15>
-        static inline R Invoke(uint32_t hash, T1 p1, T2 p2, T3 p3, T4 p4, T5 p5, T6 p6, T7 p7, T8 p8,
+        static inline R Invoke(u32 hash, T1 p1, T2 p2, T3 p3, T4 p4, T5 p5, T6 p6, T7 p7, T8 p8,
             T9 p9, T10 p10, T11 p11, T12 p12, T13 p13, T14 p14, T15 p15)
     {
         NativeContext cxt;
@@ -416,7 +416,7 @@ public:
         typename T5, typename T6, typename T7, typename T8, typename T9,
         typename T10, typename T11, typename T12, typename T13, typename T14,
         typename T15, typename T16>
-        static inline R Invoke(uint32_t hash, T1 p1, T2 p2, T3 p3, T4 p4, T5 p5, T6 p6, T7 p7, T8 p8,
+        static inline R Invoke(u32 hash, T1 p1, T2 p2, T3 p3, T4 p4, T5 p5, T6 p6, T7 p7, T8 p8,
             T9 p9, T10 p10, T11 p11, T12 p12, T13 p13, T14 p14, T15 p15, T16 p16)
     {
         NativeContext cxt;
@@ -436,6 +436,35 @@ public:
         cxt.Push(p14);
         cxt.Push(p15);
         cxt.Push(p16);
+        Invoke(hash, &cxt);
+        return cxt.GetResult<R>();
+    }
+
+    template <typename R, typename T1, typename T2, typename T3, typename T4,
+        typename T5, typename T6, typename T7, typename T8, typename T9,
+        typename T10, typename T11, typename T12, typename T13, typename T14,
+        typename T15, typename T16, typename T17>
+        static inline R Invoke(u32 hash, T1 p1, T2 p2, T3 p3, T4 p4, T5 p5, T6 p6, T7 p7, T8 p8,
+            T9 p9, T10 p10, T11 p11, T12 p12, T13 p13, T14 p14, T15 p15, T16 p16, T17 p17)
+    {
+        NativeContext cxt;
+        cxt.Push(p1);
+        cxt.Push(p2);
+        cxt.Push(p3);
+        cxt.Push(p4);
+        cxt.Push(p5);
+        cxt.Push(p6);
+        cxt.Push(p7);
+        cxt.Push(p8);
+        cxt.Push(p9);
+        cxt.Push(p10);
+        cxt.Push(p11);
+        cxt.Push(p12);
+        cxt.Push(p13);
+        cxt.Push(p14);
+        cxt.Push(p15);
+        cxt.Push(p16);
+        cxt.Push(p17);
         Invoke(hash, &cxt);
         return cxt.GetResult<R>();
     }

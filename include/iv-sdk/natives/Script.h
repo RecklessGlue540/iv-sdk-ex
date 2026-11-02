@@ -2,34 +2,36 @@
 
 namespace ScriptNatives
 {
-    static void DESTROY_THREAD(int ScriptHandle)
+    static void DESTROY_THREAD(u32 threadId)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_DESTROY_THREAD, ScriptHandle);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_DESTROY_THREAD, threadId);
     }
 
-    static b8 DOES_SCRIPT_EXIST(const char* name)
+    static bool DOES_SCRIPT_EXIST(const char* name)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_DOES_SCRIPT_EXIST, name);
+        return NativeInvoke::Invoke<bool>(NATIVE_DOES_SCRIPT_EXIST, name);
     }
 
+    /*
     static u32 GET_ID_OF_THIS_THREAD()
     {
         return NativeInvoke::Invoke<u32>(NATIVE_GET_ID_OF_THIS_THREAD);
     }
+    */
 
-    static u32 GET_NUMBER_OF_INSTANCES_OF_STREAMED_SCRIPT(const ch* scriptName)
+    static u32 GET_NUMBER_OF_INSTANCES_OF_STREAMED_SCRIPT(const char* scriptName)
     {
         return NativeInvoke::Invoke<u32>(NATIVE_GET_NUMBER_OF_INSTANCES_OF_STREAMED_SCRIPT, scriptName);
     }
 
-    static b8 HAS_SCRIPT_LOADED(const char* scriptName)
+    static bool HAS_SCRIPT_LOADED(const char* scriptName)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_HAS_SCRIPT_LOADED, scriptName);
+        return NativeInvoke::Invoke<bool>(NATIVE_HAS_SCRIPT_LOADED, scriptName);
     }
 
-    static b8 IS_THREAD_ACTIVE(unsigned int threadId)
+    static bool IS_THREAD_ACTIVE(u32 threadId)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_IS_THREAD_ACTIVE, threadId);
+        return NativeInvoke::Invoke<bool>(NATIVE_IS_THREAD_ACTIVE, threadId);
     }
 
     static void MARK_SCRIPT_AS_NO_LONGER_NEEDED(const char* scriptName)
@@ -42,8 +44,10 @@ namespace ScriptNatives
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_REQUEST_SCRIPT, scriptName);
     }
 
+    /*
     static void TERMINATE_THIS_SCRIPT()
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_TERMINATE_THIS_SCRIPT);
     }
+    */
 }

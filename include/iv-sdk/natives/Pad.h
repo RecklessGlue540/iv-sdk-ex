@@ -12,14 +12,16 @@ namespace ScriptNatives
         return NativeInvoke::Invoke<u32>(NATIVE_GET_ACCEPT_BUTTON);
     }
 
-    static b8 GET_ASCII_PRESSED(int key, int* Unk820)
+    // See https://learn.microsoft.com/en-us/windows/win32/inputdev/virtual-key-codes for key codes.
+    static bool GET_ASCII_PRESSED(u32 key, u16* buffer)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_GET_ASCII_PRESSED, key, Unk820);
+        return NativeInvoke::Invoke<bool>(NATIVE_GET_ASCII_PRESSED, key, buffer);
     }
 
-    static b8 GET_BUFFERED_ASCII(int key, int* Unk821)
+    // See https://learn.microsoft.com/en-us/windows/win32/inputdev/virtual-key-codes for key codes.
+    static bool GET_BUFFERED_ASCII(u32 key, u16* buffer)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_GET_BUFFERED_ASCII, key, Unk821);
+        return NativeInvoke::Invoke<bool>(NATIVE_GET_BUFFERED_ASCII, key, buffer);
     }
 
     static s32 GET_CONTROL_VALUE(u32 control, u32 inputType)
@@ -27,11 +29,12 @@ namespace ScriptNatives
         return NativeInvoke::Invoke<s32>(NATIVE_GET_CONTROL_VALUE, control, inputType);
     }
 
-    static void GET_KEYBOARD_MOVE_INPUT(int* Unk832, int* Unk833)
+    static void GET_KEYBOARD_MOVE_INPUT(s32* horizontal, s32* vertical)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_KEYBOARD_MOVE_INPUT, Unk832, Unk833);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_KEYBOARD_MOVE_INPUT, horizontal, vertical);
     }
 
+    /*
     static void GET_MOTION_CONTROLS_ENABLED()
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_MOTION_CONTROLS_ENABLED);
@@ -41,155 +44,160 @@ namespace ScriptNatives
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_MOTION_SENSOR_VALUES);
     }
+    */
 
-    static void GET_MOUSE_INPUT(int* x, int* y)
+    static void GET_MOUSE_INPUT(s32* x, s32* y)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_MOUSE_INPUT, x, y);
     }
 
-    static void GET_MOUSE_POSITION(int* x, int* y)
+    static void GET_MOUSE_POSITION(s32* x, s32* y)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_MOUSE_POSITION, x, y);
     }
 
-    static void GET_MOUSE_WHEEL(int* Unk834)
+    static void GET_MOUSE_WHEEL(s32* wheel)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_MOUSE_WHEEL, Unk834);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_MOUSE_WHEEL, wheel);
     }
 
+    /*
     static void GET_PAD_ORIENTATION()
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_PAD_ORIENTATION);
     }
+    */
 
-    static b8 GET_PAD_PITCH_ROLL(unsigned int padIndex, float* pPitch, float* pRoll)
+    static bool GET_PAD_PITCH_ROLL(u32 padIndex, float* pitch, float* roll)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_GET_PAD_PITCH_ROLL, padIndex, pPitch, pRoll);
+        return NativeInvoke::Invoke<bool>(NATIVE_GET_PAD_PITCH_ROLL, padIndex, pitch, roll);
     }
 
-    static void GET_PAD_STATE(int Unk835, int Unk836, int* Unk837)
+    static void GET_PAD_STATE(s32 state, s32 Unk836, s32* outState)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_PAD_STATE, Unk835, Unk836, Unk837);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_PAD_STATE, state, Unk836, outState);
     }
 
-    static void GET_POSITION_OF_ANALOGUE_STICKS(unsigned int padIndex, int* pLeftX, int* pLeftY, int* pRightX, int* pRightY)
+    static void GET_POSITION_OF_ANALOGUE_STICKS(u32 padIndex, s32* leftX, s32* leftY, s32* rightX, s32* rightY)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_POSITION_OF_ANALOGUE_STICKS, padIndex, pLeftX, pLeftY, pRightX, pRightY);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_POSITION_OF_ANALOGUE_STICKS, padIndex, leftX, leftY, rightX, rightY);
     }
 
-    static b8 GET_TEXT_INPUT_ACTIVE()
+    static bool GET_TEXT_INPUT_ACTIVE()
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_GET_TEXT_INPUT_ACTIVE);
+        return NativeInvoke::Invoke<bool>(NATIVE_GET_TEXT_INPUT_ACTIVE);
+    }
+    
+    /*
+    static bool HAS_RELOADED_WITH_MOTION_CONTROL(s32 ukn0, bool* ukn)
+    {
+        return NativeInvoke::Invoke<bool>(NATIVE_HAS_RELOADED_WITH_MOTION_CONTROL, ukn0, ukn);
+    }
+    */
+
+    static bool IS_AUTO_AIMING_ON()
+    {
+        return NativeInvoke::Invoke<bool>(NATIVE_IS_AUTO_AIMING_ON);
     }
 
-    static b8 HAS_RELOADED_WITH_MOTION_CONTROL(int ukn0, b8* ukn)
+    static bool IS_BUTTON_JUST_PRESSED(u32 padIndex, u32 button)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_HAS_RELOADED_WITH_MOTION_CONTROL, ukn0, ukn);
+        return NativeInvoke::Invoke<bool>(NATIVE_IS_BUTTON_JUST_PRESSED, padIndex, button);
     }
 
-    static b8 IS_AUTO_AIMING_ON()
+    static bool IS_BUTTON_PRESSED(u32 padIndex, u32 button)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_IS_AUTO_AIMING_ON);
+        return NativeInvoke::Invoke<bool>(NATIVE_IS_BUTTON_PRESSED, padIndex, button);
     }
 
-    static b8 IS_BUTTON_JUST_PRESSED(unsigned int padIndex, unsigned int button)
+    static bool IS_CONTROL_JUST_PRESSED(u32 controlIndex, u32 inputType)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_IS_BUTTON_JUST_PRESSED, padIndex, button);
+        return NativeInvoke::Invoke<bool>(NATIVE_IS_CONTROL_JUST_PRESSED, controlIndex, inputType);
     }
 
-    static b8 IS_BUTTON_PRESSED(unsigned int padIndex, unsigned int button)
+    static bool IS_CONTROL_PRESSED(u32 controlIndex, u32 inputType)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_IS_BUTTON_PRESSED, padIndex, button);
+        return NativeInvoke::Invoke<bool>(NATIVE_IS_CONTROL_PRESSED, controlIndex, inputType);
     }
 
-    static b8 IS_CONTROL_JUST_PRESSED(int Unk822, int controlid)
+    static bool IS_GAME_KEYBOARD_KEY_JUST_PRESSED(eKey key)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_IS_CONTROL_JUST_PRESSED, Unk822, controlid);
+        return NativeInvoke::Invoke<bool>(NATIVE_IS_GAME_KEYBOARD_KEY_JUST_PRESSED, key);
     }
 
-    static b8 IS_CONTROL_PRESSED(int Unk823, int controlid)
+    static bool IS_GAME_KEYBOARD_KEY_PRESSED(eKey key)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_IS_CONTROL_PRESSED, Unk823, controlid);
+        return NativeInvoke::Invoke<bool>(NATIVE_IS_GAME_KEYBOARD_KEY_PRESSED, key);
     }
 
-    static b8 IS_GAME_KEYBOARD_KEY_JUST_PRESSED(int key)
+    static bool IS_GAME_KEYBOARD_NAV_DOWN_PRESSED(bool testOnControl)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_IS_GAME_KEYBOARD_KEY_JUST_PRESSED, key);
+        return NativeInvoke::Invoke<bool>(NATIVE_IS_GAME_KEYBOARD_NAV_DOWN_PRESSED, testOnControl);
     }
 
-    static b8 IS_GAME_KEYBOARD_KEY_PRESSED(int key)
+    static bool IS_GAME_KEYBOARD_NAV_LEFT_PRESSED(bool testOnControl)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_IS_GAME_KEYBOARD_KEY_PRESSED, key);
+        return NativeInvoke::Invoke<bool>(NATIVE_IS_GAME_KEYBOARD_NAV_LEFT_PRESSED, testOnControl);
     }
 
-    static b8 IS_GAME_KEYBOARD_NAV_DOWN_PRESSED(b8 Unk824)
+    static bool IS_GAME_KEYBOARD_NAV_RIGHT_PRESSED(bool testOnControl)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_IS_GAME_KEYBOARD_NAV_DOWN_PRESSED, Unk824);
+        return NativeInvoke::Invoke<bool>(NATIVE_IS_GAME_KEYBOARD_NAV_RIGHT_PRESSED, testOnControl);
     }
 
-    static b8 IS_GAME_KEYBOARD_NAV_LEFT_PRESSED(b8 Unk825)
+    static bool IS_GAME_KEYBOARD_NAV_UP_PRESSED(bool testOnControl)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_IS_GAME_KEYBOARD_NAV_LEFT_PRESSED, Unk825);
+        return NativeInvoke::Invoke<bool>(NATIVE_IS_GAME_KEYBOARD_NAV_UP_PRESSED, testOnControl);
     }
 
-    static b8 IS_GAME_KEYBOARD_NAV_RIGHT_PRESSED(b8 Unk826)
+    static bool IS_IN_CAR_FIRE_BUTTON_PRESSED()
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_IS_GAME_KEYBOARD_NAV_RIGHT_PRESSED, Unk826);
+        return NativeInvoke::Invoke<bool>(NATIVE_IS_IN_CAR_FIRE_BUTTON_PRESSED);
     }
 
-    static b8 IS_GAME_KEYBOARD_NAV_UP_PRESSED(b8 Unk827)
+    static bool IS_KEYBOARD_KEY_JUST_PRESSED(u32 key)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_IS_GAME_KEYBOARD_NAV_UP_PRESSED, Unk827);
+        return NativeInvoke::Invoke<bool>(NATIVE_IS_KEYBOARD_KEY_JUST_PRESSED, key);
     }
 
-    static b8 IS_IN_CAR_FIRE_BUTTON_PRESSED()
+    static bool IS_KEYBOARD_KEY_PRESSED(u32 key)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_IS_IN_CAR_FIRE_BUTTON_PRESSED);
+        return NativeInvoke::Invoke<bool>(NATIVE_IS_KEYBOARD_KEY_PRESSED, key);
     }
 
-    static b8 IS_KEYBOARD_KEY_JUST_PRESSED(int key)
+    static bool IS_LOOK_INVERTED()
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_IS_KEYBOARD_KEY_JUST_PRESSED, key);
+        return NativeInvoke::Invoke<bool>(NATIVE_IS_LOOK_INVERTED);
     }
 
-    static b8 IS_KEYBOARD_KEY_PRESSED(int key)
+    static bool IS_MOUSE_BUTTON_JUST_PRESSED(u32 button)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_IS_KEYBOARD_KEY_PRESSED, key);
+        return NativeInvoke::Invoke<bool>(NATIVE_IS_MOUSE_BUTTON_JUST_PRESSED, button);
     }
 
-    static b8 IS_LOOK_INVERTED()
+    static bool IS_MOUSE_BUTTON_PRESSED(u32 button)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_IS_LOOK_INVERTED);
+        return NativeInvoke::Invoke<bool>(NATIVE_IS_MOUSE_BUTTON_PRESSED, button);
     }
 
-    static b8 IS_MOUSE_BUTTON_JUST_PRESSED(int Unk828)
+    static bool IS_MOUSE_USING_VERTICAL_INVERSION()
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_IS_MOUSE_BUTTON_JUST_PRESSED, Unk828);
+        return NativeInvoke::Invoke<bool>(NATIVE_IS_MOUSE_USING_VERTICAL_INVERSION);
     }
 
-    static b8 IS_MOUSE_BUTTON_PRESSED(int Unk829)
+    static bool IS_NUMLOCK_ENABLED()
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_IS_MOUSE_BUTTON_PRESSED, Unk829);
+        return NativeInvoke::Invoke<bool>(NATIVE_IS_NUMLOCK_ENABLED);
     }
 
-    static b8 IS_MOUSE_USING_VERTICAL_INVERSION()
+    static bool IS_PC_USING_JOYPAD()
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_IS_MOUSE_USING_VERTICAL_INVERSION);
+        return NativeInvoke::Invoke<bool>(NATIVE_IS_PC_USING_JOYPAD);
     }
 
-    static b8 IS_NUMLOCK_ENABLED()
+    static bool IS_USING_CONTROLLER()
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_IS_NUMLOCK_ENABLED);
-    }
-
-    static b8 IS_PC_USING_JOYPAD()
-    {
-        return NativeInvoke::Invoke<b8>(NATIVE_IS_PC_USING_JOYPAD);
-    }
-
-    static b8 IS_USING_CONTROLLER()
-    {
-        return NativeInvoke::Invoke<b8>(NATIVE_IS_USING_CONTROLLER);
+        return NativeInvoke::Invoke<bool>(NATIVE_IS_USING_CONTROLLER);
     }
 
     static void SET_ALL_MOTION_CONTROL_PREFERENCES_ON_OFF()
@@ -197,14 +205,14 @@ namespace ScriptNatives
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_ALL_MOTION_CONTROL_PREFERENCES_ON_OFF);
     }
 
-    static void SET_TEXT_INPUT_ACTIVE(b8 set)
+    static void SET_TEXT_INPUT_ACTIVE(bool set)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_TEXT_INPUT_ACTIVE, set);
     }
 
-    static void SHAKE_PAD(int Unk838, int Unk839, int Unk840)
+    static void SHAKE_PAD(u32 padIndex, s32 a2, s32 a3)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_SHAKE_PAD, Unk838, Unk839, Unk840);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_SHAKE_PAD, padIndex, a2, a3);
     }
 
     static void SHAKE_PLAYERPAD_WHEN_CONTROLLER_DISABLED()
@@ -212,8 +220,8 @@ namespace ScriptNatives
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_SHAKE_PLAYERPAD_WHEN_CONTROLLER_DISABLED);
     }
 
-    static b8 USING_STANDARD_CONTROLS()
+    static bool USING_STANDARD_CONTROLS()
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_USING_STANDARD_CONTROLS);
+        return NativeInvoke::Invoke<bool>(NATIVE_USING_STANDARD_CONTROLS);
     }
 }

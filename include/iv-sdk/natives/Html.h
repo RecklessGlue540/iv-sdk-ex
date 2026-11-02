@@ -2,29 +2,29 @@
 
 namespace ScriptNatives
 {
-    static void ADD_FIRST_N_CHARACTERS_OF_STRING_TO_HTML_SCRIPT_OBJECT(int htmlobj, const char* str, int n)
+    static void ADD_FIRST_N_CHARACTERS_OF_STRING_TO_HTML_SCRIPT_OBJECT(u32 htmlObj, const char* str, int n)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_ADD_FIRST_N_CHARACTERS_OF_STRING_TO_HTML_SCRIPT_OBJECT, htmlobj, str, n);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_ADD_FIRST_N_CHARACTERS_OF_STRING_TO_HTML_SCRIPT_OBJECT, htmlObj, str, n);
     }
 
-    static void ADD_STRING_TO_HTML_SCRIPT_OBJECT(int htmlobj, const char* str)
+    static void ADD_STRING_TO_HTML_SCRIPT_OBJECT(u32 htmlObj, const char* str)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_ADD_STRING_TO_HTML_SCRIPT_OBJECT, htmlobj, str);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_ADD_STRING_TO_HTML_SCRIPT_OBJECT, htmlObj, str);
     }
 
-    static void ADD_TO_HTML_SCRIPT_OBJECT(int htmlobj, const char* htmlcode)
+    static void ADD_TO_HTML_SCRIPT_OBJECT(u32 htmlObj, const char* htmlcode)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_ADD_TO_HTML_SCRIPT_OBJECT, htmlobj, htmlcode);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_ADD_TO_HTML_SCRIPT_OBJECT, htmlObj, htmlcode);
     }
 
-    static void CONVERT_THEN_ADD_STRING_TO_HTML_SCRIPT_OBJECT(int htmlobj, const char* strgxtkey)
+    static void CONVERT_THEN_ADD_STRING_TO_HTML_SCRIPT_OBJECT(u32 htmlObj, const char* textLabel)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_CONVERT_THEN_ADD_STRING_TO_HTML_SCRIPT_OBJECT, htmlobj, strgxtkey);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_CONVERT_THEN_ADD_STRING_TO_HTML_SCRIPT_OBJECT, htmlObj, textLabel);
     }
 
-    static void CREATE_HTML_VIEWPORT(int* htmlviewport)
+    static void CREATE_HTML_VIEWPORT(u32* viewportId)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_CREATE_HTML_VIEWPORT, htmlviewport);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_CREATE_HTML_VIEWPORT, viewportId);
     }
 
     static void DELETE_ALL_HTML_SCRIPT_OBJECTS()
@@ -32,38 +32,38 @@ namespace ScriptNatives
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_DELETE_ALL_HTML_SCRIPT_OBJECTS);
     }
 
-    static void DELETE_HTML_SCRIPT_OBJECT(int htmlobj)
+    static void DELETE_HTML_SCRIPT_OBJECT(u32 htmlObj)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_DELETE_HTML_SCRIPT_OBJECT, htmlobj);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_DELETE_HTML_SCRIPT_OBJECT, htmlObj);
     }
 
-    static b8 DOES_WEB_PAGE_EXIST(const char* webaddress)
+    static bool DOES_WEB_PAGE_EXIST(const char* webAddress)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_DOES_WEB_PAGE_EXIST, webaddress);
+        return NativeInvoke::Invoke<bool>(NATIVE_DOES_WEB_PAGE_EXIST, webAddress);
     }
 
-    static void GET_WEB_PAGE_LINK_POSN(int htmlviewport, int linkid, float* x, float* y)
+    static void GET_WEB_PAGE_LINK_POSN(s32 htmlViewportId, s32 linkid, float* x, float* y)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_WEB_PAGE_LINK_POSN, htmlviewport, linkid, x, y);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_WEB_PAGE_LINK_POSN, htmlViewportId, linkid, x, y);
     }
 
-    static void LOAD_WEB_PAGE(int htmlviewport, const char* webaddress)
+    static void LOAD_WEB_PAGE(s32 htmlViewportId, const char* webAddress)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_LOAD_WEB_PAGE, htmlviewport, webaddress);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_LOAD_WEB_PAGE, htmlViewportId, webAddress);
     }
 
-    static void RELOAD_WEB_PAGE(int htmlviewport)
+    static void RELOAD_WEB_PAGE(s32 htmlViewportId)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_RELOAD_WEB_PAGE, htmlviewport);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_RELOAD_WEB_PAGE, htmlViewportId);
     }
 
-    static void SET_WEB_PAGE_LINK_ACTIVE(int htmlviewport, int linkid, b8 active)
+    static void SET_WEB_PAGE_LINK_ACTIVE(s32 htmlViewportId, s32 linkId, bool active)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_WEB_PAGE_LINK_ACTIVE, htmlviewport, linkid, active);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_WEB_PAGE_LINK_ACTIVE, htmlViewportId, linkId, active);
     }
 
-    static void SET_WEB_PAGE_SCROLL(int htmlviewport, float scroll)
+    static void SET_WEB_PAGE_SCROLL(s32 htmlViewportId, float scroll)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_WEB_PAGE_SCROLL, htmlviewport, scroll);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_WEB_PAGE_SCROLL, htmlViewportId, scroll);
     }
 }

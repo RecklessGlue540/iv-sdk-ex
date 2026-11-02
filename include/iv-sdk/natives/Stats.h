@@ -7,9 +7,9 @@ namespace ScriptNatives
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_AWARD_PLAYER_MISSION_RESPECT, respect);
     }
 
-    static b8 CAN_THE_STAT_HAVE_STRING(int stat)
+    static bool CAN_THE_STAT_HAVE_STRING(u32 statId)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_CAN_THE_STAT_HAVE_STRING, stat);
+        return NativeInvoke::Invoke<bool>(NATIVE_CAN_THE_STAT_HAVE_STRING, statId);
     }
 
     static void CONVERT_METRES_TO_FEET()
@@ -17,19 +17,19 @@ namespace ScriptNatives
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_CONVERT_METRES_TO_FEET);
     }
 
-    static void CONVERT_METRES_TO_FEET_INT()
+    static float CONVERT_METRES_TO_FEET_INT(float metres)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_CONVERT_METRES_TO_FEET_INT);
+        return NativeInvoke::Invoke<float>(NATIVE_CONVERT_METRES_TO_FEET_INT, metres);
     }
 
-    static void DECREMENT_FLOAT_STAT(int stat, float val)
+    static void DECREMENT_FLOAT_STAT(u32 statId, float value)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_DECREMENT_FLOAT_STAT, stat, val);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_DECREMENT_FLOAT_STAT, statId, value);
     }
 
-    static void DECREMENT_INT_STAT(unsigned int stat, unsigned int amount)
+    static void DECREMENT_INT_STAT(u32 statId, u32 amount)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_DECREMENT_INT_STAT, stat, amount);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_DECREMENT_INT_STAT, statId, amount);
     }
 
     static u32 FIND_MAX_NUMBER_OF_GROUP_MEMBERS()
@@ -37,34 +37,34 @@ namespace ScriptNatives
         return NativeInvoke::Invoke<u32>(NATIVE_FIND_MAX_NUMBER_OF_GROUP_MEMBERS);
     }
 
-    static void GET_FLOAT_STAT()
+    static float GET_FLOAT_STAT(u32 statId)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_FLOAT_STAT);
+        return NativeInvoke::Invoke<float>(NATIVE_GET_FLOAT_STAT, statId);
     }
 
-    static void GET_GAMER_NETWORK_SCORE()
+    static u32 GET_GAMER_NETWORK_SCORE(u32 playerIndex, s32 a2, s32 a3)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_GAMER_NETWORK_SCORE);
+        return NativeInvoke::Invoke<u32>(NATIVE_GET_GAMER_NETWORK_SCORE, playerIndex, a2, a3);
     }
 
-    static void GET_INT_STAT()
+    static s32 GET_INT_STAT(u32 statId)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_INT_STAT);
+        return NativeInvoke::Invoke<u32>(NATIVE_GET_INT_STAT, statId);
     }
 
-    static void GET_PROGRESS_PERCENTAGE()
+    static float GET_PROGRESS_PERCENTAGE()
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_PROGRESS_PERCENTAGE);
+        return NativeInvoke::Invoke<float>(NATIVE_GET_PROGRESS_PERCENTAGE);
     }
 
-    static void GET_STAT_FRONTEND_DISPLAY_TYPE()
+    static s32 GET_STAT_FRONTEND_DISPLAY_TYPE(u32 a1)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_GET_STAT_FRONTEND_DISPLAY_TYPE);
+        return NativeInvoke::Invoke<s32>(NATIVE_GET_STAT_FRONTEND_DISPLAY_TYPE, a1);
     }
 
-    static b8 GET_STAT_FRONTEND_VISIBILITY(int stat)
+    static bool GET_STAT_FRONTEND_VISIBILITY(u32 statId)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_GET_STAT_FRONTEND_VISIBILITY, stat);
+        return NativeInvoke::Invoke<bool>(NATIVE_GET_STAT_FRONTEND_VISIBILITY, statId);
     }
 
     static u32 GET_TOTAL_NUMBER_OF_STATS()
@@ -72,99 +72,99 @@ namespace ScriptNatives
         return NativeInvoke::Invoke<u32>(NATIVE_GET_TOTAL_NUMBER_OF_STATS);
     }
 
-    static void INCREMENT_FLOAT_STAT(int stat, float val)
+    static void INCREMENT_FLOAT_STAT(u32 statId, float value)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_INCREMENT_FLOAT_STAT, stat, val);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_INCREMENT_FLOAT_STAT, statId, value);
     }
 
-    static void INCREMENT_FLOAT_STAT_NO_MESSAGE(unsigned int stat, float value)
+    static void INCREMENT_FLOAT_STAT_NO_MESSAGE(u32 statId, float value)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_INCREMENT_FLOAT_STAT_NO_MESSAGE, stat, value);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_INCREMENT_FLOAT_STAT_NO_MESSAGE, statId, value);
     }
 
-    static void INCREMENT_INT_STAT(unsigned int stat, unsigned int value)
+    static void INCREMENT_INT_STAT(u32 statId, u32 value)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_INCREMENT_INT_STAT, stat, value);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_INCREMENT_INT_STAT, statId, value);
     }
 
-    static void INCREMENT_INT_STAT_NO_MESSAGE(unsigned int stat, unsigned int value)
+    static void INCREMENT_INT_STAT_NO_MESSAGE(u32 statId, u32 value)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_INCREMENT_INT_STAT_NO_MESSAGE, stat, value);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_INCREMENT_INT_STAT_NO_MESSAGE, statId, value);
     }
 
-    static void PLAYSTATS_CHEAT(int stat)
+    static void PLAYSTATS_CHEAT(const char* a1)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_PLAYSTATS_CHEAT, stat);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_PLAYSTATS_CHEAT, a1);
     }
 
-    static void PLAYSTATS_FLOAT(int Unk785, float Unk786)
+    static void PLAYSTATS_FLOAT(const char* a1, float value)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_PLAYSTATS_FLOAT, Unk785, Unk786);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_PLAYSTATS_FLOAT, a1, value);
     }
 
-    static void PLAYSTATS_INT(ScriptAny Unk787, int Unk788)
+    static void PLAYSTATS_INT(const char* a1, s32 value)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_PLAYSTATS_INT, Unk787, Unk788);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_PLAYSTATS_INT, a1, value);
     }
 
-    static void PLAYSTATS_INT_FLOAT(ScriptAny Unk789, int Unk790, float Unk791)
+    static void PLAYSTATS_INT_FLOAT(const char* a1, s32 valueI, float valueF)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_PLAYSTATS_INT_FLOAT, Unk789, Unk790, Unk791);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_PLAYSTATS_INT_FLOAT, a1, valueI, valueF);
     }
 
-    static void PLAYSTATS_INT_INT(ScriptAny Unk792, int Unk793, int Unk794)
+    static void PLAYSTATS_INT_INT(const char* a1, s32 value1, s32 value2)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_PLAYSTATS_INT_INT, Unk792, Unk793, Unk794);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_PLAYSTATS_INT_INT, a1, value1, value2);
     }
 
-    static void PLAYSTATS_MISSION_CANCELLED(int Unk795)
+    static void PLAYSTATS_MISSION_CANCELLED(const char* a1)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_PLAYSTATS_MISSION_CANCELLED, Unk795);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_PLAYSTATS_MISSION_CANCELLED, a1);
     }
 
-    static void PLAYSTATS_MISSION_FAILED(int Unk796)
+    static void PLAYSTATS_MISSION_FAILED(const char* a1)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_PLAYSTATS_MISSION_FAILED, Unk796);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_PLAYSTATS_MISSION_FAILED, a1);
     }
 
-    static void PLAYSTATS_MISSION_PASSED(const char* str0)
+    static void PLAYSTATS_MISSION_PASSED(const char* a1)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_PLAYSTATS_MISSION_PASSED, str0);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_PLAYSTATS_MISSION_PASSED, a1);
     }
 
-    static void PLAYSTATS_MISSION_STARTED(int Unk797)
+    static void PLAYSTATS_MISSION_STARTED(const char* a1)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_PLAYSTATS_MISSION_STARTED, Unk797);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_PLAYSTATS_MISSION_STARTED, a1);
     }
 
-    static void REGISTER_BEST_POSITION(int Unk505, int position)
+    static void REGISTER_BEST_POSITION(u32 statId, s32 value)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_REGISTER_BEST_POSITION, Unk505, position);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_REGISTER_BEST_POSITION, statId, value);
     }
 
-    static void REGISTER_FLOAT_STAT(int stat, float val)
+    static void REGISTER_FLOAT_STAT(u32 statId, float value)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_REGISTER_FLOAT_STAT, stat, val);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_REGISTER_FLOAT_STAT, statId, value);
     }
 
-    static void REGISTER_INT_STAT(int stat, int val)
+    static void REGISTER_INT_STAT(u32 statId, s32 value)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_REGISTER_INT_STAT, stat, val);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_REGISTER_INT_STAT, statId, value);
     }
 
-    static void REGISTER_MISSION_PASSED(const char* str)
+    static void REGISTER_MISSION_PASSED(const char* a1)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_REGISTER_MISSION_PASSED, str);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_REGISTER_MISSION_PASSED, a1);
     }
 
-    static void REGISTER_MULTIPLAYER_GAME_WIN(Player playerIndex, b8 Unk949)
+    static void REGISTER_MULTIPLAYER_GAME_WIN(u32 playerIndex, bool win)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_REGISTER_MULTIPLAYER_GAME_WIN, playerIndex, Unk949);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_REGISTER_MULTIPLAYER_GAME_WIN, playerIndex, win);
     }
 
-    static void REGISTER_NETWORK_BEST_GAME_SCORES(Player playerIndex, int Unk950, int Unk951)
+    static void REGISTER_NETWORK_BEST_GAME_SCORES(u32 playerIndex, s32 a2, s32 a3)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_REGISTER_NETWORK_BEST_GAME_SCORES, playerIndex, Unk950, Unk951);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_REGISTER_NETWORK_BEST_GAME_SCORES, playerIndex, a2, a3);
     }
 
     static void REGISTER_ODDJOB_MISSION_PASSED()
@@ -172,24 +172,24 @@ namespace ScriptNatives
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_REGISTER_ODDJOB_MISSION_PASSED);
     }
 
-    static void REGISTER_STRING_FOR_FRONTEND_STAT(int stat, const char* str)
+    static void REGISTER_STRING_FOR_FRONTEND_STAT(u32 statId, const char* str)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_REGISTER_STRING_FOR_FRONTEND_STAT, stat, str);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_REGISTER_STRING_FOR_FRONTEND_STAT, statId, str);
     }
 
-    static void REGISTER_TRACK_NUMBER(int number)
+    static void REGISTER_TRACK_NUMBER(s32 number)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_REGISTER_TRACK_NUMBER, number);
     }
 
-    static void SET_FLOAT_STAT(unsigned int stat, float value)
+    static void SET_FLOAT_STAT(u32 statId, float value)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_FLOAT_STAT, stat, value);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_FLOAT_STAT, statId, value);
     }
 
-    static void SET_INT_STAT(unsigned int stat, unsigned int value)
+    static void SET_INT_STAT(u32 statId, u32 value)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_INT_STAT, stat, value);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_INT_STAT, statId, value);
     }
 
     static void SET_MISSION_RESPECT_TOTAL(float respect)
@@ -197,53 +197,53 @@ namespace ScriptNatives
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_MISSION_RESPECT_TOTAL, respect);
     }
 
-    static void SET_PLAYER_IS_IN_STADIUM(b8 set)
+    static void SET_PLAYER_IS_IN_STADIUM(bool set)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_PLAYER_IS_IN_STADIUM, set);
     }
 
-    static void SET_STAT_FRONTEND_ALWAYS_VISIBLE(b8 set)
+    static void SET_STAT_FRONTEND_ALWAYS_VISIBLE(bool set)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_STAT_FRONTEND_ALWAYS_VISIBLE, set);
     }
 
-    static void SET_STAT_FRONTEND_DISPLAY_TYPE(int stat, int type)
+    static void SET_STAT_FRONTEND_DISPLAY_TYPE(u32 statId, s32 type)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_STAT_FRONTEND_DISPLAY_TYPE, stat, type);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_STAT_FRONTEND_DISPLAY_TYPE, statId, type);
     }
 
-    static void SET_STAT_FRONTEND_NEVER_VISIBLE(int stat)
+    static void SET_STAT_FRONTEND_NEVER_VISIBLE(u32 statId)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_STAT_FRONTEND_NEVER_VISIBLE, stat);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_STAT_FRONTEND_NEVER_VISIBLE, statId);
     }
 
-    static void SET_STAT_FRONTEND_VISIBILITY(int stat, b8 set)
+    static void SET_STAT_FRONTEND_VISIBILITY(u32 statId, bool set)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_STAT_FRONTEND_VISIBILITY, stat, set);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_STAT_FRONTEND_VISIBILITY, statId, set);
     }
 
-    static void SET_STAT_FRONTEND_VISIBLE_AFTER_INCREMENTED(int stat)
+    static void SET_STAT_FRONTEND_VISIBLE_AFTER_INCREMENTED(u32 statId)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_STAT_FRONTEND_VISIBLE_AFTER_INCREMENTED, stat);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_STAT_FRONTEND_VISIBLE_AFTER_INCREMENTED, statId);
     }
 
-    static void SET_TOTAL_NUMBER_OF_MISSIONS(float floatstatval)
+    static void SET_TOTAL_NUMBER_OF_MISSIONS(float total)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_TOTAL_NUMBER_OF_MISSIONS, floatstatval);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_TOTAL_NUMBER_OF_MISSIONS, total);
     }
 
-    static void SHOW_UPDATE_STATS(b8 show)
+    static void SHOW_UPDATE_STATS(bool show)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_SHOW_UPDATE_STATS, show);
     }
 
-    static void UPDATE_NETWORK_RELATIVE_SCORE(ScriptAny Unk1002, ScriptAny Unk1003, ScriptAny Unk1004)
+    static void UPDATE_NETWORK_RELATIVE_SCORE(PoolHandle playerIndex, s32 relativeScore, s32 gamerTeam)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_UPDATE_NETWORK_RELATIVE_SCORE, Unk1002, Unk1003, Unk1004);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_UPDATE_NETWORK_RELATIVE_SCORE, playerIndex, relativeScore, gamerTeam);
     }
 
-    static void UPDATE_NETWORK_STATISTICS(Player playerIndex, int ukn0, int ukn1, int ukn2)
+    static void UPDATE_NETWORK_STATISTICS(PoolHandle playerIndex, s32 fieldId, s32 score, s32 gamerTeam)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_UPDATE_NETWORK_STATISTICS, playerIndex, ukn0, ukn1, ukn2);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_UPDATE_NETWORK_STATISTICS, playerIndex, fieldId, score, gamerTeam);
     }
 }

@@ -2,6 +2,7 @@
 
 namespace ScriptNatives
 {
+    /*
     static void ADD_TO_WIDGET_COMBO(ScriptAny Unk1091)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_ADD_TO_WIDGET_COMBO, Unk1091);
@@ -86,12 +87,14 @@ namespace ScriptNatives
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_FINISH_WIDGET_COMBO, Unk1112, Unk1113);
     }
+    */
 
     static u32 GET_FRAME_COUNT()
     {
         return NativeInvoke::Invoke<u32>(NATIVE_GET_FRAME_COUNT);
     }
 
+    /*
     static void INIT_DEBUG_WIDGETS()
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_INIT_DEBUG_WIDGETS);
@@ -146,4 +149,5 @@ namespace ScriptNatives
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_START_NEW_WIDGET_COMBO);
     }
+    */
 }

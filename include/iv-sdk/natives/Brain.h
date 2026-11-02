@@ -2,32 +2,36 @@
 
 namespace ScriptNatives
 {
-    static void ALLOCATE_SCRIPT_TO_OBJECT(const char* ScriptName, unsigned int model, int Unk602, float radius, int UnkTime)
+    // Associates a script brain with a certain object model.
+    static void ALLOCATE_SCRIPT_TO_OBJECT(const char* scriptName, u32 modelHashKey, s32 percentageChance, float activationRange, s32 objectGroupingId)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_ALLOCATE_SCRIPT_TO_OBJECT, ScriptName, model, Unk602, radius, UnkTime);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_ALLOCATE_SCRIPT_TO_OBJECT, scriptName, modelHashKey, percentageChance, activationRange, objectGroupingId);
     }
 
-    static void ALLOCATE_SCRIPT_TO_RANDOM_PED(const char* ScriptName, unsigned int model, int Unk603, b8 flag)
+    // Associates a script brain with a certain ped model.
+    static void ALLOCATE_SCRIPT_TO_RANDOM_PED(const char* scriptName, u32 modelHashKey, s32 percentageChance, bool scenarioPedsOnly)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_ALLOCATE_SCRIPT_TO_RANDOM_PED, ScriptName, model, Unk603, flag);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_ALLOCATE_SCRIPT_TO_RANDOM_PED, scriptName, modelHashKey, percentageChance, scenarioPedsOnly);
     }
 
-    static b8 IS_OBJECT_WITHIN_BRAIN_ACTIVATION_RANGE(Object obj)
+    static bool IS_OBJECT_WITHIN_BRAIN_ACTIVATION_RANGE(PoolHandle obj)
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_IS_OBJECT_WITHIN_BRAIN_ACTIVATION_RANGE, obj);
+        return NativeInvoke::Invoke<bool>(NATIVE_IS_OBJECT_WITHIN_BRAIN_ACTIVATION_RANGE, obj);
     }
 
-    static b8 IS_WORLD_POINT_WITHIN_BRAIN_ACTIVATION_RANGE()
+    /*
+    static bool IS_WORLD_POINT_WITHIN_BRAIN_ACTIVATION_RANGE()
     {
-        return NativeInvoke::Invoke<b8>(NATIVE_IS_WORLD_POINT_WITHIN_BRAIN_ACTIVATION_RANGE);
+        return NativeInvoke::Invoke<bool>(NATIVE_IS_WORLD_POINT_WITHIN_BRAIN_ACTIVATION_RANGE);
+    }
+    */
+
+    static void REGISTER_WORLD_POINT_SCRIPT_BRAIN(const char* scriptName, float radius)
+    {
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_REGISTER_WORLD_POINT_SCRIPT_BRAIN, scriptName, radius);
     }
 
-    static void REGISTER_WORLD_POINT_SCRIPT_BRAIN(const char* ScriptName, float radius)
-    {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_REGISTER_WORLD_POINT_SCRIPT_BRAIN, ScriptName, radius);
-    }
-
-    static void SWITCH_OBJECT_BRAINS(int brain, b8 switchstate)
+    static void SWITCH_OBJECT_BRAINS(s32 brain, bool switchstate)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_SWITCH_OBJECT_BRAINS, brain, switchstate);
     }

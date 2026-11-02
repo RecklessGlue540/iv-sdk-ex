@@ -9,3 +9,6 @@
 #include "../core/audio/RadioStation.h"
 
 #include "../rage/base/audioengine/Engine.h"
+
+#include "../rage/base/audiohardware/Rpf.h"
+#include "../rage/base/audiosoundtypes/SpeechSound.h"

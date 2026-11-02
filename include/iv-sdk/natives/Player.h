@@ -635,10 +635,12 @@ namespace ScriptNatives
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_PLAYERSETTINGS_MODEL_VARIATIONS_CHOICE, playerIndex);
     }
 
+    /*
     static void SET_PLAYERS_CAN_BE_IN_SEPARATE_CARS(bool canThey)
     {
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_SET_PLAYERS_CAN_BE_IN_SEPARATE_CARS, canThey);
     }
+    */
 
     static void SET_PLAYER_CAN_BE_HASSLED_BY_GANGS(u32 playerIndex, bool value)
     {

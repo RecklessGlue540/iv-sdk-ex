@@ -27,9 +27,9 @@ namespace ScriptNatives
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_ADD_STUCK_CAR_CHECK_WITH_WARP, car, minMoveDistance, checkFrequency, warpIfStuck, warpIfUpsideDown, warpIfInWater, warpMethod);
     }
 
-    static void ADD_UPSIDEDOWN_CAR_CHECK(PoolHandle vehicle)
+    static void ADD_UPSIDEDOWN_CAR_CHECK(PoolHandle car)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_ADD_UPSIDEDOWN_CAR_CHECK, vehicle);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_ADD_UPSIDEDOWN_CAR_CHECK, car);
     }
 
     static void ANCHOR_BOAT(PoolHandle boat, bool anchor)
@@ -68,14 +68,14 @@ namespace ScriptNatives
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_ATTACH_CAR_TO_OBJECT_PHYSICALLY, car, obj, objBoneIndex, carBoneIndex, carOffsetX, carOffsetY, carOffsetZ, obj2OffsetX, obj2OffsetY, objOffsetZ, rotationX, rotationY, rotationZ, a14, a15);
     }
 
-    static void BREAK_CAR_DOOR(PoolHandle vehicle, u32 door, bool deleteDoorProp)
+    static void BREAK_CAR_DOOR(PoolHandle car, u32 door, bool deleteDoorProp)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_BREAK_CAR_DOOR, vehicle, door, deleteDoorProp);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_BREAK_CAR_DOOR, car, door, deleteDoorProp);
     }
 
-    static void BURST_CAR_TYRE(PoolHandle vehicle, u32 tyre)
+    static void BURST_CAR_TYRE(PoolHandle car, u32 tyre)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_BURST_CAR_TYRE, vehicle, tyre);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_BURST_CAR_TYRE, car, tyre);
     }
 
     static void CHANGE_CAR_COLOUR(PoolHandle vehicle, u32 colourIndex1, u32 colourIndex2)
@@ -108,9 +108,9 @@ namespace ScriptNatives
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_CLEAR_ROOM_FOR_CAR, vehicle);
     }
 
-    static void CLOSE_ALL_CAR_DOORS(PoolHandle vehicle)
+    static void CLOSE_ALL_CAR_DOORS(PoolHandle car)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_CLOSE_ALL_CAR_DOORS, vehicle);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_CLOSE_ALL_CAR_DOORS, car);
     }
 
     static void CLOSE_GARAGE(const char* garageName)
@@ -118,9 +118,9 @@ namespace ScriptNatives
         NativeInvoke::Invoke<ScriptVoid>(NATIVE_CLOSE_GARAGE, garageName);
     }
 
-    static void CONTROL_CAR_DOOR(PoolHandle vehicle, u32 door, s32 latch, float angle)
+    static void CONTROL_CAR_DOOR(PoolHandle car, u32 door, s32 latch, float angle)
     {
-        NativeInvoke::Invoke<ScriptVoid>(NATIVE_CONTROL_CAR_DOOR, vehicle, door, latch, angle);
+        NativeInvoke::Invoke<ScriptVoid>(NATIVE_CONTROL_CAR_DOOR, car, door, latch, angle);
     }
 
     static void CREATE_CAR(u32 nameHash, float x, float y, float z, PoolHandle* vehicle, bool registerAsNetworkObject)

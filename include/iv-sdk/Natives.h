@@ -47,6 +47,7 @@ file is licensed as part of the ScriptHook SDK.
 #include "natives/Weapon.h"
 #include "natives/Zone.h"
 #include "natives/Gta.h"
+#include "natives/Aliases.h"
 
 typedef enum eButton
 {

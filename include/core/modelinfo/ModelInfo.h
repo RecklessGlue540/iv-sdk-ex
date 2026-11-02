@@ -45,5 +45,5 @@ private:
     static inline auto ms_pAddPedModel     = (CPedModelInfo*(__cdecl*)(const char*))IVSDKEx::PatternScanner::Get("CModelInfo", "AddPedModel");
     static inline auto ms_pAddVehicleModel = (CVehicleModelInfo*(__cdecl*)(const char*))IVSDKEx::PatternScanner::Get("CModelInfo", "AddVehicleModel");
     static inline auto ms_pAddBaseModel    = (CBaseModelInfo*(__cdecl*)(const char*))IVSDKEx::PatternScanner::Get("CModelInfo", "AddBaseModel");
-    static inline auto ms_pInit            = (void(__cdecl*)())IVSDKEx::PatternScanner::Get("CModelInfo", "Init");
+    // static inline auto ms_pInit            = (void(__cdecl*)())IVSDKEx::PatternScanner::Get("CModelInfo", "Init");
 };

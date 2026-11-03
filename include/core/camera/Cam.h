@@ -5,6 +5,7 @@
 #include "../templates/Pool.h"
 
 class CCameraManager;
+class CFrameShaker; // TODO: CFrameShaker
 
 class CCamTypes
 {
@@ -57,6 +58,14 @@ public:
 };
 
 
+enum eCamFlags : u32
+{
+    CAM_FLAGS_DELETED     = 0x2,
+    CAM_FLAGS_ACTIVE      = 0x4,
+    CAM_FLAGS_PROPAGATING = 0x8
+};
+
+
 class CCam
 {
 public:
@@ -101,14 +110,14 @@ public:
     float field_4;
     float field_8;
     s32 field_C;
-    CCamFrame field_10;
-    CCamFrame field_90;
-    void* field_110;
+    CCamFrame m_Frame;
+    CCamFrame m_CachedFrame;
+    CFrameShaker* m_FrameShaker;
     CCameraManager* m_Manager;
-    CCam* field_118;
-    CCam* field_11C;
-    s32 field_120;
-    CCam* field_124;
+    CCam* m_Parent;
+    CCam* m_NextSibling;
+    s32 m_PrevSibling;
+    CCam* m_FirstChild;
     CCam* field_128;
     s32 field_12C;
     s32 field_130;
@@ -116,7 +125,7 @@ public:
     u16 field_138;
     u8 field_13A;
     u8 field_13B;
-    u32 m_Flags;
+    eCamFlags m_Flags;
     u8 field_140[16];
     float field_150;
     float field_154;
@@ -154,4 +163,5 @@ private:
     static inline auto ms_pFindCam = (CCam * (__thiscall*)(CCam*, int, int))IVSDKEx::PatternScanner::Get("CCam", "GetCamOfType");
 };
 VALIDATE_SIZE(CCam, 0x500); // wrong. figure it out.
+                            // most members here are actually from children classes.
 VALIDATE_OFFSET(CCam, m_Flags, 0x13C);

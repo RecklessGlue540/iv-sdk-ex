@@ -42,6 +42,7 @@ enum eLineOfSightFlags
     PEDS_COLLISION    = 0x40,
     OBJECTS           = 0x80,
 };
+BITMASK_ENUM_OPERATORS(eLineOfSightFlags);
 
 
 class CWorldProbe

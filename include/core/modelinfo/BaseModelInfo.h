@@ -64,6 +64,7 @@ enum eBaseModelFlags : u32
     MODEL_29                     = 1 << 29,
     MODEL_30                     = 1 << 30,
 };
+BITMASK_ENUM_OPERATORS(eBaseModelFlags);
 
 
 class CBaseModelInfo

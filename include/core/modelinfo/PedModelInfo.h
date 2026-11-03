@@ -38,6 +38,7 @@ enum ePedPersonalityFlagsL : u32
     PEDPERSONALITY_CSI              = 0x40000000,
     PEDPERSONALITY_PARAMEDIC        =  0x80000000
 };
+BITMASK_ENUM_OPERATORS(ePedPersonalityFlagsL);
 
 enum ePedPersonalityFlagsH : u32
 {
@@ -56,6 +57,7 @@ enum ePedPersonalityFlagsH : u32
     PEDPERSONALITY_JEWISH          = 0x1000,
     PEDPERSONALITY_CRIMINAL        = 0x2000
 };
+BITMASK_ENUM_OPERATORS(ePedPersonalityFlagsH);
 
 
 class CPedModelInfo : public CBaseModelInfo

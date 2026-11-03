@@ -64,6 +64,7 @@ enum eCamFlags : u32
     CAM_FLAGS_ACTIVE      = 0x4,
     CAM_FLAGS_PROPAGATING = 0x8
 };
+BITMASK_ENUM_OPERATORS(eCamFlags);
 
 
 class CCam
@@ -79,8 +80,8 @@ public:
         CCam* cam = this;
         do
         {
-            cam->m_Flags |= 0xC;
-            cam = field_118;
+            cam->m_Flags |= CAM_FLAGS_PROPAGATING;
+            cam = m_Parent;
         } while(cam);
     }
     

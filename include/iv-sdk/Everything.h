@@ -14,6 +14,7 @@
 #include "../core/camera/Cam.h"
 #include "../core/camera/CamFrame.h"
 #include "../core/camera/CamManger.h"
+#include "../core/camera/CameraSys.h"
 #include "../core/camera/ViewportMgr.h"
 #include "../core/camera/Viewports.h"
 

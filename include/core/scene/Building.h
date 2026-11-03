@@ -12,7 +12,7 @@ public:
     }
 
 public:
-    static inline auto& _ms_pPool = **(CPool<CBuilding>***)IVSDKEx::PatternScanner::Get("CBuilding", "_ms_Pool", 2);
+    static inline auto& _ms_pPool = **(CPool<CBuilding>***)IVSDKEx::PatternScanner::Get("CBuilding", "_ms_pPool", 2);
 
 private:
     static inline auto ms_pReplaceWithNewModel = (void(__thiscall*)(CBuilding*, u16))IVSDKEx::PatternScanner::Get("CBuilding", "ReplaceWithNewModel");

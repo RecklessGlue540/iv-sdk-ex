@@ -155,12 +155,12 @@ namespace ScriptNatives
         return NativeInvoke::Invoke<bool>(NATIVE_IS_IN_CAR_FIRE_BUTTON_PRESSED);
     }
 
-    static bool IS_KEYBOARD_KEY_JUST_PRESSED(u32 key)
+    static bool IS_KEYBOARD_KEY_JUST_PRESSED(eKey key)
     {
         return NativeInvoke::Invoke<bool>(NATIVE_IS_KEYBOARD_KEY_JUST_PRESSED, key);
     }
 
-    static bool IS_KEYBOARD_KEY_PRESSED(u32 key)
+    static bool IS_KEYBOARD_KEY_PRESSED(eKey key)
     {
         return NativeInvoke::Invoke<bool>(NATIVE_IS_KEYBOARD_KEY_PRESSED, key);
     }

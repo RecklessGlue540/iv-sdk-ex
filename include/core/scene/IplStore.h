@@ -28,24 +28,16 @@ VALIDATE_SIZE(IplDef, 0x60);
 class CIplStore // : public CStoreBB
 {
 public:
+    // Requests all IPLs around pos be loaded. If dontPredictNextPos is true, it will request IPLs in the direction the player is moving.
     static __forceinline void RequestAboutPosition(const rage::Vector3& pos, bool dontPredictNextPos)
     {
         ms_pRequestAboutPosition(pos, dontPredictNextPos);
     }
 
+    // Requests all IPLs around pos be loaded.
     static __forceinline void SetIplsRequired(const rage::Vector3& pos)
     {
         ms_pSetIplsRequired(pos);
-    }
-
-    static __forceinline void SetIfRequiredCB(const rage::Vector2& pos, IplDef& def)
-    {
-        ms_pSetIfRequiredCB(pos, def);
-    }
-
-    static __forceinline void SetIfRequiredReducedBBCB(const rage::Vector2& pos, IplDef& def)
-    {
-        ms_pSetIfRequiredReducedBBCB(pos, def);
     }
 
 public:
@@ -57,6 +49,4 @@ public:
 private:
     static inline auto ms_pRequestAboutPosition     = (void(__cdecl*)(const rage::Vector3&, bool))IVSDKEx::PatternScanner::Get("CIplStore", "RequestAboutPosition");
     static inline auto ms_pSetIplsRequired          = (void(__cdecl*)(const rage::Vector3&))injector::GetBranchDestination(IVSDKEx::PatternScanner::Get("CIplStore", "SetIplsRequired")).get();
-    static inline auto ms_pSetIfRequiredCB          = (void(__cdecl*)(const rage::Vector2&, IplDef&))IVSDKEx::PatternScanner::Get("CIplStore", "SetIfRequiredCB");
-    static inline auto ms_pSetIfRequiredReducedBBCB = (void(__cdecl*)(const rage::Vector2&, IplDef&))IVSDKEx::PatternScanner::Get("CIplStore", "SetIfRequiredReducedBBCB");
 };

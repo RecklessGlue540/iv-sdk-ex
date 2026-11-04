@@ -152,15 +152,28 @@ enum eRADAR_BLIP_TYPE : u32
 
 enum eRADAR_DISPLAY_TYPE : u32
 {
-    BLIP_DISPLAY_HIDDEN = 0,
-    BLIP_DISPLAY_ARROW_ONLY = 1,
-    BLIP_DISPLAY_MAP_ONLY = 2,
+    BLIP_DISPLAY_HIDDEN        = 0,
+    BLIP_DISPLAY_ARROW_ONLY    = 1,
+    BLIP_DISPLAY_MAP_ONLY      = 3,
     BLIP_DISPLAY_ARROW_AND_MAP = 4,
 };
 
-// TODO: eRADAR_BLIP_PARAMS
 enum eRADAR_BLIP_PARAMS : u32
 {
+    BLIP_PARAM_DISPLAY_TYPE   = 1,
+    BLIP_PARAM_SPRITE         = 3,
+    BLIP_PARAM_ENABLED        = 4,
+    BLIP_PARAM_COLOUR         = 5,
+    BLIP_PARAM_ALPHA          = 6, // Doesn't seem to do anything.
+    BLIP_PARAM_DIM            = 9,
+    BLIP_PARAM_FLASH          = 11,
+    BLIP_PARAM_FLASH_2        = 12,
+    BLIP_PARAM_SHORT_DISTANCE = 13,
+    BLIP_PARAM_LONG_DISTANCE  = 14,
+    BLIP_PARAM_PRIORITY       = 15,
+
+    BLIP_PARAM_FLOAT_SCALE    = 0,
+    BLIP_PARAM_FLOAT_ROTATION = 16,
 };
 
 
@@ -180,7 +193,7 @@ public:
     // Usually true, if not then it reads everything from ms_RadarTrace[m_SimpleBlipIndex].
     bool m_NotSimple;
     u8 pad_9[0x3];
-    u32 m_Display;
+    eRADAR_DISPLAY_TYPE m_Display;
     u8 gap_10[0x8];
     float m_ScaleActual;
     u8 gap_1C[0x4];
@@ -247,13 +260,16 @@ public:
         return ms_pCreateBlip(a1, blipType, position, displayType, name);
     }
 
+    // If param is BLIP_PARAM_DISPLAY_TYPE, value should be eRADAR_DISPLAY_TYPE,
+    // If param is BLIP_PARAM_SPRITE, value should be eRADAR_SPRITE,
+    // If param is BLIP_PARAM_ENABLED, value should be 0 or 1,
+    // If param is BLIP_PARAM_COLOUR, value should be [0, 55]
+    // If param is BLIP_PARAM_ENABLED, BLIP_PARAM_DIM, BLIP_PARAM_FLASH, BLIP_PARAM_FLASH_2, BLIP_PARAM_SHORT_DISTANCE or BLIP_PARAM_LONG_DISTANCE, value should be 0 or 1.
     static __forceinline void SetBlipParameter(eRADAR_BLIP_PARAMS param, s32 blipId, s32 value)
     {
         ms_pSetBlipParameter_i(param, blipId, value);
     }
 
-    // 0 - scale
-    // 16 - rotation
     static __forceinline void SetBlipParameter(eRADAR_BLIP_PARAMS param, s32 blipId, float value)
     {
         ms_pSetBlipParameter_f(param, blipId, value);

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "../../../Common.h"
-#include "../Vector/Vector4.h"
+#include "../vector/Matrix34.h"
 
 namespace rage
 {
@@ -15,17 +15,15 @@ namespace rage
     class phInst
     {
     public:
-        u8 gap_0[0x4];
+        u32* vft;
         // Peds have phArchetypeGta, cars have phArchetypeDamp.
         phArchetypeGta* m_Archetype;
-        s16 m_RigidBodyIndex;
-        u8 gap_A[0x2];
+        s16 m_ObjectIndex;
+        s16 m_Flags;
         CEntity* m_Entity;
-        u8 gap_10[0x30];
-        Vector4 m_Position;
+        Matrix34 m_TransformMatrix;
     };
     VALIDATE_SIZE(phInst, 0x50);
-    VALIDATE_OFFSET(phInst, m_RigidBodyIndex, 0x8);
+    VALIDATE_OFFSET(phInst, m_ObjectIndex, 0x8);
     VALIDATE_OFFSET(phInst, m_Entity, 0xC);
-    VALIDATE_OFFSET(phInst, m_Position, 0x40);
 }

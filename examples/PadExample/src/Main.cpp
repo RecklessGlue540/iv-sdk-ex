@@ -24,7 +24,7 @@ public:
         {
             auto control = ped->GetPlayerControls();
             int value = control->m_Inputs[rage::INPUT_JUMP].m_Value;
-            if(ped->m_PhysicsInst->m_RigidBodyIndex != -1 && ped->GetCollider())
+            if(ped->m_PhysicsInst->m_ObjectIndex != -1 && ped->GetCollider())
             {
                 rage::Vector3 v;
                 ped->GetMoveSpeed(&v);

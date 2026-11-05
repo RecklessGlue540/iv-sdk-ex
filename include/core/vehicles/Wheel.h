@@ -7,7 +7,7 @@
 class CWheel 
 {
 public:
-    // In the order from tVehicleStruct
+    // In the order from CVehicleStruct
     u32 m_BoneID;
     // Group for detach. Must be higher than 0.
     u16 m_GroupID;
@@ -29,8 +29,8 @@ public:
     // Same values for l and r wheels.
     float field_28;
     float field_2C;
-    rage::Vector4 matrix_right;
-    rage::Vector4 matrix_at;
+    rage::Vector4 m_MatrixRight;
+    rage::Vector4 m_MatrixAt;
     // Duplicates position.
     rage::Vector3 field_50;
     rage::Vector3 m_Position;

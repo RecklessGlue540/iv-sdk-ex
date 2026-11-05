@@ -9,9 +9,9 @@
 class CWeaponInfo
 {
 public:
-    static __forceinline CWeaponInfo* GetWeaponInfo(u32 weaponID)
+    static __forceinline CWeaponInfo* GetWeaponInfo(eWeaponType weaponType)
     {
-        return ms_pGetWeaponInfo(weaponID);
+        return ms_pGetWeaponInfo(weaponType);
     }
 
     static __forceinline void LoadWeaponData(const char* path)
@@ -19,27 +19,17 @@ public:
         return ms_pLoadWeaponData(path);
     }
 
-    static __forceinline u32 FindWeaponType(u32 nameHash, u32 defaultReturn)
+    static __forceinline eWeaponType FindWeaponType(u32 nameHash, eWeaponType defaultReturn)
     {
         return ms_pFindWeaponType(nameHash, defaultReturn);
     }
 
-    static __forceinline u32 FindWeaponType(const char* name, u32 defaultReturn)
+    static __forceinline eWeaponType FindWeaponType(const char* name, eWeaponType defaultReturn)
     {
         if(!strlen(name))
             return defaultReturn;
 
         return FindWeaponType(rage::atStringHash(name, 0), defaultReturn);
-    }
-
-    static __forceinline u32 FindWeaponFireType(const char* name)
-    {
-        return ms_pFindWeaponFireType(name);
-    }
-
-    static __forceinline u32 FindWeaponDamageType(const char* name)
-    {
-        return ms_pFindWeaponDamageType(name);
     }
 
 public:
@@ -131,8 +121,6 @@ private:
     static inline auto ms_pGetWeaponInfo          = (CWeaponInfo*(__cdecl*)(u32))IVSDKEx::PatternScanner::Get("CWeaponInfo", "GetWeaponInfo");
     static inline auto ms_pLoadWeaponData         = (void(__cdecl*)(const char*))IVSDKEx::PatternScanner::Get("CWeaponInfo", "LoadWeaponData");
     static inline auto ms_pFindWeaponType         = (u32(__cdecl*)(u32, u32))IVSDKEx::PatternScanner::Get("CWeaponInfo", "FindWeaponType");
-    static inline auto ms_pFindWeaponFireType     = (u32(__cdecl*)(const char*))injector::GetBranchDestination(IVSDKEx::PatternScanner::Get("CWeaponInfo", "FindWeaponFireType")).get();
-    static inline auto ms_pFindWeaponDamageType   = (u32(__cdecl*)(const char*))injector::GetBranchDestination(IVSDKEx::PatternScanner::Get("CWeaponInfo", "FindWeaponDamageType")).get();
 };
 VALIDATE_SIZE(CWeaponInfo, 0x110);
 

@@ -158,6 +158,7 @@
 #include "../rage/base/paging/Dictionary.h"
 
 #include "../rage/base/phbound/Bound.h"
+#include "../rage/base/phbound/BoundComposite.h"
 
 #include "../rage/base/physics/ConstrainedCollider.h"
 #include "../rage/base/physics/Inst.h"

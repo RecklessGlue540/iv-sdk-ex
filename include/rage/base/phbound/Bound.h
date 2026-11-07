@@ -1,23 +1,52 @@
 #pragma once
 
-#include "../../../Common.h"
+#include "CollisionShape.h"
+#include "../vector/Vector3.h"
 
 namespace rage
 {
-    class phBound
+    class phBoundBase : public CollisionShape
+    {
+    };
+
+
+    class phBound : public phBoundBase
     {
     public:
-        u8 gap_0[0x80];
+        enum BoundType : u8
+        {
+            SPHERE = 0,
+            CAPSULE,
+            BOX,
+            GEOMETRY,
+            CURVED_GEOMETRY,
+            OCTREE,
+            QUAD_TREE,
+            GRID,
+            RIBBON,
+            BVH,
+            SURFACE,
+            COMPOSITE,
+        };
 
-        // +0x50 off vft is set mass for cars but seems to be userpurge, todo
+    public:
+        BoundType m_Type;
+        bool m_HasCentroidOffset;
+        bool m_HasCGOffset;
+        s8 field_7;
+        float m_RadiusAroundCentroid;
+        s32 field_C;
+        Vector3 m_BoundingBoxMax;
+        Vector3 m_BoundingBoxMin;
+        Vector3 m_CentroidOffset;
+        Vector3 m_CentroidOffsetWorldSpace;
+        Vector3 m_CGOffset;
+        float m_LocalInertiaFactor[3];
+        float m_VolumeDistribution;
+        float m_Margin[3];
+        s32 m_RefCount;
     };
     VALIDATE_SIZE(phBound, 0x80);
-
-
-    class phBoundComposite : public phBound
-    {
-    public:
-        u8 gap_80[0x20];
-    };
-    VALIDATE_SIZE(phBoundComposite, 0xA0);
+    VALIDATE_OFFSET(phBound, m_RadiusAroundCentroid, 0x8);
+    VALIDATE_OFFSET(phBound, m_CentroidOffset, 0x30);
 };

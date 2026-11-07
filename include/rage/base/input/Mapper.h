@@ -18,18 +18,121 @@ namespace rage
     VALIDATE_SIZE(HistoryValue, 0x8);
 
 
-    struct ioValue
+    class ioValue
     {
+    public:
+        inline bool IsPressed() const
+        {
+            return (m_Value ^ m_InvertValue) > 127 && (m_LastValue ^ m_InvertValue) <= 127;
+        }
+
+        // Returns true if the value has been held down for at least durationMs milliseconds.
+        inline bool HistoryHeldDown(u32 durationMs, u8 downRangeMin = 128, u8 downRangeMax = 255) const
+        {
+            const u8 rangeMin = downRangeMax < downRangeMin ? downRangeMax : downRangeMin;
+            const u8 rangeMax = downRangeMin > downRangeMax ? downRangeMin : downRangeMax;
+
+            u32 timeNow = m_HistoryValues[m_CurrentValueIndex].m_timeMS;
+            u32 startMs = (durationMs > timeNow) ? 0 : (timeNow - durationMs);
+
+            for(u8 depth = 0; depth < MaxHistoryValues; depth++)
+            {
+                HistoryValue& history = m_HistoryValues[GetHistoryIndex(depth)];
+                if(history.m_timeMS < startMs)
+                    break;
+
+                u8 value = history.m_value ^ m_InvertValue;
+                if(value < rangeMin || value > rangeMax)
+                    return false;
+            }
+
+            return true;
+        }
+
+        // Returns true if the value has been pressed in the last durationMs milliseconds.
+        inline bool HistoryPressed(u32 durationMs, u32* lastTimeMsTransitioned, u8 downRangeMin = 128, u8 downRangeMax = 255) const
+        {
+            const u8 rangeMin = downRangeMax < downRangeMin ? downRangeMax : downRangeMin;
+            const u8 rangeMax = downRangeMin > downRangeMax ? downRangeMin : downRangeMax;
+
+            u32 timeNow = m_HistoryValues[m_CurrentValueIndex].m_timeMS;
+            u32 durationStartMs = (durationMs > timeNow) ? 0 : (timeNow - durationMs);
+
+            for(u8 depth = 1; depth < MaxHistoryValues; depth++)
+            {
+                HistoryValue& prevHistory = m_HistoryValues[GetHistoryIndex(depth)];
+                HistoryValue& currHistory = m_HistoryValues[GetHistoryIndex(depth - 1)];
+
+                if(currHistory.m_timeMS < durationStartMs)
+                    break;
+
+                u8 currValue = currHistory.m_value ^ m_InvertValue;
+                u8 prevValue = prevHistory.m_value ^ m_InvertValue;
+                if(currValue >= rangeMin || prevValue <= rangeMax && // down
+                   prevValue < rangeMin || prevValue > rangeMax)     // up
+                {
+                    if(lastTimeMsTransitioned)
+                        *lastTimeMsTransitioned = GetHistoryTimeAtDepth(depth);
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        inline s8 GetValue() const
+        {
+            return m_Value ^ m_InvertValue;
+        }
+
+        inline float GetNorm() const
+        {
+            float value = ((float)GetValue() - 127.5f) / 127.5f;
+            if(value < -1.0f)
+                value = -1.0f;
+            else if(value > 1.0f)
+                value = 1.0f;
+
+            return value;
+        }
+
+        inline u8 GetHistoryIndex(u8 depth) const
+        {
+            if(depth > m_CurrentValueIndex)
+            {
+                if(depth > MaxHistoryValues - 1)
+                    depth = MaxHistoryValues - 1;
+                return m_CurrentValueIndex - depth + MaxHistoryValues;
+            }
+            else
+            {
+                return m_CurrentValueIndex - depth;
+            }
+        }
+
+        inline u32 GetHistoryTimeAtDepth(u8 depth) const
+        {
+            u32 index = m_CurrentValueIndex;
+            if(depth <= index)
+                return m_HistoryValues[(index - depth)].m_timeMS;
+            if(depth > 63u)
+                depth = 63;
+            return this->m_HistoryValues[(index - depth + 64)].m_timeMS;
+        }
+
+    public:
         u32* vft;
         u8 m_InvertValue;
         u8 m_LastUpdateID;
-        u8 m_Value;
-        u8 m_LastValue;
-        u8 field_8;
+        s8 m_Value;
+        s8 m_LastValue;
+        u8 m_CurrentValueIndex;
         u8 field_9;
         u8 field_A;
         u8 field_B;
         HistoryValue* m_HistoryValues;
+
+        static constexpr u32 MaxHistoryValues = 64;
     };
     VALIDATE_SIZE(ioValue, 0x10);
 

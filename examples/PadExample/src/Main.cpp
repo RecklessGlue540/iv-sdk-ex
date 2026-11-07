@@ -29,7 +29,7 @@ public:
                 rage::Vector3 v;
                 ped->GetMoveSpeed(&v);
                 v.z += CTimer::m_fStepInMs * value * 10.0f;
-                ped->GetCollider()->SetVelocity(&v);
+                ped->GetCollider()->SetVelocity(v);
             }
         }
     }

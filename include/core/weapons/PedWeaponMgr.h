@@ -37,10 +37,20 @@ public:
         FIXUP_OFFSET(CObject&, m_WeaponObject, ms_VersionOffset);
     }
 
+    __forceinline CWeapon* GetWeapon()
+    {
+        FIXUP_OFFSET(CWeapon*, m_Weapon, ms_VersionOffset);
+    }
+
     __forceinline CWeaponStorage& GetWeaponSlot(eWeaponSlot slot)
     {
         CWeaponStorage* weapons = (CWeaponStorage*)((uintptr_t)&m_Weapons + ms_VersionOffset);
         return weapons[(u32)slot];
+    }
+
+    __forceinline CWeaponStorage& GetSpecialWeapon()
+    {
+        FIXUP_OFFSET(CWeaponStorage&, m_SpecialWeapon, ms_VersionOffset);
     }
 
     __forceinline u8& GetShootRate()
@@ -51,6 +61,16 @@ public:
     __forceinline u8& GetAccuracy()
     {
         FIXUP_OFFSET(u8&, m_Accuracy, ms_VersionOffset);
+    }
+
+    __forceinline rage::Vector3& GetAimTarget()
+    {
+        FIXUP_OFFSET(rage::Vector3&, m_AimTarget, ms_VersionOffset);
+    }
+
+    __forceinline s32& GetTargetEntity()
+    {
+        FIXUP_OFFSET(s32&, m_TargetEntity, ms_VersionOffset);
     }
 
 private:
@@ -84,7 +104,7 @@ private:
     u8 field_DC;
     u8 field_DD;
     u8 gap_de[2];
-    rage::Vector4 m_AimTarget;
+    rage::Vector3 m_AimTarget;
     float field_F0;
     float field_F4;
     s32 m_TargetEntity;

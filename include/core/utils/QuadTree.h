@@ -16,6 +16,7 @@ public:
     {
     }
 
+    // Runs the callback function for every quad node in the tree the position is in.
     void ForAllMatching(rage::Vector2& pos, void(*callback)(rage::Vector2&, void*))
     {
         CQuadTreeNode* node = this;

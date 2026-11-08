@@ -3,6 +3,7 @@
 #include "../../Common.h"
 #include "../../rage/base/Vector/Vector4.h"
 #include "WeaponType.h"
+#include "WeaponSlot.h"
 
 class CObject;
 class CWeapon; // TODO: CWeapon
@@ -21,14 +22,14 @@ VALIDATE_SIZE(CWeaponStorage, 0xC);
 class CPedWeaponMgr
 {
 public:
-    __forceinline void GiveWeapon(int weaponType, u32 ammoQuantity, bool a3, bool a4, bool a5)
+    __forceinline void GiveWeapon(eWeaponType weaponType, u32 ammoQuantity, bool handPedWeapon, bool dropExistingWeapon, bool a5)
     {
-        ms_pGiveWeapon(this, weaponType, ammoQuantity, a3, a4, a5);
+        ms_pGiveWeapon(this, weaponType, ammoQuantity, handPedWeapon, dropExistingWeapon, a5);
     }
 
-    __forceinline u32& GetActiveWeaponSlot()
+    __forceinline eWeaponSlot& GetActiveWeaponSlot()
     {
-        FIXUP_OFFSET(u32&, m_ActiveWeaponSlot, ms_VersionOffset);
+        FIXUP_OFFSET(eWeaponSlot&, m_ActiveWeaponSlot, ms_VersionOffset);
     }
 
     __forceinline CObject& GetWeaponObject()
@@ -36,10 +37,10 @@ public:
         FIXUP_OFFSET(CObject&, m_WeaponObject, ms_VersionOffset);
     }
 
-    __forceinline CWeaponStorage& GetWeaponSlot(size_t slot)
+    __forceinline CWeaponStorage& GetWeaponSlot(eWeaponSlot slot)
     {
         CWeaponStorage* weapons = (CWeaponStorage*)((uintptr_t)&m_Weapons + ms_VersionOffset);
-        return weapons[slot];
+        return weapons[(u32)slot];
     }
 
     __forceinline u8& GetShootRate()
@@ -59,7 +60,7 @@ private:
     s32 field_C;
     s32 field_10;
     s32 field_14;
-    u32 m_ActiveWeaponSlot;
+    eWeaponSlot m_ActiveWeaponSlot;
     s32 field_1C;
     s32 field_20;
     s32 field_24;

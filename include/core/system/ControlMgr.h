@@ -6,6 +6,7 @@
 class CControlMgr
 {
 public:
+    // Returns a CControl pointer that might sometimes be a dummy control if, for example, the player is being arrested.
     static __forceinline CControl* GetMainPlayerControl()
     {
         return ms_pGetMainPlayerControl();

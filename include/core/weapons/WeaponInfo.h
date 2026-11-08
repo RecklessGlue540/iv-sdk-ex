@@ -120,7 +120,7 @@ public:
 private:
     static inline auto ms_pGetWeaponInfo          = (CWeaponInfo*(__cdecl*)(u32))IVSDKEx::PatternScanner::Get("CWeaponInfo", "GetWeaponInfo");
     static inline auto ms_pLoadWeaponData         = (void(__cdecl*)(const char*))IVSDKEx::PatternScanner::Get("CWeaponInfo", "LoadWeaponData");
-    static inline auto ms_pFindWeaponType         = (u32(__cdecl*)(u32, u32))IVSDKEx::PatternScanner::Get("CWeaponInfo", "FindWeaponType");
+    static inline auto ms_pFindWeaponType         = (eWeaponType(__cdecl*)(u32, eWeaponType))IVSDKEx::PatternScanner::Get("CWeaponInfo", "FindWeaponType");
 };
 VALIDATE_SIZE(CWeaponInfo, 0x110);
 

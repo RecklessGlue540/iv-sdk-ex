@@ -5,9 +5,9 @@
 class CText
 {
 public:
-    const wchar_t* Get(const char* ident)
+    const wchar_t* Get(const char* textLabel)
     {
-        return ms_pGet(this, ident);
+        return ms_pGet(this, textLabel);
     }
 
 private:

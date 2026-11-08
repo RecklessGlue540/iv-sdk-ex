@@ -70,6 +70,7 @@
 #include "../core/renderer/Color.h"
 #include "../core/renderer/Font.h"
 #include "../core/renderer/GtaDrawable.h"
+#include "../core/renderer/Lights.h"
 #include "../core/renderer/RenderPhase.h"
 #include "../core/renderer/Sprite2d.h"
 

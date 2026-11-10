@@ -12,4 +12,5 @@ public:
 
 public:
     static inline u32& ms_State = **(u32**)IVSDKEx::PatternScanner::Get("CCutsceneManager", "ms_State", 2);
+    static inline u32& ms_streamingId = **(u32**)IVSDKEx::PatternScanner::Get("CCutsceneManager", "ms_streamingId", 2);
 };

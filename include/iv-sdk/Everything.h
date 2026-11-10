@@ -96,6 +96,7 @@
 
 #include "../core/streaming/Streaming.h"
 #include "../core/streaming/StreamingEngine.h"
+#include "../core/streaming/StreamingInfo.h"
 #include "../core/streaming/StreamingModules.h"
 
 #include "../core/system/Control.h"

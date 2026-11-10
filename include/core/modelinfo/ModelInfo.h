@@ -45,6 +45,7 @@ public:
     static inline CBaseModelInfo** ms_modelInfoPtrs = *(CBaseModelInfo***)IVSDKEx::PatternScanner::Get("CModelInfo", "ms_modelInfoPtrs", 3); // ms_modelInfoPtrs[31000]
     static inline CStaticStore<CVehicleModelInfo>& ms_VehicleModelStore = **(CStaticStore<CVehicleModelInfo>**)IVSDKEx::PatternScanner::Get("CModelInfo", "ms_VehicleModelStore");
     static inline CStaticStore<CPedModelInfo>&     ms_PedModelStore = **(CStaticStore<CPedModelInfo>**)IVSDKEx::PatternScanner::Get("CModelInfo", "ms_PedModelStore");
+    static inline u32& ms_streamingId = **(u32**)IVSDKEx::PatternScanner::Get("CModelInfo", "ms_streamingId", 2);
 
 private:
     static inline auto ms_pGetModelInfoFromHashKey    = (CBaseModelInfo*(__cdecl*)(u32, s32*))IVSDKEx::PatternScanner::Get("CModelInfo", "GetModelInfoFromHashKey");

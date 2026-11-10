@@ -45,6 +45,7 @@ public:
     static inline CPool<IplDef>*& ms_pPool = **(CPool<IplDef>***)IVSDKEx::PatternScanner::Get("CIplStore", "ms_pPool", 1);
     static inline bool& gbIplsNeededAtPosn = **(bool**)IVSDKEx::PatternScanner::Get("CIplStore", "gbIplsNeededAtPosn", 2);
     static inline rage::Vector3& gvecIplsNeededAtPosn = **(rage::Vector3**)IVSDKEx::PatternScanner::Get("CIplStore", "gvecIplsNeededAtPosn", 4);
+    static inline u32& ms_streamingId = **(u32**)IVSDKEx::PatternScanner::Get("CIplStore", "ms_streamingId", 1);
 
 private:
     static inline auto ms_pRequestAboutPosition     = (void(__cdecl*)(const rage::Vector3&, bool))IVSDKEx::PatternScanner::Get("CIplStore", "RequestAboutPosition");

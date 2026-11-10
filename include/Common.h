@@ -15,33 +15,33 @@
 #define BITMASK_ENUM_OPERATORS(type) \
 inline bool operator&(type lhs, type rhs) \
 { \
-    return (uint32_t(lhs) & uint32_t(rhs)); \
+    return (u32(lhs) & u32(rhs)); \
 } \
 inline type operator|(type lhs, type rhs) \
 { \
-    return type(uint32_t(lhs) | uint32_t(rhs)); \
+    return type(u32(lhs) | u32(rhs)); \
 } \
 inline type operator^(type lhs, type rhs) \
 { \
-    return type(uint32_t(lhs) ^ uint32_t(rhs)); \
+    return type(u32(lhs) ^ u32(rhs)); \
 } \
 inline type operator~(type lhs) \
 { \
-    return type(~uint32_t(lhs)); \
+    return type(~u32(lhs)); \
 } \
 inline type operator&=(type& lhs, type rhs) \
 { \
-    lhs = type(uint32_t(lhs) & uint32_t(rhs)); \
+    lhs = type(u32(lhs) & u32(rhs)); \
     return lhs; \
 } \
 inline type operator|=(type& lhs, type rhs) \
 { \
-    lhs = type(uint32_t(lhs) | uint32_t(rhs)); \
+    lhs = type(u32(lhs) | u32(rhs)); \
     return lhs; \
 } \
 inline type operator^=(type& lhs, type rhs) \
 { \
-    lhs = type(uint32_t(lhs) ^ uint32_t(rhs)); \
+    lhs = type(u32(lhs) ^ u32(rhs)); \
     return lhs; \
 }
 

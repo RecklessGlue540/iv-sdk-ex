@@ -23,7 +23,7 @@ public:
         if(ped)
         {
             auto control = ped->GetPlayerControls();
-            int value = control->m_Inputs[rage::INPUT_JUMP].m_Value;
+            int value = control->m_Inputs[rage::INPUT_JUMP].GetValue();
             if(ped->m_PhysicsInst->m_ObjectIndex != -1 && ped->GetCollider())
             {
                 rage::Vector3 v;

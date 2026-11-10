@@ -80,7 +80,7 @@ namespace rage
             return false;
         }
 
-        inline s8 GetValue() const
+        inline u8 GetValue() const
         {
             return m_Value ^ m_InvertValue;
         }
@@ -124,8 +124,8 @@ namespace rage
         u32* vft;
         u8 m_InvertValue;
         u8 m_LastUpdateID;
-        s8 m_Value;
-        s8 m_LastValue;
+        u8 m_Value;
+        u8 m_LastValue;
         u8 m_CurrentValueIndex;
         u8 field_9;
         u8 field_A;

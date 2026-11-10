@@ -1,6 +1,7 @@
 #pragma once
 
 #include "../templates/StaticStore.h"
+#include "../../rage/base/StringHash.h"
 
 class CBaseModelInfo;
 class CPedModelInfo;
@@ -9,9 +10,14 @@ class CVehicleModelInfo;
 class CModelInfo
 {
 public:
-    static __forceinline CBaseModelInfo* GetModelInfo(u32 hashKey, int* index)
+    static __forceinline CBaseModelInfo* GetModelInfo(const char* name, s32* index)
     {
-        return ms_pGetModelInfo(hashKey, index);
+        return GetModelInfoFromHashKey(rage::atStringHash(name), index);
+    }
+
+    static __forceinline CBaseModelInfo* GetModelInfoFromHashKey(u32 hashKey, s32* index)
+    {
+        return ms_pGetModelInfoFromHashKey(hashKey, index);
     }
 
     static __forceinline CPedModelInfo* AddPedModel(const char* modelName)
@@ -41,7 +47,7 @@ public:
     static inline CStaticStore<CPedModelInfo>&     ms_PedModelStore = **(CStaticStore<CPedModelInfo>**)IVSDKEx::PatternScanner::Get("CModelInfo", "ms_PedModelStore");
 
 private:
-    static inline auto ms_pGetModelInfo    = (CBaseModelInfo*(__cdecl*)(u32, int*))IVSDKEx::PatternScanner::Get("CModelInfo", "GetModelInfo");
+    static inline auto ms_pGetModelInfoFromHashKey    = (CBaseModelInfo*(__cdecl*)(u32, s32*))IVSDKEx::PatternScanner::Get("CModelInfo", "GetModelInfoFromHashKey");
     static inline auto ms_pAddPedModel     = (CPedModelInfo*(__cdecl*)(const char*))IVSDKEx::PatternScanner::Get("CModelInfo", "AddPedModel");
     static inline auto ms_pAddVehicleModel = (CVehicleModelInfo*(__cdecl*)(const char*))IVSDKEx::PatternScanner::Get("CModelInfo", "AddVehicleModel");
     static inline auto ms_pAddBaseModel    = (CBaseModelInfo*(__cdecl*)(const char*))IVSDKEx::PatternScanner::Get("CModelInfo", "AddBaseModel");

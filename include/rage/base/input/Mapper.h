@@ -29,6 +29,9 @@ namespace rage
         // Returns true if the value has been held down for at least durationMs milliseconds.
         inline bool HistoryHeldDown(u32 durationMs, u8 downRangeMin = 128, u8 downRangeMax = 255) const
         {
+            if(!m_HistoryValues)
+                return false;
+
             const u8 rangeMin = downRangeMax < downRangeMin ? downRangeMax : downRangeMin;
             const u8 rangeMax = downRangeMin > downRangeMax ? downRangeMin : downRangeMax;
 
@@ -52,6 +55,9 @@ namespace rage
         // Returns true if the value has been pressed in the last durationMs milliseconds.
         inline bool HistoryPressed(u32 durationMs, u32* lastTimeMsTransitioned, u8 downRangeMin = 128, u8 downRangeMax = 255) const
         {
+            if(!m_HistoryValues)
+                return false;
+
             const u8 rangeMin = downRangeMax < downRangeMin ? downRangeMax : downRangeMin;
             const u8 rangeMax = downRangeMin > downRangeMax ? downRangeMin : downRangeMax;
 
@@ -60,16 +66,16 @@ namespace rage
 
             for(u8 depth = 1; depth < MaxHistoryValues; depth++)
             {
-                HistoryValue& prevHistory = m_HistoryValues[GetHistoryIndex(depth)];
-                HistoryValue& currHistory = m_HistoryValues[GetHistoryIndex(depth - 1)];
+                const HistoryValue& prevHistory = m_HistoryValues[GetHistoryIndex(depth)];
+                const HistoryValue& currHistory = m_HistoryValues[GetHistoryIndex(depth - 1)];
 
-                if(currHistory.m_timeMS < durationStartMs)
+                if(prevHistory.m_timeMS < durationStartMs)
                     break;
 
                 u8 currValue = currHistory.m_value ^ m_InvertValue;
                 u8 prevValue = prevHistory.m_value ^ m_InvertValue;
-                if(currValue >= rangeMin || prevValue <= rangeMax && // down
-                   prevValue < rangeMin || prevValue > rangeMax)     // up
+                if((currValue >= rangeMin && currValue <= rangeMax) && // down
+                   (prevValue < rangeMin || prevValue > rangeMax))     // up
                 {
                     if(lastTimeMsTransitioned)
                         *lastTimeMsTransitioned = GetHistoryTimeAtDepth(depth);

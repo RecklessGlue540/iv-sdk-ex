@@ -229,7 +229,7 @@ namespace IVSDKEx
                 addr = PatternScanner::Get("Events", "LoadObjectsPriority");
                 LoadObjectsPriority::sOriginal = injector::MakeCALL(addr, LoadObjectsPriority::Hook).get();
 
-                addr = PatternScanner::Get("Events", "LoadSave");
+                addr = PatternScanner::Get("Events", "LoadSave", 5);
                 LoadSave::sOriginal = injector::MakeCALL(addr, LoadSave::Hook).get();
 
                 addr = PatternScanner::Get("Events", "MountDevice");

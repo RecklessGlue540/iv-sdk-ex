@@ -68,4 +68,9 @@ inline type operator^=(type& lhs, type rhs) \
 namespace IVSDKEx
 {
     u32 GetGameVersion();
+
+    s32 GetProtectedDWORD(const void* protectedBuffer, u32 offset);
+    u8 GetProtectedByte(const void* protectedBuffer, u32 offset);
+    void SetProtectedDWORD(void* protectedBuffer, u32 offset, s32 value);
+    void SetProtectedByte(void* protectedBuffer, u32 offset, u8 value);
 }

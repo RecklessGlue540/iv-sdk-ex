@@ -37,7 +37,7 @@ public:
     u8 gap4C[4];
 
 private:
-    static inline auto ms_pRemove = (void(__thiscall*)(CPickup*))IVSDKEx::PatternScanner::Get("CPickup", "Remove");
+    static inline auto ms_pRemove = (void(__thiscall*)(CPickup*))IVSDKEx::MemoryScanner::Get("CPickup", "Remove");
 };
 VALIDATE_OFFSET(CPickup, m_Position, 0x18);
 VALIDATE_OFFSET(CPickup, m_ModelIndex, 0x40);
@@ -93,16 +93,16 @@ public:
     // Does the pickup glow thing.
     static __forceinline void AddAllPickupSceneLights()
     {
-        ((void(__cdecl*)())(IVSDKEx::PatternScanner::Get("CPickups", "AddAllPickupSceneLights")))();
+        ((void(__cdecl*)())(IVSDKEx::MemoryScanner::Get("CPickups", "AddAllPickupSceneLights")))();
     }
     */
 public:
-    static inline auto aPickUps = (CPickup*)IVSDKEx::PatternScanner::Get("CPickups", "aPickUps");
+    static inline auto aPickUps = (CPickup*)IVSDKEx::MemoryScanner::Get("CPickups", "aPickUps");
 
-    static inline auto ms_pInitSession                               = (void(__stdcall*)())IVSDKEx::PatternScanner::Get("CPickups", "InitSession");
-    static inline auto ms_pShutdownSession                           = (void(__stdcall*)())IVSDKEx::PatternScanner::Get("CPickups", "ShutdownSession");
-    static inline auto ms_pGenerateNewOne                            = (u32(__cdecl*)(const rage::Vector3&, const rage::Vector3&, u32, u32, bool, u32, u32, u32, u32, CObject*, u8, u8))IVSDKEx::PatternScanner::Get("CPickups", "GenerateNewOne");
-    static inline auto ms_pRemovePickup                              = (void(__cdecl*)(u32))IVSDKEx::PatternScanner::Get("CPickups", "RemovePickup");
-    static inline auto ms_pCreateTemporaryRadarBlipsForPickupsInArea = (void(__cdecl*)(const rage::Vector3&, float, u32))IVSDKEx::PatternScanner::Get("CPickups", "CreateTemporaryRadarBlipsForPickupsInArea");
-    static inline auto ms_pRemoveTemporaryRadarBlipsForPickups       = (void(__cdecl*)())IVSDKEx::PatternScanner::Get("CPickups", "RemoveTemporaryRadarBlipsForPickups");
+    static inline auto ms_pInitSession                               = (void(__stdcall*)())IVSDKEx::MemoryScanner::Get("CPickups", "InitSession");
+    static inline auto ms_pShutdownSession                           = (void(__stdcall*)())IVSDKEx::MemoryScanner::Get("CPickups", "ShutdownSession");
+    static inline auto ms_pGenerateNewOne                            = (u32(__cdecl*)(const rage::Vector3&, const rage::Vector3&, u32, u32, bool, u32, u32, u32, u32, CObject*, u8, u8))IVSDKEx::MemoryScanner::Get("CPickups", "GenerateNewOne");
+    static inline auto ms_pRemovePickup                              = (void(__cdecl*)(u32))IVSDKEx::MemoryScanner::Get("CPickups", "RemovePickup");
+    static inline auto ms_pCreateTemporaryRadarBlipsForPickupsInArea = (void(__cdecl*)(const rage::Vector3&, float, u32))IVSDKEx::MemoryScanner::Get("CPickups", "CreateTemporaryRadarBlipsForPickupsInArea");
+    static inline auto ms_pRemoveTemporaryRadarBlipsForPickups       = (void(__cdecl*)())IVSDKEx::MemoryScanner::Get("CPickups", "RemoveTemporaryRadarBlipsForPickups");
 };

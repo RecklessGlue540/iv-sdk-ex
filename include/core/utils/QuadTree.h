@@ -41,7 +41,7 @@ public:
     CQuadTreeNode* m_Children[4];
     u32 m_Level;
 
-    static inline auto& _ms_pPool = **(CPool<CQuadTreeNode>***)IVSDKEx::PatternScanner::Get("CQuadTreeNode", "_ms_pPool", 2);
+    static inline auto& _ms_pPool = **(CPool<CQuadTreeNode>***)IVSDKEx::MemoryScanner::Get("CQuadTreeNode", "_ms_pPool", 2);
 
 private:
     s32 FindSector(const rage::Vector2& pos) const

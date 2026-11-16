@@ -1,6 +1,6 @@
 #include "Plugin.h"
 #include "GameEvents.h"
-#include "PatternScanner.h"
+#include "MemoryScanner.h"
 #include "deps/injector/injector.hpp"
 #include "rage/script/Thread.h"
 
@@ -220,31 +220,31 @@ namespace IVSDKEx
             {
                 uintptr_t addr;
 
-                addr = PatternScanner::Get("Events", "ProcessScripts");
+                addr = MemoryScanner::Get("Events", "ProcessScripts");
                 injector::MakeCALL(addr, ProcessScripts::Hook);
 
-                addr = PatternScanner::Get("Events", "LoadObjects");
+                addr = MemoryScanner::Get("Events", "LoadObjects");
                 LoadObjects::sOriginal = injector::MakeCALL(addr, LoadObjects::Hook).get();
 
-                addr = PatternScanner::Get("Events", "LoadObjectsPriority");
+                addr = MemoryScanner::Get("Events", "LoadObjectsPriority");
                 LoadObjectsPriority::sOriginal = injector::MakeCALL(addr, LoadObjectsPriority::Hook).get();
 
-                addr = PatternScanner::Get("Events", "LoadSave", 5);
+                addr = MemoryScanner::Get("Events", "LoadSave", 5);
                 LoadSave::sOriginal = injector::MakeCALL(addr, LoadSave::Hook).get();
 
-                addr = PatternScanner::Get("Events", "MountDevice");
+                addr = MemoryScanner::Get("Events", "MountDevice");
                 MountDevice::sOriginal = injector::MakeCALL(addr, MountDevice::Hook).get();
 
-                addr = PatternScanner::Get("Events", "UpdateControl");
+                addr = MemoryScanner::Get("Events", "UpdateControl");
                 UpdateControl::sOriginal = injector::MakeCALL(addr, UpdateControl::Hook).get();
 
-                addr = PatternScanner::Get("Events", "ProcessAutomobileControl");
+                addr = MemoryScanner::Get("Events", "ProcessAutomobileControl");
                 ProcessAutomobileControl::sOriginal = injector::MakeCALL(addr, ProcessAutomobileControl::Hook).get();
 
-                addr = PatternScanner::Get("Events", "ProcessCamera", 9);
+                addr = MemoryScanner::Get("Events", "ProcessCamera", 9);
                 ProcessCamera::sOriginal = injector::MakeCALL(addr, ProcessCamera::Hook).get();
 
-                addr = PatternScanner::Get("Events", "Draw");
+                addr = MemoryScanner::Get("Events", "Draw");
                 Draw::sOriginal = injector::MakeCALL(addr, Draw::Hook).get();
             }
         } gGameEvents;

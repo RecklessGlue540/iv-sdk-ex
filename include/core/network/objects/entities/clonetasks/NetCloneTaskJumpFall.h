@@ -11,5 +11,5 @@ public:
     }
 
 private:
-    static inline auto ms_pCtor = (void(__thiscall*)(CTaskSimpleSidewaysDive*, bool))IVSDKEx::PatternScanner::Get("CTaskSimpleSidewaysDive", "ctor");
+    static inline auto ms_pCtor = (void(__thiscall*)(CTaskSimpleSidewaysDive*, bool))IVSDKEx::MemoryScanner::Get("CTaskSimpleSidewaysDive", "ctor");
 };

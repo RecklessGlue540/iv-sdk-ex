@@ -40,15 +40,15 @@ public:
     float field_180;
     u8 gap_184[0x9];
 
-    static inline auto& _ms_pPool = **(CPool<CPedBase>***)IVSDKEx::PatternScanner::Get("CPedBase", "_ms_pPool", 2);
+    static inline auto& _ms_pPool = **(CPool<CPedBase>***)IVSDKEx::MemoryScanner::Get("CPedBase", "_ms_pPool", 2);
 
-    static inline float& ms_lodThreshold = **(float**)IVSDKEx::PatternScanner::Get("CPedBase", "ms_lodThreshold", 2);
-    static inline float& ms_inCarLodThreshold = **(float**)IVSDKEx::PatternScanner::Get("CPedBase", "ms_inCarLodThreshold", 2);
-    static inline float& ms_playerInCarLodThreshold = **(float**)IVSDKEx::PatternScanner::Get("CPedBase", "ms_playerInCarLodThreshold", 4);
-    static inline float& ms_drivebyLodThreshold = **(float**)IVSDKEx::PatternScanner::Get("CPedBase", "ms_drivebyLodThreshold", 4);
-    static inline float& ms_propsLodThreshold = **(float**)IVSDKEx::PatternScanner::Get("CPedBase", "ms_propsLodThreshold", 4);
+    static inline float& ms_lodThreshold = **(float**)IVSDKEx::MemoryScanner::Get("CPedBase", "ms_lodThreshold", 2);
+    static inline float& ms_inCarLodThreshold = **(float**)IVSDKEx::MemoryScanner::Get("CPedBase", "ms_inCarLodThreshold", 2);
+    static inline float& ms_playerInCarLodThreshold = **(float**)IVSDKEx::MemoryScanner::Get("CPedBase", "ms_playerInCarLodThreshold", 4);
+    static inline float& ms_drivebyLodThreshold = **(float**)IVSDKEx::MemoryScanner::Get("CPedBase", "ms_drivebyLodThreshold", 4);
+    static inline float& ms_propsLodThreshold = **(float**)IVSDKEx::MemoryScanner::Get("CPedBase", "ms_propsLodThreshold", 4);
     // All non-mission peds change their model index to superlod past this distance.
-    static inline float& ms_superLodThreshold = **(float**)IVSDKEx::PatternScanner::Get("CPedBase", "ms_superLodThreshold", 4);
+    static inline float& ms_superLodThreshold = **(float**)IVSDKEx::MemoryScanner::Get("CPedBase", "ms_superLodThreshold", 4);
 };
 VALIDATE_SIZE(CPedBase, 0x190);
 VALIDATE_OFFSET(CPedBase, m_BodyPartDamage, 0x110);

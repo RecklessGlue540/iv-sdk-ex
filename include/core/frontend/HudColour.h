@@ -88,5 +88,5 @@ enum eHudColour
 class CHudColours
 {
 public:
-    static inline CRGBA* m_values = *(CRGBA**)IVSDKEx::PatternScanner::Get("CHudColours", "m_values", 3); // m_values[73]
+    static inline CRGBA* m_values = *(CRGBA**)IVSDKEx::MemoryScanner::Get("CHudColours", "m_values", 3); // m_values[73]
 };

@@ -43,5 +43,5 @@ class CExplosionManager
 {
 public:
     // Index with eExplosionTag
-    static inline ExplosionTagData_t* m_explosionTagData = *(ExplosionTagData_t**)IVSDKEx::PatternScanner::Get("CExplosionManager", "m_explosionTagData", 2); // m_explosionTagData[25]
+    static inline ExplosionTagData_t* m_explosionTagData = *(ExplosionTagData_t**)IVSDKEx::MemoryScanner::Get("CExplosionManager", "m_explosionTagData", 2); // m_explosionTagData[25]
 };

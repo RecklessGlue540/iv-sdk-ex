@@ -208,13 +208,13 @@ public:
     }
 
 public:
-    static inline CHandlingData* ms_aHandlingData       = *(CHandlingData**)IVSDKEx::PatternScanner::Get("CHandlingDataMgr", "HandlingData", 2); // HandlingData[160]
-    static inline CHandlingData* ms_aBikeHandlingData   = *(CHandlingData**)IVSDKEx::PatternScanner::Get("CHandlingDataMgr", "BikeHandlingData", 1); // BikeHandlingData[40]
-    static inline CHandlingData* ms_aFlyingHandlingData = *(CHandlingData**)IVSDKEx::PatternScanner::Get("CHandlingDataMgr", "FlyingHandlingData", 2); // FlyingHandlingData[40]
-    static inline CHandlingData* ms_aBoatHandlingData   = *(CHandlingData**)IVSDKEx::PatternScanner::Get("CHandlingDataMgr", "BoatHandlingData", 1); // BoatHandlingData[40]
+    static inline CHandlingData* ms_aHandlingData       = *(CHandlingData**)IVSDKEx::MemoryScanner::Get("CHandlingDataMgr", "HandlingData", 2); // HandlingData[160]
+    static inline CHandlingData* ms_aBikeHandlingData   = *(CHandlingData**)IVSDKEx::MemoryScanner::Get("CHandlingDataMgr", "BikeHandlingData", 1); // BikeHandlingData[40]
+    static inline CHandlingData* ms_aFlyingHandlingData = *(CHandlingData**)IVSDKEx::MemoryScanner::Get("CHandlingDataMgr", "FlyingHandlingData", 2); // FlyingHandlingData[40]
+    static inline CHandlingData* ms_aBoatHandlingData   = *(CHandlingData**)IVSDKEx::MemoryScanner::Get("CHandlingDataMgr", "BoatHandlingData", 1); // BoatHandlingData[40]
 
 private:
-    //static inline auto ms_pInitialise       = (void(__cdecl*)())IVSDKEx::PatternScanner::Get("CHandlingDataMgr", "Initialise");
-    static inline auto ms_pLoadHandlingData = (void(__cdecl*)(const char*))IVSDKEx::PatternScanner::Get("CHandlingDataMgr", "LoadHandlingData");
-    static inline auto ms_pGetHandlingId    = (int(__cdecl*)(const char*))IVSDKEx::PatternScanner::Get("CHandlingDataMgr", "GetHandlingId");
+    //static inline auto ms_pInitialise       = (void(__cdecl*)())IVSDKEx::MemoryScanner::Get("CHandlingDataMgr", "Initialise");
+    static inline auto ms_pLoadHandlingData = (void(__cdecl*)(const char*))IVSDKEx::MemoryScanner::Get("CHandlingDataMgr", "LoadHandlingData");
+    static inline auto ms_pGetHandlingId    = (int(__cdecl*)(const char*))IVSDKEx::MemoryScanner::Get("CHandlingDataMgr", "GetHandlingId");
 };

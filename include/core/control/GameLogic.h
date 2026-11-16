@@ -36,13 +36,13 @@ public:
     }
     */
 public:
-    static inline auto& bPenaltyForDeathApplies  = **(bool**)IVSDKEx::PatternScanner::Get("CGameLogic", "bPenaltyForDeathApplies");
-    static inline auto& bPenaltyForArrestApplies = **(bool**)IVSDKEx::PatternScanner::Get("CGameLogic", "bPenaltyForArrestApplies");
-    static inline u32& sm_SessionType            = **(u32**)IVSDKEx::PatternScanner::Get("CGameLogic", "sm_SessionType", 2);
+    static inline auto& bPenaltyForDeathApplies  = **(bool**)IVSDKEx::MemoryScanner::Get("CGameLogic", "bPenaltyForDeathApplies");
+    static inline auto& bPenaltyForArrestApplies = **(bool**)IVSDKEx::MemoryScanner::Get("CGameLogic", "bPenaltyForArrestApplies");
+    static inline u32& sm_SessionType            = **(u32**)IVSDKEx::MemoryScanner::Get("CGameLogic", "sm_SessionType", 2);
 
 private:
-    //static inline auto ms_pSave                                 = (bool(__cdecl*)())IVSDKEx::PatternScanner::Get("CGameLogic", "Save");
-    //static inline auto ms_pLoad                                 = (bool(__cdecl*)())IVSDKEx::PatternScanner::Get("CGameLogic", "Load");
-    static inline auto ms_pRestorePlayerStuffDuringResurrection = (void(__cdecl*)(CPed&, const rage::Vector3&, float))IVSDKEx::PatternScanner::Get("CGameLogic", "RestorePlayerStuffDuringResurrection");
-    static inline auto ms_pNeedToRestartSession                 = (bool(__cdecl*)())injector::GetBranchDestination(IVSDKEx::PatternScanner::Get("CGame", "NeedToRestartSession")).get();
+    //static inline auto ms_pSave                                 = (bool(__cdecl*)())IVSDKEx::MemoryScanner::Get("CGameLogic", "Save");
+    //static inline auto ms_pLoad                                 = (bool(__cdecl*)())IVSDKEx::MemoryScanner::Get("CGameLogic", "Load");
+    static inline auto ms_pRestorePlayerStuffDuringResurrection = (void(__cdecl*)(CPed&, const rage::Vector3&, float))IVSDKEx::MemoryScanner::Get("CGameLogic", "RestorePlayerStuffDuringResurrection");
+    static inline auto ms_pNeedToRestartSession                 = (bool(__cdecl*)())injector::GetBranchDestination(IVSDKEx::MemoryScanner::Get("CGame", "NeedToRestartSession")).get();
 };

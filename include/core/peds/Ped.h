@@ -162,7 +162,7 @@ public:
     float m_ClimbAnimRate;
     u8 gap_27C[0x34];
     
-    static inline auto& _ms_pPool = **(CPool<CPed>***)IVSDKEx::PatternScanner::Get("CPed", "_ms_pPool", 1);
+    static inline auto& _ms_pPool = **(CPool<CPed>***)IVSDKEx::MemoryScanner::Get("CPed", "_ms_pPool", 1);
 
 private:
     CPedWeaponMgr m_Weapons;
@@ -198,10 +198,10 @@ private:
 
 private:
     static inline u32 ms_VersionOffset  = IVSDKEx::GetGameVersion() > 1080 ? -0x10 : 0;
-    //static inline auto ms_pProcessWeaponSwitch = (void(__thiscall*)(CPed*))IVSDKEx::PatternScanner::Get("CPed", "ProcessWeaponSwitch");
-    //static inline auto ms_pProcessHeading      = (void(__thiscall*)(CPed*))IVSDKEx::PatternScanner::Get("CPed", "ProcessHeading");
-    static inline auto ms_pGetPlayerControls    = (CControl*(__thiscall*)(CPed*))IVSDKEx::PatternScanner::Get("CPed", "GetPlayerControls");
-    static inline auto ms_pGetVehicle          = (CVehicle*(__thiscall*)(CPed*))IVSDKEx::PatternScanner::Get("CPed", "GetVehicle");
+    //static inline auto ms_pProcessWeaponSwitch = (void(__thiscall*)(CPed*))IVSDKEx::MemoryScanner::Get("CPed", "ProcessWeaponSwitch");
+    //static inline auto ms_pProcessHeading      = (void(__thiscall*)(CPed*))IVSDKEx::MemoryScanner::Get("CPed", "ProcessHeading");
+    static inline auto ms_pGetPlayerControls    = (CControl*(__thiscall*)(CPed*))IVSDKEx::MemoryScanner::Get("CPed", "GetPlayerControls");
+    static inline auto ms_pGetVehicle          = (CVehicle*(__thiscall*)(CPed*))IVSDKEx::MemoryScanner::Get("CPed", "GetVehicle");
 };
 VALIDATE_SIZE(CPed, 0xF00);
 VALIDATE_OFFSET(CPed, m_ClimbAnimRate, 0x278);

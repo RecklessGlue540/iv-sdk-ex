@@ -286,33 +286,33 @@ public:
     }
 
 public:
-    static inline auto RadarTrace = *(CRadarTrace***)IVSDKEx::PatternScanner::Get("CRadar", "RadarTrace", 3); // RadarTrace[1500]
-    static inline auto& m_RadarRingBack = **(CSprite2d**)IVSDKEx::PatternScanner::Get("CRadar", "m_pRadarRingBack", 1);
-    static inline auto& m_RadarRingFront = (CSprite2d&)*(*(int**)IVSDKEx::PatternScanner::Get("CRadar", "m_pRadarRingBack", 1) + 1);
-    static inline auto RadarBlipSprites = *(CSprite2d***)IVSDKEx::PatternScanner::Get("CRadar", "RadarBlipSprites", 3); // RadarBlipSprites[128]
-    static inline auto& iNumCreatedBlipSprites = **(int**)IVSDKEx::PatternScanner::Get("CRadar", "iNumCreatedBlipSprites", 1);
-    static inline auto& fRange = **(float**)IVSDKEx::PatternScanner::Get("CRadar", "fRange", 4);
-    static inline auto& vec2DRadarOrigin = **(rage::Vector2**)IVSDKEx::PatternScanner::Get("CRadar", "vec2DRadarOrigin", 1);
+    static inline auto RadarTrace = *(CRadarTrace***)IVSDKEx::MemoryScanner::Get("CRadar", "RadarTrace", 3); // RadarTrace[1500]
+    static inline auto& m_RadarRingBack = **(CSprite2d**)IVSDKEx::MemoryScanner::Get("CRadar", "m_pRadarRingBack", 1);
+    static inline auto& m_RadarRingFront = (CSprite2d&)*(*(int**)IVSDKEx::MemoryScanner::Get("CRadar", "m_pRadarRingBack", 1) + 1);
+    static inline auto RadarBlipSprites = *(CSprite2d***)IVSDKEx::MemoryScanner::Get("CRadar", "RadarBlipSprites", 3); // RadarBlipSprites[128]
+    static inline auto& iNumCreatedBlipSprites = **(int**)IVSDKEx::MemoryScanner::Get("CRadar", "iNumCreatedBlipSprites", 1);
+    static inline auto& fRange = **(float**)IVSDKEx::MemoryScanner::Get("CRadar", "fRange", 4);
+    static inline auto& vec2DRadarOrigin = **(rage::Vector2**)IVSDKEx::MemoryScanner::Get("CRadar", "vec2DRadarOrigin", 1);
 
-    static inline auto& iCentreBlip = **(s32**)IVSDKEx::PatternScanner::Get("CRadar", "iCentreBlip", 1);
-    static inline auto& iNorthBlip = **(s32**)IVSDKEx::PatternScanner::Get("CRadar", "iNorthBlip", 2);
-    static inline auto& iSimpleBlip = **(s32**)IVSDKEx::PatternScanner::Get("CRadar", "iSimpleBlip", 1);
-    static inline auto& iBlipHovering = **(s32**)IVSDKEx::PatternScanner::Get("CRadar", "iBlipHovering", 1);
+    static inline auto& iCentreBlip = **(s32**)IVSDKEx::MemoryScanner::Get("CRadar", "iCentreBlip", 1);
+    static inline auto& iNorthBlip = **(s32**)IVSDKEx::MemoryScanner::Get("CRadar", "iNorthBlip", 2);
+    static inline auto& iSimpleBlip = **(s32**)IVSDKEx::MemoryScanner::Get("CRadar", "iSimpleBlip", 1);
+    static inline auto& iBlipHovering = **(s32**)IVSDKEx::MemoryScanner::Get("CRadar", "iBlipHovering", 1);
 
 private:
     /*
-    static inline auto ms_pFlushRenderList               = (void(__cdecl*)())IVSDKEx::PatternScanner::Get("CRadar", "FlushRenderList");
-    static inline auto ms_pRenderBlipHover               = (void(__cdecl*)())IVSDKEx::PatternScanner::Get("CRadar", "RenderBlipHover");
-    static inline auto ms_pDrawFrameFront                = (void(__cdecl*)())IVSDKEx::PatternScanner::Get("CRadar", "DrawFrameFront");
-    static inline auto ms_pDrawFrameBack                 = (void(__cdecl*)())IVSDKEx::PatternScanner::Get("CRadar", "DrawFrameBack");
-    static inline auto ms_pDrawRoute                     = (void(__cdecl*)(bool))IVSDKEx::PatternScanner::Get("CRadar", "DrawRoute");
+    static inline auto ms_pFlushRenderList               = (void(__cdecl*)())IVSDKEx::MemoryScanner::Get("CRadar", "FlushRenderList");
+    static inline auto ms_pRenderBlipHover               = (void(__cdecl*)())IVSDKEx::MemoryScanner::Get("CRadar", "RenderBlipHover");
+    static inline auto ms_pDrawFrameFront                = (void(__cdecl*)())IVSDKEx::MemoryScanner::Get("CRadar", "DrawFrameFront");
+    static inline auto ms_pDrawFrameBack                 = (void(__cdecl*)())IVSDKEx::MemoryScanner::Get("CRadar", "DrawFrameBack");
+    static inline auto ms_pDrawRoute                     = (void(__cdecl*)(bool))IVSDKEx::MemoryScanner::Get("CRadar", "DrawRoute");
     */
-    static inline auto ms_pConvertUniqueBlipToActualBlip = (s32(__cdecl*)(s32))IVSDKEx::PatternScanner::Get("CRadar", "ConvertUniqueBlipToActualBlip");
-    static inline auto ms_pCreateBlip                    = (s32(__cdecl*)(bool, eRADAR_BLIP_TYPE, const rage::Vector3&, s32, const char*))IVSDKEx::PatternScanner::Get("CRadar", "CreateBlip");
-    static inline auto ms_pSetBlipParameter_i            = (void(__cdecl*)(eRADAR_BLIP_PARAMS, s32, s32))IVSDKEx::PatternScanner::Get("CRadar", "SetBlipParameter_i");
-    static inline auto ms_pSetBlipParameter_f            = (void(__cdecl*)(eRADAR_BLIP_PARAMS, s32, float))IVSDKEx::PatternScanner::Get("CRadar", "SetBlipParameter_f");
-    static inline auto ms_pRemoveBlip                    = (bool(__cdecl*)(s32, bool))IVSDKEx::PatternScanner::Get("CRadar", "RemoveBlip");
-    static inline auto ms_pIsBlipIdInUse                 = (bool(__cdecl*)(s32))IVSDKEx::PatternScanner::Get("CRadar", "IsBlipIdInUse");
+    static inline auto ms_pConvertUniqueBlipToActualBlip = (s32(__cdecl*)(s32))IVSDKEx::MemoryScanner::Get("CRadar", "ConvertUniqueBlipToActualBlip");
+    static inline auto ms_pCreateBlip                    = (s32(__cdecl*)(bool, eRADAR_BLIP_TYPE, const rage::Vector3&, s32, const char*))IVSDKEx::MemoryScanner::Get("CRadar", "CreateBlip");
+    static inline auto ms_pSetBlipParameter_i            = (void(__cdecl*)(eRADAR_BLIP_PARAMS, s32, s32))IVSDKEx::MemoryScanner::Get("CRadar", "SetBlipParameter_i");
+    static inline auto ms_pSetBlipParameter_f            = (void(__cdecl*)(eRADAR_BLIP_PARAMS, s32, float))IVSDKEx::MemoryScanner::Get("CRadar", "SetBlipParameter_f");
+    static inline auto ms_pRemoveBlip                    = (bool(__cdecl*)(s32, bool))IVSDKEx::MemoryScanner::Get("CRadar", "RemoveBlip");
+    static inline auto ms_pIsBlipIdInUse                 = (bool(__cdecl*)(s32))IVSDKEx::MemoryScanner::Get("CRadar", "IsBlipIdInUse");
 };
 
-inline auto RadarBlipSpriteFilenames = *(const char***)IVSDKEx::PatternScanner::Get("CRadar", "RadarBlipSpriteFilenames", 1); // RadarBlipSpriteFilenames[130]
+inline auto RadarBlipSpriteFilenames = *(const char***)IVSDKEx::MemoryScanner::Get("CRadar", "RadarBlipSpriteFilenames", 1); // RadarBlipSpriteFilenames[130]

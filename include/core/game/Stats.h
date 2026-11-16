@@ -17,6 +17,6 @@ public:
     }
 
 private:
-    static inline auto ms_pGetStatValue = (float(__cdecl*)(eStatId))IVSDKEx::PatternScanner::Get("CStats", "GetStatValue");
-    static inline auto ms_pSetStatValue = (void(__cdecl*)(eStatId, float))IVSDKEx::PatternScanner::Get("CStats", "SetStatValue");
+    static inline auto ms_pGetStatValue = (float(__cdecl*)(eStatId))IVSDKEx::MemoryScanner::Get("CStats", "GetStatValue");
+    static inline auto ms_pSetStatValue = (void(__cdecl*)(eStatId, float))IVSDKEx::MemoryScanner::Get("CStats", "SetStatValue");
 };

@@ -12,5 +12,5 @@ public:
     }
 
 private:
-    static inline auto ms_pGetTechniqueID = (u32(__cdecl*)(const char*))IVSDKEx::PatternScanner::Get("CShaderLib", "GetTechniqueID");
+    static inline auto ms_pGetTechniqueID = (u32(__cdecl*)(const char*))IVSDKEx::MemoryScanner::Get("CShaderLib", "GetTechniqueID");
 };

@@ -33,9 +33,9 @@ public:
     }
     */
 public:
-    static inline auto Gang = *(CGangInfo**)IVSDKEx::PatternScanner::Get("CGangs", "Gang", 3); // Gang[12]
+    static inline auto Gang = *(CGangInfo**)IVSDKEx::MemoryScanner::Get("CGangs", "Gang", 3); // Gang[12]
 
 private:
-    //static inline auto ms_pSave = (int(__cdecl*)())IVSDKEx::PatternScanner::Get("CGangs", "Save");
-    //static inline auto ms_pLoad = (int(__cdecl*)())IVSDKEx::PatternScanner::Get("CGangs", "Load");
+    //static inline auto ms_pSave = (int(__cdecl*)())IVSDKEx::MemoryScanner::Get("CGangs", "Save");
+    //static inline auto ms_pLoad = (int(__cdecl*)())IVSDKEx::MemoryScanner::Get("CGangs", "Load");
 };

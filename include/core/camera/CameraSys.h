@@ -11,4 +11,4 @@ public:
 };
 VALIDATE_SIZE(CCamSys, 0x20);
 
-inline CCamSys& gCamSys = **(CCamSys**)IVSDKEx::PatternScanner::Get("CCamSys", "gCamSys", 2);
+inline CCamSys& gCamSys = **(CCamSys**)IVSDKEx::MemoryScanner::Get("CCamSys", "gCamSys", 2);

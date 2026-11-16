@@ -78,5 +78,5 @@ public:
 
 private:
     static inline auto ms_pAddSceneLights = (void(__cdecl*)(C2dEffect*, CLightType, eLightFlags, const rage::Vector3&, const rage::Vector3&, const rage::Vector3&, const rage::Vector4&,
-                                                            float, s32, s32, float, float, float, s32, s32, s32))IVSDKEx::PatternScanner::Get("CLights", "AddSceneLight");
+                                                            float, s32, s32, float, float, float, s32, s32, s32))IVSDKEx::MemoryScanner::Get("CLights", "AddSceneLight");
 };

@@ -158,10 +158,10 @@ public:
     u8 gap_1CE[0x331];
     u8 field_4FF;
 
-    static inline auto& _ms_pPool = **(CPool<CCam>***)IVSDKEx::PatternScanner::Get("CCam", "_ms_pPool", 2);
+    static inline auto& _ms_pPool = **(CPool<CCam>***)IVSDKEx::MemoryScanner::Get("CCam", "_ms_pPool", 2);
 
 private:
-    static inline auto ms_pFindCam = (CCam * (__thiscall*)(CCam*, int, int))IVSDKEx::PatternScanner::Get("CCam", "GetCamOfType");
+    static inline auto ms_pFindCam = (CCam * (__thiscall*)(CCam*, int, int))IVSDKEx::MemoryScanner::Get("CCam", "GetCamOfType");
 };
 VALIDATE_SIZE(CCam, 0x500); // wrong. figure it out.
                             // most members here are actually from children classes.

@@ -11,5 +11,5 @@ public:
     }
 
 private:
-    static inline auto ms_pCtor = (void(__thiscall*)(CTaskComplexMobileMakeCall*, const char*, bool, bool))IVSDKEx::PatternScanner::Get("CTaskComplexMobileMakeCall", "ctor");
+    static inline auto ms_pCtor = (void(__thiscall*)(CTaskComplexMobileMakeCall*, const char*, bool, bool))IVSDKEx::MemoryScanner::Get("CTaskComplexMobileMakeCall", "ctor");
 };

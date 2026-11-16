@@ -25,7 +25,7 @@ namespace rage
         }
 
     public:
-        static u32 vft = **(u32**)IVSDKEx::PatternScanner::Get("fiDeviceRelative", "vft", 2);
+        static u32 vft = **(u32**)IVSDKEx::MemoryScanner::GetVTable(".?AVfiDeviceRelative@rage@@");
         char m_Directory[512];
         fiDeviceLocal* m_LocalDevice;
         s32 m_PathLen;
@@ -34,7 +34,7 @@ namespace rage
         s8 field_20F;
 
     private:
-        static inline auto ms_pInit = (u32(__thiscall*)(fiDevice*, const char*, bool))IVSDKEx::PatternScanner::Get("fiDeviceRelative", "Init");
+        static inline auto ms_pInit = (u32(__thiscall*)(fiDevice*, const char*, bool))IVSDKEx::MemoryScanner::Get("fiDeviceRelative", "Init");
     };
     VALIDATE_SIZE(fiDeviceRelative, 0x210);
 };

@@ -11,5 +11,5 @@ public:
     }
 
 private:
-    static inline auto ms_pCtor = (void(__thiscall*)(CTaskComplexInWater*, u32, u32, bool))IVSDKEx::PatternScanner::Get("CTaskComplexInWater", "ctor");
+    static inline auto ms_pCtor = (void(__thiscall*)(CTaskComplexInWater*, u32, u32, bool))IVSDKEx::MemoryScanner::Get("CTaskComplexInWater", "ctor");
 };

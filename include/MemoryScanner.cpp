@@ -1,6 +1,6 @@
 #define WIN32_LEAN_AND_MEAN
 
-#include "PatternScanner.h"
+#include "MemoryScanner.h"
 #include "deps/Hooking.Patterns/Hooking.Patterns.h"
 
 #include <windows.h>
@@ -15,12 +15,12 @@ namespace IVSDKEx
     static std::string sGameVersionStr{};
     static std::filesystem::path sPluginWorkingDir{};
 
-    void PatternScanner::Init()
+    void MemoryScanner::Init()
     {
-        if(msBaseAddress)
+        if(ms_BaseAddress)
             return;
 
-        msBaseAddress = (uintptr_t)GetModuleHandle(nullptr);
+        ms_BaseAddress = (uintptr_t)GetModuleHandle(nullptr);
 
         TCHAR szFileName[MAX_PATH];
         GetModuleFileName(nullptr, szFileName, MAX_PATH);
@@ -55,10 +55,31 @@ namespace IVSDKEx
             delete[] verData;
         }
 
+        auto dos = (const IMAGE_DOS_HEADER*)ms_BaseAddress;
+        auto nt = (const IMAGE_NT_HEADERS32*)((const uint8_t*)ms_BaseAddress + dos->e_lfanew);
+        
+        IMAGE_SECTION_HEADER* section = IMAGE_FIRST_SECTION(nt);
+        for(WORD i = 0; i < nt->FileHeader.NumberOfSections; i++, section++)
+        {
+            if(strncmp((char*)section->Name, ".rdata", 8) == 0)
+            {
+                ms_ReadOnlyDataSectionBegin = (uintptr_t)ms_BaseAddress + section->VirtualAddress;
+                ms_ReadOnlyDataSectionEnd   = ms_ReadOnlyDataSectionBegin + section->Misc.VirtualSize;
+            }
+            if(strncmp((char*)section->Name, ".data", 7) == 0)
+            {
+                ms_InitDataSectionBegin = (uintptr_t)ms_BaseAddress + section->VirtualAddress;
+                ms_InitDataSectionEnd   = ms_ReadOnlyDataSectionBegin + section->Misc.VirtualSize;
+            }
+
+            if(ms_ReadOnlyDataSectionBegin && ms_InitDataSectionBegin)
+                break;
+        }
+
         sPluginWorkingDir = std::filesystem::current_path();
 
         std::string versionFilePath = sPluginWorkingDir.string() + "\\" + "IVSDKEx." + sGameVersionStr + ".ini";
-        msAddresses.ConfigPath = versionFilePath;
+        ms_Addresses.ConfigPath = versionFilePath;
 
         std::ifstream patternsFile(sPluginWorkingDir.string() + "\\" + "IVSDKEx.Patterns.ini");
         std::ifstream versionFile(versionFilePath);
@@ -75,7 +96,7 @@ namespace IVSDKEx
             ReadConfigFile(patternsFile);
     }
 
-    void IVSDKEx::PatternScanner::ReadConfigFile(std::ifstream& file)
+    void MemoryScanner::ReadConfigFile(std::ifstream& file)
     {
         std::string line;
         std::string section;
@@ -132,7 +153,7 @@ namespace IVSDKEx
                                 {
                                     std::string addrStr = value.substr(start, end - start + 1);
                                     uintptr_t addr = (uintptr_t)std::stoul(addrStr, nullptr, 16);
-                                    msAddresses.Map[mapKey].emplace_back(msBaseAddress + addr);
+                                    ms_Addresses.Map[mapKey].emplace_back(ms_BaseAddress + addr);
                                 }
                             }
                         }
@@ -140,7 +161,7 @@ namespace IVSDKEx
                         else
                         {
                             uintptr_t addr = (uintptr_t)std::stoul(value, nullptr, 16);
-                            msAddresses.Map[mapKey].emplace_back(msBaseAddress + addr);
+                            ms_Addresses.Map[mapKey].emplace_back(ms_BaseAddress + addr);
                         }
                     }
                     // pattern
@@ -165,7 +186,7 @@ namespace IVSDKEx
                                     for(size_t i = 0; i < pattern.size(); i++)
                                     {
                                         uintptr_t addr = (uintptr_t)pattern.get(i).get<uintptr_t>(0);
-                                        msAddresses.Map[mapKey].emplace_back(addr);
+                                        ms_Addresses.Map[mapKey].emplace_back(addr);
                                     }
                                 }
                             }
@@ -179,7 +200,7 @@ namespace IVSDKEx
                             for(size_t i = 0; i < pattern.size(); i++)
                             {
                                 uintptr_t addr = (uintptr_t)pattern.get(i).get<uintptr_t>(0);
-                                msAddresses.Map[mapKey].emplace_back(addr);
+                                ms_Addresses.Map[mapKey].emplace_back(addr);
                             }
                         }
 
@@ -203,22 +224,22 @@ namespace IVSDKEx
         }
     }
 
-    uintptr_t IVSDKEx::PatternScanner::Get(std::string_view section, std::string_view key, uint32_t offset, uint32_t index)
+    uintptr_t MemoryScanner::Get(std::string_view section, std::string_view key, uint32_t offset, uint32_t index)
     {
         Init();
 
         auto mapKey = AddressMapKey{section, key};
-        if(msAddresses.Map.contains(mapKey))
+        if(ms_Addresses.Map.contains(mapKey))
         {
-            return msAddresses.Map[mapKey].at(index) + offset;
+            return ms_Addresses.Map[mapKey].at(index) + offset;
         }
 
         std::ifstream patternsFile("IVSDKEx.Patterns.ini");
         ReadConfigFile(patternsFile);
 
-        if(msAddresses.Map.contains(mapKey))
+        if(ms_Addresses.Map.contains(mapKey))
         {
-            return msAddresses.Map[mapKey].at(index) + offset;
+            return ms_Addresses.Map[mapKey].at(index) + offset;
         }
         else
         {
@@ -228,7 +249,60 @@ namespace IVSDKEx
         }
     }
 
-    PatternScanner::AddressCache::~AddressCache()
+    static inline std::string HexStringFromString(std::string_view str)
+    {
+        char hexStr[1024]{};
+        for(size_t i = 0; i < str.size(); i++)
+        {
+            char hex[3]{};
+            snprintf(hex, 3, "%02X", str[i]);
+            strcat(hexStr, hex);
+            if(i != str.size() - 1)
+                strcat(hexStr, " ");
+        }
+
+        return std::string{hexStr};
+    }
+
+    static inline std::string HexStringFromPtr(uintptr_t ptr)
+    {
+        char hexStr[12]{};
+        snprintf(hexStr, 12, "%02X %02X %02X %02X",
+                 ptr & 0xFF,
+                (ptr >> 8) & 0xFF,
+                (ptr >> 16) & 0xFF,
+                (ptr >> 24) & 0xFF);
+
+        return std::string{hexStr};
+    }
+
+    uintptr_t MemoryScanner::GetVTable(std::string_view mangledName)
+    {
+        Init();
+
+        auto pattern = hook::pattern(ms_InitDataSectionBegin, ms_InitDataSectionEnd, HexStringFromString(mangledName));
+        uintptr_t typeDesc = (uintptr_t)pattern.get(0).get<uintptr_t>(-0x8);
+
+        pattern = hook::pattern(ms_ReadOnlyDataSectionBegin, ms_ReadOnlyDataSectionEnd, HexStringFromPtr(typeDesc));
+        for(size_t i = 0; i < pattern.size(); i++)
+        {
+            uintptr_t objLocator = (uintptr_t)pattern.get(i).get<uintptr_t>(-0xC);
+            // may be a reference from a base class descriptor so we check if the signature is 0 to make sure it's a complete object allocator.
+            if(objLocator && *(uint32_t*)objLocator == 0)
+            {
+                pattern = hook::pattern(ms_ReadOnlyDataSectionBegin, ms_ReadOnlyDataSectionEnd, HexStringFromPtr(objLocator));
+                return (uintptr_t)pattern.get(0).get<uintptr_t>(0x4);
+            }
+        }
+
+        char error[1024]{};
+        sprintf(error, "VTable for class/struct \"%s\" was not found.", std::string(mangledName).c_str());
+        MessageBoxA(nullptr, error, "IVSDKEx", MB_ICONERROR);
+
+        return 0;
+    }
+
+    MemoryScanner::AddressCache::~AddressCache()
     {
         std::vector<std::pair<AddressMapKey, std::vector<uintptr_t>>> sortedMap{Map.begin(), Map.end()};
         std::sort(sortedMap.begin(), sortedMap.end(), [](const auto& a, const auto& b)
@@ -250,7 +324,7 @@ namespace IVSDKEx
             file << pair.first.Key << "=";
             for(size_t i = 0; i < pair.second.size(); i++)
             {
-                file << "0x" << std::hex << pair.second[i] - msBaseAddress;
+                file << "0x" << std::hex << pair.second[i] - ms_BaseAddress;
                 if(i + 1 != pair.second.size())
                     file << ", ";
             }

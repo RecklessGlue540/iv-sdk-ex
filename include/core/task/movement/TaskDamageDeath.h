@@ -11,5 +11,5 @@ public:
     }
 
 private:
-    static inline auto ms_pCtor = (void(__thiscall*)(CTaskComplexDie*, u32, u32, u32, u32, float, float, u32))IVSDKEx::PatternScanner::Get("CTaskComplexDie", "ctor");
+    static inline auto ms_pCtor = (void(__thiscall*)(CTaskComplexDie*, u32, u32, u32, u32, float, float, u32))IVSDKEx::MemoryScanner::Get("CTaskComplexDie", "ctor");
 };

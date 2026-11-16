@@ -13,6 +13,6 @@ namespace rage
         }
 
     private:
-        static inline auto ms_pLoadSpeechLookupFile = (void(__cdecl*)(const char*))IVSDKEx::PatternScanner::Get("audSpeechSound", "LoadSpeechLookupFile");
+        static inline auto ms_pLoadSpeechLookupFile = (void(__cdecl*)(const char*))IVSDKEx::MemoryScanner::Get("audSpeechSound", "LoadSpeechLookupFile");
     };
 }

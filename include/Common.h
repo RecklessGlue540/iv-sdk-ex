@@ -1,6 +1,6 @@
 #pragma once
 
-#include "PatternScanner.h"
+#include "MemoryScanner.h"
 #include "Types.h"
 
 #define VALIDATE_SIZE(struc, size) \

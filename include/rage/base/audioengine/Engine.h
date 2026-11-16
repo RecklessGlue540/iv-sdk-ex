@@ -26,7 +26,7 @@ namespace rage
         u8 gap_540[0x1910];
 
     private:
-        //static inline auto ms_pSetUnknown = (void(__thiscall*)(audEngine*, float))IVSDKEx::PatternScanner::GetPtr(0x8DC360, 0x39CC60);
+        //static inline auto ms_pSetUnknown = (void(__thiscall*)(audEngine*, float))IVSDKEx::MemoryScanner::GetPtr(0x8DC360, 0x39CC60);
     };
     VALIDATE_SIZE(audEngine, 0x1E50);
     VALIDATE_OFFSET(audEngine, m_CurveRepository, 0x64);
@@ -34,5 +34,5 @@ namespace rage
     VALIDATE_OFFSET(audEngine, m_Config, 0x350);
     VALIDATE_OFFSET(audEngine, m_MusicVolume, 0x538);
 
-    inline audEngine& g_AudioEngine = **(audEngine**)IVSDKEx::PatternScanner::Get("audEngine", "g_AudioEngine", 1);
+    inline audEngine& g_AudioEngine = **(audEngine**)IVSDKEx::MemoryScanner::Get("audEngine", "g_AudioEngine", 1);
 }

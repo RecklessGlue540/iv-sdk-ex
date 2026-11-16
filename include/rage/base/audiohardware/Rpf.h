@@ -13,6 +13,6 @@ namespace rage
         }
 
     private:
-        static inline auto ms_pMountArchive = (void(__cdecl*)(const char*, const char*))IVSDKEx::PatternScanner::Get("audRpf", "MountArchive");
+        static inline auto ms_pMountArchive = (void(__cdecl*)(const char*, const char*))IVSDKEx::MemoryScanner::Get("audRpf", "MountArchive");
     };
 }

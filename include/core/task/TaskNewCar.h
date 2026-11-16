@@ -19,5 +19,5 @@ public:
     }
 
 private:
-    static inline auto ms_pCtor = (void(__thiscall*)(CTaskComplexNewGetInVehicle*, CVehicle*, eNewGetInVehicleType, u32, u32, float))IVSDKEx::PatternScanner::Get("CTaskComplexNewGetInVehicle", "ctor");
+    static inline auto ms_pCtor = (void(__thiscall*)(CTaskComplexNewGetInVehicle*, CVehicle*, eNewGetInVehicleType, u32, u32, float))IVSDKEx::MemoryScanner::Get("CTaskComplexNewGetInVehicle", "ctor");
 };

@@ -21,10 +21,10 @@ namespace rage
     public:
         u32* vft;
 
-        static inline int& g_nMaxMountPoints = **(int**)IVSDKEx::PatternScanner::Get("fiDevice", "g_nMaxMountPoints", 2);
+        static inline int& g_nMaxMountPoints = **(int**)IVSDKEx::MemoryScanner::Get("fiDevice", "g_nMaxMountPoints", 2);
 
     private:
-        static inline auto ms_pMount = (char(__cdecl*)(const char*, fiDevice*, int))IVSDKEx::PatternScanner::Get("fiDevice", "Mount");
+        static inline auto ms_pMount = (char(__cdecl*)(const char*, fiDevice*, int))IVSDKEx::MemoryScanner::Get("fiDevice", "Mount");
     };
 
 
@@ -34,7 +34,7 @@ namespace rage
         u8 gap_4[0x20C];
 
     private:
-        static inline u32 ms_pVFT = **(u32**)IVSDKEx::PatternScanner::Get("fiDeviceLocal", "vft", 1);
+        static inline u32 ms_pVFT = **(u32**)IVSDKEx::MemoryScanner::GetVTable(".?AVfiDeviceLocal@rage@@");
     };
     VALIDATE_SIZE(fiDeviceLocal, 0x210);
 };

@@ -110,8 +110,8 @@ public:
     u8 gap_5B[0x5];
 
 private:
-    static inline auto ms_pSetAnimFile = (void(__thiscall*)(CBaseModelInfo*, const char*))IVSDKEx::PatternScanner::Get("CBaseModelInfo", "SetAnimFile");
-    static inline auto ms_pSetTexDictionary = (void(__thiscall*)(CBaseModelInfo*, const char*))IVSDKEx::PatternScanner::Get("CBaseModelInfo", "SetTexDictionary");
+    static inline auto ms_pSetAnimFile = (void(__thiscall*)(CBaseModelInfo*, const char*))IVSDKEx::MemoryScanner::Get("CBaseModelInfo", "SetAnimFile");
+    static inline auto ms_pSetTexDictionary = (void(__thiscall*)(CBaseModelInfo*, const char*))IVSDKEx::MemoryScanner::Get("CBaseModelInfo", "SetTexDictionary");
 };
 VALIDATE_SIZE(CBaseModelInfo, 0x60);
 VALIDATE_OFFSET(CBaseModelInfo, m_FragType, 0x8);

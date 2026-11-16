@@ -197,18 +197,18 @@ public:
     }
     */
 public:
-    static inline auto& g_iUserWaypointID = **(s32**)IVSDKEx::PatternScanner::Get("CFrontEnd", "g_iUserWaypointID", 2);
-    static inline auto& vMapCursor        = **(rage::Vector2**)IVSDKEx::PatternScanner::Get("CFrontEnd", "vMapCursor", 2);
+    static inline auto& g_iUserWaypointID = **(s32**)IVSDKEx::MemoryScanner::Get("CFrontEnd", "g_iUserWaypointID", 2);
+    static inline auto& vMapCursor        = **(rage::Vector2**)IVSDKEx::MemoryScanner::Get("CFrontEnd", "vMapCursor", 2);
 
 private:
-    static inline auto ms_pSwitchOnWaypoint  = (void(__cdecl*)(s32, float, float, bool, rage::Vector3*))IVSDKEx::PatternScanner::Get("CFrontEnd", "SwitchOnWaypoint");
-    static inline auto ms_pSwitchOffWaypoint = (void(__cdecl*)())IVSDKEx::PatternScanner::Get("CFrontEnd", "SwitchOffWaypoint");
-    //static inline auto ms_pMapInput    = (void(__cdecl*)())IVSDKEx::PatternScanner::Get("CFrontEnd", "MapInput");
+    static inline auto ms_pSwitchOnWaypoint  = (void(__cdecl*)(s32, float, float, bool, rage::Vector3*))IVSDKEx::MemoryScanner::Get("CFrontEnd", "SwitchOnWaypoint");
+    static inline auto ms_pSwitchOffWaypoint = (void(__cdecl*)())IVSDKEx::MemoryScanner::Get("CFrontEnd", "SwitchOffWaypoint");
+    //static inline auto ms_pMapInput    = (void(__cdecl*)())IVSDKEx::MemoryScanner::Get("CFrontEnd", "MapInput");
 };
 
 
 class CFrontEndPreferences
 {
 public:
-    static inline s32* MenuPreferences = *(s32**)IVSDKEx::PatternScanner::Get("CFrontEndPreferences", "MenuPreferences", 3); // Index with eMenuPref
+    static inline s32* MenuPreferences = *(s32**)IVSDKEx::MemoryScanner::Get("CFrontEndPreferences", "MenuPreferences", 3); // Index with eMenuPref
 };

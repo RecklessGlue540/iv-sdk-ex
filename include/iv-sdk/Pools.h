@@ -27,11 +27,11 @@ namespace Pools
     CPool<CQuadTreeNode>*&       ms_QuadTreeNodePool = CQuadTreeNode::_ms_pPool;
     CPool<IplDef>*&              ms_IplDefPool = CIplStore::ms_pPool;
 
-    //static inline auto& ms_DummyTaskPool = **(CPool<CDummyTask>***)IVSDKEx::PatternScanner::Get("CDummyTask", "_ms_pPool", 2);                        // TODO: CDummyTask
-    //static inline auto& ms_DummyPedPool = **(CPool<CDummyPed>***)IVSDKEx::PatternScanner::Get("CDummyPed", "_ms_pPool", 1);                           // TODO: CDummyPed
-    //static inline auto& ms_PedIntelligencePool = **(CPool<CPedIntelligenceNY>***)IVSDKEx::PatternScanner::Get("CPedIntelligenceNY", "_ms_pPool", 2);  // TODO: CPedIntelligenceNY
-    //static inline auto& ms_pAnimBlenderPool     = **(CPool<CAnimBlender>***)IVSDKEx::PatternScanner::Get("CAnimBlender", "_ms_pPool", 2);             // TODO: CAnimBlender
-    //static inline auto& ms_FragInstNMGtaPool   = **(CPool<fragInstNMGta>***)IVSDKEx::PatternScanner::Get("fragInstNMGta", "_ms_pPool", 2);            // TODO: fragInstNMGta
-    //static inline auto& ms_PedDataPool         = **(CPool<CPedData>***)IVSDKEx::PatternScanner::Get("CPedData", "_ms_pPool", 25);                     // TODO: CPedData
-    //static inline auto& ms_PedTargettingPool   = **(CPool<CPedTargetting>***)IVSDKEx::PatternScanner::Get("CPedTargetting", "_ms_pPool", 1);          // TODO: CPedTargetting
+    //static inline auto& ms_DummyTaskPool = **(CPool<CDummyTask>***)IVSDKEx::MemoryScanner::Get("CDummyTask", "_ms_pPool", 2);                        // TODO: CDummyTask
+    //static inline auto& ms_DummyPedPool = **(CPool<CDummyPed>***)IVSDKEx::MemoryScanner::Get("CDummyPed", "_ms_pPool", 1);                           // TODO: CDummyPed
+    //static inline auto& ms_PedIntelligencePool = **(CPool<CPedIntelligenceNY>***)IVSDKEx::MemoryScanner::Get("CPedIntelligenceNY", "_ms_pPool", 2);  // TODO: CPedIntelligenceNY
+    //static inline auto& ms_pAnimBlenderPool     = **(CPool<CAnimBlender>***)IVSDKEx::MemoryScanner::Get("CAnimBlender", "_ms_pPool", 2);             // TODO: CAnimBlender
+    //static inline auto& ms_FragInstNMGtaPool   = **(CPool<fragInstNMGta>***)IVSDKEx::MemoryScanner::Get("fragInstNMGta", "_ms_pPool", 2);            // TODO: fragInstNMGta
+    //static inline auto& ms_PedDataPool         = **(CPool<CPedData>***)IVSDKEx::MemoryScanner::Get("CPedData", "_ms_pPool", 25);                     // TODO: CPedData
+    //static inline auto& ms_PedTargettingPool   = **(CPool<CPedTargetting>***)IVSDKEx::MemoryScanner::Get("CPedTargetting", "_ms_pPool", 1);          // TODO: CPedTargetting
 };

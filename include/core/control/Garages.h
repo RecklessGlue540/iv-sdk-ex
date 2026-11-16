@@ -42,8 +42,8 @@ public:
     u8 pad_46[0x2];
 
 private:
-    static inline auto ms_pStoreVehicle   = (void(__thiscall*)(CStoredVehicle*, CVehicle*))IVSDKEx::PatternScanner::Get("CStoredVehicle", "StoreVehicle");
-    static inline auto ms_pRestoreVehicle = (void(__thiscall*)(CStoredVehicle*))IVSDKEx::PatternScanner::Get("CStoredVehicle", "RestoreVehicle");
+    static inline auto ms_pStoreVehicle   = (void(__thiscall*)(CStoredVehicle*, CVehicle*))IVSDKEx::MemoryScanner::Get("CStoredVehicle", "StoreVehicle");
+    static inline auto ms_pRestoreVehicle = (void(__thiscall*)(CStoredVehicle*))IVSDKEx::MemoryScanner::Get("CStoredVehicle", "RestoreVehicle");
 };
 VALIDATE_SIZE(CStoredVehicle, 0x48);
 VALIDATE_OFFSET(CStoredVehicle, FlagsLocal, 0xC);
@@ -111,11 +111,11 @@ public:
     u8 gap_4D[0x1F];
 
 private:
-    static inline auto ms_pIsPointInsideGarage              = (bool(__thiscall*)(CGarage*, const rage::Vector3&))IVSDKEx::PatternScanner::Get("CGarage", "IsPointInsideGarage");
-    static inline auto ms_pPlayerArrestedOrDied             = (void(__thiscall*)(CGarage*))IVSDKEx::PatternScanner::Get("CGarage", "PlayerArrestedOrDied");
-    static inline auto ms_pStoreAndRemoveCarsForThisHideOut = (void(__thiscall*)(CGarage*, CStoredVehicle*, bool))IVSDKEx::PatternScanner::Get("CGarage", "StoreAndRemoveCarsForThisHideOut");
-    static inline auto ms_pTidyUpGarageClose                = (void(__thiscall*)(CGarage*))IVSDKEx::PatternScanner::Get("CGarage", "TidyUpGarageClose");
-    //static inline auto ms_pUpdate                           = (void(__thiscall*)(CGarage*, u32))IVSDKEx::PatternScanner::Get("CGarage", "Update");
+    static inline auto ms_pIsPointInsideGarage              = (bool(__thiscall*)(CGarage*, const rage::Vector3&))IVSDKEx::MemoryScanner::Get("CGarage", "IsPointInsideGarage");
+    static inline auto ms_pPlayerArrestedOrDied             = (void(__thiscall*)(CGarage*))IVSDKEx::MemoryScanner::Get("CGarage", "PlayerArrestedOrDied");
+    static inline auto ms_pStoreAndRemoveCarsForThisHideOut = (void(__thiscall*)(CGarage*, CStoredVehicle*, bool))IVSDKEx::MemoryScanner::Get("CGarage", "StoreAndRemoveCarsForThisHideOut");
+    static inline auto ms_pTidyUpGarageClose                = (void(__thiscall*)(CGarage*))IVSDKEx::MemoryScanner::Get("CGarage", "TidyUpGarageClose");
+    //static inline auto ms_pUpdate                           = (void(__thiscall*)(CGarage*, u32))IVSDKEx::MemoryScanner::Get("CGarage", "Update");
 };
 VALIDATE_SIZE(CGarage, 0x6C);
 VALIDATE_OFFSET(CGarage, BaseZ, 0x8);
@@ -209,8 +209,8 @@ public:
     u8 gap_46[0x2];
 
 private:
-    //static inline auto ms_pCopyGarageIntoSaveGarage  = (void(__thiscall*)(CSaveGarage*, CGarage*))IVSDKEx::PatternScanner::Get("CSaveGarage", "CopyGarageIntoSaveGarage");
-    //static inline auto ms_pCopyGarageOutOfSaveGarage = (void(__thiscall*)(CSaveGarage*, CGarage*))IVSDKEx::PatternScanner::Get("CSaveGarage", "CopyGarageOutOfSaveGarage");
+    //static inline auto ms_pCopyGarageIntoSaveGarage  = (void(__thiscall*)(CSaveGarage*, CGarage*))IVSDKEx::MemoryScanner::Get("CSaveGarage", "CopyGarageIntoSaveGarage");
+    //static inline auto ms_pCopyGarageOutOfSaveGarage = (void(__thiscall*)(CSaveGarage*, CGarage*))IVSDKEx::MemoryScanner::Get("CSaveGarage", "CopyGarageOutOfSaveGarage");
 };
 VALIDATE_SIZE(CSaveGarage, 0x48);
 VALIDATE_OFFSET(CSaveGarage, Flags, 0x2);
@@ -258,26 +258,26 @@ public:
     }
     */
 public:
-    static inline auto& pGarageCamShouldBeOutside = **(CGarage**)IVSDKEx::PatternScanner::Get("CGarages", "pGarageCamShouldBeOutside", 2);
-    static inline auto& bHasResprayHappened = **(bool**)IVSDKEx::PatternScanner::Get("CGarages", "bHasResprayHappened", 2);
-    static inline auto& LastGaragePlayerWasIn = **(u32**)IVSDKEx::PatternScanner::Get("CGarages", "LastGaragePlayerWasIn", 1);
+    static inline auto& pGarageCamShouldBeOutside = **(CGarage**)IVSDKEx::MemoryScanner::Get("CGarages", "pGarageCamShouldBeOutside", 2);
+    static inline auto& bHasResprayHappened = **(bool**)IVSDKEx::MemoryScanner::Get("CGarages", "bHasResprayHappened", 2);
+    static inline auto& LastGaragePlayerWasIn = **(u32**)IVSDKEx::MemoryScanner::Get("CGarages", "LastGaragePlayerWasIn", 1);
 
-    static inline auto& RespraysAreFree = **(bool**)IVSDKEx::PatternScanner::Get("CGarages", "RespraysAreFree", 1);
-    static inline auto& NoResprays = **(bool**)IVSDKEx::PatternScanner::Get("CGarages", "NoResprays", 1);
+    static inline auto& RespraysAreFree = **(bool**)IVSDKEx::MemoryScanner::Get("CGarages", "RespraysAreFree", 1);
+    static inline auto& NoResprays = **(bool**)IVSDKEx::MemoryScanner::Get("CGarages", "NoResprays", 1);
 
-    static inline auto& NumGarages = **(u32**)IVSDKEx::PatternScanner::Get("CGarages", "NumGarages", 5);
-    static inline auto& NumSafehouseGarages = **(u32**)IVSDKEx::PatternScanner::Get("CGarages", "NumSafehouseGarages", 1);
-    static inline CGarage* aGarages = *(CGarage**)IVSDKEx::PatternScanner::Get("CGarages", "aGarages", 4); // aGarages[40]
-    static inline CStoredVehicle* aCarsInSafeHouse = *(CStoredVehicle**)IVSDKEx::PatternScanner::Get("CGarages", "aCarsInSafeHouse", 1); // aCarsInSafeHouse[20]
+    static inline auto& NumGarages = **(u32**)IVSDKEx::MemoryScanner::Get("CGarages", "NumGarages", 5);
+    static inline auto& NumSafehouseGarages = **(u32**)IVSDKEx::MemoryScanner::Get("CGarages", "NumSafehouseGarages", 1);
+    static inline CGarage* aGarages = *(CGarage**)IVSDKEx::MemoryScanner::Get("CGarages", "aGarages", 4); // aGarages[40]
+    static inline CStoredVehicle* aCarsInSafeHouse = *(CStoredVehicle**)IVSDKEx::MemoryScanner::Get("CGarages", "aCarsInSafeHouse", 1); // aCarsInSafeHouse[20]
 
 private:
-    static inline auto ms_pPlayerArrestedOrDied = (void(__cdecl*)())IVSDKEx::PatternScanner::Get("CGarages", "PlayerArrestedOrDied");
+    static inline auto ms_pPlayerArrestedOrDied = (void(__cdecl*)())IVSDKEx::MemoryScanner::Get("CGarages", "PlayerArrestedOrDied");
     /*
-    static inline auto ms_pCloseHideOutGaragesBeforeSave = (void(__cdecl*)(bool))IVSDKEx::PatternScanner::Get("CGarages", "CloseHideOutGaragesBeforeSave");
-    static inline auto ms_pInitSession                   = (void(__cdecl*)())IVSDKEx::PatternScanner::Get("CGarages", "Init");
-    static inline auto ms_pLoad                          = (bool(__cdecl*)())IVSDKEx::PatternScanner::Get("CGarages", "Load");
-    static inline auto ms_pSave                          = (bool(__cdecl*)())IVSDKEx::PatternScanner::Get("CGarages", "Save");
-    static inline auto ms_pShutdown                      = (void(__cdecl*)())IVSDKEx::PatternScanner::Get("CGarages", "Shutdown");
-    static inline auto ms_pUpdate                        = (void(__cdecl*)())IVSDKEx::PatternScanner::Get("CGarages", "Update");
+    static inline auto ms_pCloseHideOutGaragesBeforeSave = (void(__cdecl*)(bool))IVSDKEx::MemoryScanner::Get("CGarages", "CloseHideOutGaragesBeforeSave");
+    static inline auto ms_pInitSession                   = (void(__cdecl*)())IVSDKEx::MemoryScanner::Get("CGarages", "Init");
+    static inline auto ms_pLoad                          = (bool(__cdecl*)())IVSDKEx::MemoryScanner::Get("CGarages", "Load");
+    static inline auto ms_pSave                          = (bool(__cdecl*)())IVSDKEx::MemoryScanner::Get("CGarages", "Save");
+    static inline auto ms_pShutdown                      = (void(__cdecl*)())IVSDKEx::MemoryScanner::Get("CGarages", "Shutdown");
+    static inline auto ms_pUpdate                        = (void(__cdecl*)())IVSDKEx::MemoryScanner::Get("CGarages", "Update");
     */
 };

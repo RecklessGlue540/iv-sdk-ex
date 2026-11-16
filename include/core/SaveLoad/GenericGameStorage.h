@@ -40,13 +40,13 @@ public:
 
 public:
     // Name of the currently loaded save file.
-    static inline char* ms_NameOfFileOnDisc = (char*)IVSDKEx::PatternScanner::Get("CGenericGameStorage", "ms_NameOfFileOnDisc");
+    static inline char* ms_NameOfFileOnDisc = (char*)IVSDKEx::MemoryScanner::Get("CGenericGameStorage", "ms_NameOfFileOnDisc");
     // Name of the last mission passed.
-    static inline auto ms_NameToDisplay = (wchar_t*)IVSDKEx::PatternScanner::Get("CGenericGameStorage", "ms_NameToDisplay");
+    static inline auto ms_NameToDisplay = (wchar_t*)IVSDKEx::MemoryScanner::Get("CGenericGameStorage", "ms_NameToDisplay");
 
 private:
-    static inline auto ms_pBeginGameSave            = (s32(__cdecl*)(s32))IVSDKEx::PatternScanner::Get("CGenericGameStorage", "BeginGameSave");
-    static inline auto ms_pBeginGameLoad            = (s32(__cdecl*)(s32))IVSDKEx::PatternScanner::Get("CGenericGameStorage", "BeginGameLoad");
-    static inline auto ms_pSaveDataToWorkBuffer     = (bool(__cdecl*)(void*, s32))IVSDKEx::PatternScanner::Get("CGenericGameStorage", "SaveDataToWorkBuffer");
-    static inline auto ms_pLoadDataFromWorkBuffer   = (bool(__cdecl*)(void*, s32))IVSDKEx::PatternScanner::Get("CGenericGameStorage", "LoadDataFromWorkBuffer");
+    static inline auto ms_pBeginGameSave            = (s32(__cdecl*)(s32))IVSDKEx::MemoryScanner::Get("CGenericGameStorage", "BeginGameSave");
+    static inline auto ms_pBeginGameLoad            = (s32(__cdecl*)(s32))IVSDKEx::MemoryScanner::Get("CGenericGameStorage", "BeginGameLoad");
+    static inline auto ms_pSaveDataToWorkBuffer     = (bool(__cdecl*)(void*, s32))IVSDKEx::MemoryScanner::Get("CGenericGameStorage", "SaveDataToWorkBuffer");
+    static inline auto ms_pLoadDataFromWorkBuffer   = (bool(__cdecl*)(void*, s32))IVSDKEx::MemoryScanner::Get("CGenericGameStorage", "LoadDataFromWorkBuffer");
 };

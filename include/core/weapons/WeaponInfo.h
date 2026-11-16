@@ -118,10 +118,10 @@ public:
     u8 gap_104[0xC];
 
 private:
-    static inline auto ms_pGetWeaponInfo          = (CWeaponInfo*(__cdecl*)(u32))IVSDKEx::PatternScanner::Get("CWeaponInfo", "GetWeaponInfo");
-    static inline auto ms_pLoadWeaponData         = (void(__cdecl*)(const char*))IVSDKEx::PatternScanner::Get("CWeaponInfo", "LoadWeaponData");
-    static inline auto ms_pFindWeaponType         = (eWeaponType(__cdecl*)(u32, eWeaponType))IVSDKEx::PatternScanner::Get("CWeaponInfo", "FindWeaponType");
+    static inline auto ms_pGetWeaponInfo          = (CWeaponInfo*(__cdecl*)(u32))IVSDKEx::MemoryScanner::Get("CWeaponInfo", "GetWeaponInfo");
+    static inline auto ms_pLoadWeaponData         = (void(__cdecl*)(const char*))IVSDKEx::MemoryScanner::Get("CWeaponInfo", "LoadWeaponData");
+    static inline auto ms_pFindWeaponType         = (eWeaponType(__cdecl*)(u32, eWeaponType))IVSDKEx::MemoryScanner::Get("CWeaponInfo", "FindWeaponType");
 };
 VALIDATE_SIZE(CWeaponInfo, 0x110);
 
-inline CWeaponInfo* aWeaponInfo = *(CWeaponInfo**)IVSDKEx::PatternScanner::Get("CWeaponInfo", "aWeaponInfo", 2); // aWeaponInfo[60]
+inline CWeaponInfo* aWeaponInfo = *(CWeaponInfo**)IVSDKEx::MemoryScanner::Get("CWeaponInfo", "aWeaponInfo", 2); // aWeaponInfo[60]

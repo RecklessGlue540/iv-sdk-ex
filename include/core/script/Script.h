@@ -47,13 +47,13 @@ public:
     }
     */
 public:
-    static inline auto BuildingSwapArray = *(building_swap_struct**)IVSDKEx::PatternScanner::Get("CTheScripts", "BuildingSwapArray", 3); // BuildingSwapArray[25]
+    static inline auto BuildingSwapArray = *(building_swap_struct**)IVSDKEx::MemoryScanner::Get("CTheScripts", "BuildingSwapArray", 3); // BuildingSwapArray[25]
 
 private:
-    static inline auto ms_pIsPlayerOnAMission     = (bool(__cdecl*)())injector::GetBranchDestination(IVSDKEx::PatternScanner::Get("CTheScripts", "IsPlayerOnAMission")).get();
-    static inline auto ms_pGivePedScriptedTask    = (void(__cdecl*)(u32, CTask*, u32))IVSDKEx::PatternScanner::Get("CTheScripts", "GivePedScriptedTask");
-    static inline auto ms_pAddToBuildingSwapArray = (void(__cdecl*)(CBuilding*, u32, u32))IVSDKEx::PatternScanner::Get("CTheScripts", "AddToBuildingSwapArray");
-    static inline auto ms_pUndoBuildingSwaps      = (void(__cdecl*)())IVSDKEx::PatternScanner::Get("CTheScripts", "UndoBuildingSwaps");
-    //static inline auto ms_pSave                   = (void(__cdecl*)())IVSDKEx::PatternScanner::Get("CTheScripts", "Save");
-    //static inline auto ms_pLoad                   = (void(__cdecl*)())IVSDKEx::PatternScanner::Get("CTheScripts", "Load");
+    static inline auto ms_pIsPlayerOnAMission     = (bool(__cdecl*)())injector::GetBranchDestination(IVSDKEx::MemoryScanner::Get("CTheScripts", "IsPlayerOnAMission")).get();
+    static inline auto ms_pGivePedScriptedTask    = (void(__cdecl*)(u32, CTask*, u32))IVSDKEx::MemoryScanner::Get("CTheScripts", "GivePedScriptedTask");
+    static inline auto ms_pAddToBuildingSwapArray = (void(__cdecl*)(CBuilding*, u32, u32))IVSDKEx::MemoryScanner::Get("CTheScripts", "AddToBuildingSwapArray");
+    static inline auto ms_pUndoBuildingSwaps      = (void(__cdecl*)())IVSDKEx::MemoryScanner::Get("CTheScripts", "UndoBuildingSwaps");
+    //static inline auto ms_pSave                   = (void(__cdecl*)())IVSDKEx::MemoryScanner::Get("CTheScripts", "Save");
+    //static inline auto ms_pLoad                   = (void(__cdecl*)())IVSDKEx::MemoryScanner::Get("CTheScripts", "Load");
 };

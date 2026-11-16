@@ -45,9 +45,9 @@ public:
     }
     */
 public:
-    static inline auto& ms_aAnimAssociations = **(rage::atArray<sAnimAssociation>**)IVSDKEx::PatternScanner::Get("CAnimAssociations", "ms_aAnimAssociations", 2);
+    static inline auto& ms_aAnimAssociations = **(rage::atArray<sAnimAssociation>**)IVSDKEx::MemoryScanner::Get("CAnimAssociations", "ms_aAnimAssociations", 2);
 
 private:
-    //static inline auto ms_pInitMap = (void(__cdecl*)())IVSDKEx::PatternScanner::Get("CAnimAssociations", "InitMap");
-    static inline auto ms_pAddAnimAssoc = (void(__stdcall*)(u32, const char*, const char*, u32, const char**, AnimDescriptor*, u32, u32, u32, bool))IVSDKEx::PatternScanner::Get("CAnimAssociations", "AddAnimAssoc");
+    //static inline auto ms_pInitMap = (void(__cdecl*)())IVSDKEx::MemoryScanner::Get("CAnimAssociations", "InitMap");
+    static inline auto ms_pAddAnimAssoc = (void(__stdcall*)(u32, const char*, const char*, u32, const char**, AnimDescriptor*, u32, u32, u32, bool))IVSDKEx::MemoryScanner::Get("CAnimAssociations", "AddAnimAssoc");
 };

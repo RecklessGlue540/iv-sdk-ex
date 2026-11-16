@@ -24,5 +24,5 @@ public:
     }
 
 private:
-    static inline auto ms_pAddProjectile = (bool(__cdecl*)(CEntity*, u32, rage::Matrix44*, const rage::Vector3&, const rage::Vector3&, const CEntity*, bool, CObject*))IVSDKEx::PatternScanner::Get("CProjectileInfo", "AddProjectile");
+    static inline auto ms_pAddProjectile = (bool(__cdecl*)(CEntity*, u32, rage::Matrix44*, const rage::Vector3&, const rage::Vector3&, const CEntity*, bool, CObject*))IVSDKEx::MemoryScanner::Get("CProjectileInfo", "AddProjectile");
 };

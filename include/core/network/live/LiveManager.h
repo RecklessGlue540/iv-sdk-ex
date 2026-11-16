@@ -20,6 +20,6 @@ public:
     }
 
 private:
-    static inline auto ms_pAwardAchievement         = (void(*)(eAchievementId))IVSDKEx::PatternScanner::Get("CLiveManager", "AwardAchievement");
-    static inline auto ms_pHasAchievementBeenPassed = (bool(*)(eAchievementId))IVSDKEx::PatternScanner::Get("CLiveManager", "HasAchievementBeenPassed");
+    static inline auto ms_pAwardAchievement         = (void(*)(eAchievementId))IVSDKEx::MemoryScanner::Get("CLiveManager", "AwardAchievement");
+    static inline auto ms_pHasAchievementBeenPassed = (bool(*)(eAchievementId))IVSDKEx::MemoryScanner::Get("CLiveManager", "HasAchievementBeenPassed");
 };

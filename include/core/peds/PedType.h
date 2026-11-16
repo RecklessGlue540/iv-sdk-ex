@@ -86,6 +86,6 @@ public:
     }
 
 private:
-    //static inline auto ms_pIsPedTypePlayer = (bool(__cdecl*)(const char*))IVSDKEx::PatternScanner::Get("CPedType", "IsPedTypePlayer");
-    //static inline auto ms_pFindPedType = (s32(__cdecl*)(const char*))IVSDKEx::PatternScanner::Get("CPedType", "FindPedType");
+    //static inline auto ms_pIsPedTypePlayer = (bool(__cdecl*)(const char*))IVSDKEx::MemoryScanner::Get("CPedType", "IsPedTypePlayer");
+    //static inline auto ms_pFindPedType = (s32(__cdecl*)(const char*))IVSDKEx::MemoryScanner::Get("CPedType", "FindPedType");
 };

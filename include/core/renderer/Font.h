@@ -22,7 +22,7 @@ public:
     }
     */
 private:
-    //static inline auto ms_pInit = (void(__cdecl*)())IVSDKEx::PatternScanner::Get("CFont", "Init");
-    static inline auto ms_pSetScale   = (void(__cdecl*)(float, float))IVSDKEx::PatternScanner::Get("CFont", "SetScale");
-    static inline auto ms_pSetColor   = (void(__cdecl*)(u8, u8, u8, u8))IVSDKEx::PatternScanner::Get("CFont", "SetColor");
+    //static inline auto ms_pInit = (void(__cdecl*)())IVSDKEx::MemoryScanner::Get("CFont", "Init");
+    static inline auto ms_pSetScale   = (void(__cdecl*)(float, float))IVSDKEx::MemoryScanner::Get("CFont", "SetScale");
+    static inline auto ms_pSetColor   = (void(__cdecl*)(u8, u8, u8, u8))IVSDKEx::MemoryScanner::Get("CFont", "SetColor");
 };

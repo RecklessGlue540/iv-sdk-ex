@@ -25,7 +25,7 @@ public:
     rage::grcTexturePC* m_Texture = nullptr;
 
 private:
-    static inline auto ms_pSetTexture = (void(__thiscall*)(CSprite2d*, const char*))IVSDKEx::PatternScanner::Get("CSprite2d", "SetTexture");
-    static inline auto ms_pDelete     = (void(__thiscall*)(CSprite2d*))IVSDKEx::PatternScanner::Get("CSprite2d", "Delete");
+    static inline auto ms_pSetTexture = (void(__thiscall*)(CSprite2d*, const char*))IVSDKEx::MemoryScanner::Get("CSprite2d", "SetTexture");
+    static inline auto ms_pDelete     = (void(__thiscall*)(CSprite2d*))IVSDKEx::MemoryScanner::Get("CSprite2d", "Delete");
 };
 VALIDATE_SIZE(CSprite2d, 0x4);

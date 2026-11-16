@@ -100,10 +100,10 @@ public:
     }
 
 public:
-    static inline Txd*& sm_Current = **(Txd***)IVSDKEx::PatternScanner::Get("CTxdStore", "sm_Current", 1);
-    static inline Txd*& ms_pStoredTxd = **(Txd***)IVSDKEx::PatternScanner::Get("CTxdStore", "ms_pStoredTxd", 1);
-    static inline CPool<TxdDef>*& ms_pPool = **(CPool<TxdDef>***)IVSDKEx::PatternScanner::Get("CTxdStore", "ms_pPool", 2);
-    static inline u32& ms_streamingId = **(u32**)IVSDKEx::PatternScanner::Get("CTxdStore", "ms_streamingId", 2);
+    static inline Txd*& sm_Current = **(Txd***)IVSDKEx::MemoryScanner::Get("CTxdStore", "sm_Current", 1);
+    static inline Txd*& ms_pStoredTxd = **(Txd***)IVSDKEx::MemoryScanner::Get("CTxdStore", "ms_pStoredTxd", 1);
+    static inline CPool<TxdDef>*& ms_pPool = **(CPool<TxdDef>***)IVSDKEx::MemoryScanner::Get("CTxdStore", "ms_pPool", 2);
+    static inline u32& ms_streamingId = **(u32**)IVSDKEx::MemoryScanner::Get("CTxdStore", "ms_streamingId", 2);
 
     // sm_Current is actually a member of rage::pgDictionary but having it there would overcomplicate things.
 
@@ -115,5 +115,5 @@ private:
     }
 
 private:
-    static inline auto ms_pLoad = (bool(__cdecl*)(u32, const char*))injector::GetBranchDestination(IVSDKEx::PatternScanner::Get("CTxdStore", "Load")).get();
+    static inline auto ms_pLoad = (bool(__cdecl*)(u32, const char*))injector::GetBranchDestination(IVSDKEx::MemoryScanner::Get("CTxdStore", "Load")).get();
 };

@@ -76,7 +76,7 @@ public:
     fiStreamingDevice m_Device;
 
 private:
-    static inline auto ms_pRequestObject = (bool(__thiscall*)(CStreamingInfoManager*, u32, s16))IVSDKEx::PatternScanner::Get("CStreamingInfoManager", "RequestObject");
-    static inline auto ms_pRemoveObject  = (bool(__thiscall*)(CStreamingInfoManager*, u32))IVSDKEx::PatternScanner::Get("CStreamingInfoManager", "RemoveObject");
+    static inline auto ms_pRequestObject = (bool(__thiscall*)(CStreamingInfoManager*, u32, s16))IVSDKEx::MemoryScanner::Get("CStreamingInfoManager", "RequestObject");
+    static inline auto ms_pRemoveObject  = (bool(__thiscall*)(CStreamingInfoManager*, u32))IVSDKEx::MemoryScanner::Get("CStreamingInfoManager", "RemoveObject");
 };
 VALIDATE_SIZE(CStreamingInfoManager, 0x58);

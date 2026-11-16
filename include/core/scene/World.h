@@ -58,17 +58,17 @@ public:
     }
 
 public:
-    static inline CPlayerInfo** Players = *(CPlayerInfo***)IVSDKEx::PatternScanner::Get("CWorld", "Players", 3); // Players[32]
-    static inline s32& MainPlayer = **(s32**)IVSDKEx::PatternScanner::Get("CWorld", "MainPlayer", 2);
+    static inline CPlayerInfo** Players = *(CPlayerInfo***)IVSDKEx::MemoryScanner::Get("CWorld", "Players", 3); // Players[32]
+    static inline s32& MainPlayer = **(s32**)IVSDKEx::MemoryScanner::Get("CWorld", "MainPlayer", 2);
 
 private:
-    static inline auto ms_pAdd                     = (void(__cdecl*)(CEntity*, bool))IVSDKEx::PatternScanner::Get("CWorld", "Add");
-    static inline auto ms_pRemove                  = (void(__cdecl*)(CEntity*, bool))IVSDKEx::PatternScanner::Get("CWorld", "Remove");
-    static inline auto ms_pRemoveFallenPeds        = (void(__cdecl*)())injector::GetBranchDestination(IVSDKEx::PatternScanner::Get("CWorld", "RemoveFallenPeds")).get();
-    static inline auto ms_pRemoveFallenCars        = (void(__cdecl*)())IVSDKEx::PatternScanner::Get("CWorld", "RemoveFallenCars");
-    static inline auto ms_pRemoveFallenObjects     = (void(__cdecl*)())IVSDKEx::PatternScanner::Get("CWorld", "RemoveFallenObjects");
-    static inline auto ms_pFindPlayerCentreOfWorld = (rage::Vector3&(__cdecl*)(rage::Vector3&))IVSDKEx::PatternScanner::Get("CWorld", "FindPlayerCentreOfWorld");
-    static inline auto ms_pGetPlayerInfo           = (CPlayerInfo * (__cdecl*)(u32))IVSDKEx::PatternScanner::Get("CWorld", "GetPlayerInfo");
-    static inline auto ms_pFindPlayerPed           = (CPed* (__cdecl*)())(IVSDKEx::PatternScanner::Get("CWorld", "FindPlayerPed"));
-    static inline auto ms_pFindPlayerVehicle       = (CVehicle* (__cdecl*)())(IVSDKEx::PatternScanner::Get("CWorld", "FindPlayerVehicle"));
+    static inline auto ms_pAdd                     = (void(__cdecl*)(CEntity*, bool))IVSDKEx::MemoryScanner::Get("CWorld", "Add");
+    static inline auto ms_pRemove                  = (void(__cdecl*)(CEntity*, bool))IVSDKEx::MemoryScanner::Get("CWorld", "Remove");
+    static inline auto ms_pRemoveFallenPeds        = (void(__cdecl*)())injector::GetBranchDestination(IVSDKEx::MemoryScanner::Get("CWorld", "RemoveFallenPeds")).get();
+    static inline auto ms_pRemoveFallenCars        = (void(__cdecl*)())IVSDKEx::MemoryScanner::Get("CWorld", "RemoveFallenCars");
+    static inline auto ms_pRemoveFallenObjects     = (void(__cdecl*)())IVSDKEx::MemoryScanner::Get("CWorld", "RemoveFallenObjects");
+    static inline auto ms_pFindPlayerCentreOfWorld = (rage::Vector3&(__cdecl*)(rage::Vector3&))IVSDKEx::MemoryScanner::Get("CWorld", "FindPlayerCentreOfWorld");
+    static inline auto ms_pGetPlayerInfo           = (CPlayerInfo * (__cdecl*)(u32))IVSDKEx::MemoryScanner::Get("CWorld", "GetPlayerInfo");
+    static inline auto ms_pFindPlayerPed           = (CPed* (__cdecl*)())(IVSDKEx::MemoryScanner::Get("CWorld", "FindPlayerPed"));
+    static inline auto ms_pFindPlayerVehicle       = (CVehicle* (__cdecl*)())(IVSDKEx::MemoryScanner::Get("CWorld", "FindPlayerVehicle"));
 };

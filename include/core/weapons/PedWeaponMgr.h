@@ -121,6 +121,6 @@ private:
 
 private:
     static inline u32 ms_VersionOffset = IVSDKEx::GetGameVersion() > 1080 ? -0x10 : 0;
-    static inline auto ms_pGiveWeapon = (void(__thiscall*)(CPedWeaponMgr*, int, u32, bool, bool, bool))IVSDKEx::PatternScanner::Get("CPedWeaponMgr", "GiveWeapon");
+    static inline auto ms_pGiveWeapon = (void(__thiscall*)(CPedWeaponMgr*, int, u32, bool, bool, bool))IVSDKEx::MemoryScanner::Get("CPedWeaponMgr", "GiveWeapon");
 };
 VALIDATE_SIZE(CPedWeaponMgr, 0x120); // 0x110 ACE

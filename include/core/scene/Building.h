@@ -12,9 +12,9 @@ public:
     }
 
 public:
-    static inline auto& _ms_pPool = **(CPool<CBuilding>***)IVSDKEx::PatternScanner::Get("CBuilding", "_ms_pPool", 2);
+    static inline auto& _ms_pPool = **(CPool<CBuilding>***)IVSDKEx::MemoryScanner::Get("CBuilding", "_ms_pPool", 2);
 
 private:
-    static inline auto ms_pReplaceWithNewModel = (void(__thiscall*)(CBuilding*, u16))IVSDKEx::PatternScanner::Get("CBuilding", "ReplaceWithNewModel");
+    static inline auto ms_pReplaceWithNewModel = (void(__thiscall*)(CBuilding*, u16))IVSDKEx::MemoryScanner::Get("CBuilding", "ReplaceWithNewModel");
 };
 VALIDATE_SIZE(CBuilding, 0x70);

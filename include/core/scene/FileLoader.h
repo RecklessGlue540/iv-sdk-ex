@@ -43,10 +43,10 @@ public:
     }
 
 private:
-    static inline auto ms_pLoadLevel         = (void(__cdecl*)(const char*, int))IVSDKEx::PatternScanner::Get("CFileLoader", "LoadLevel");
-    static inline auto ms_pLoadObjectTypes   = (void(__cdecl*)(const char*))IVSDKEx::PatternScanner::Get("CFileLoader", "LoadObjectTypes");
-    static inline auto ms_pLoadWater         = (void(__cdecl*)(const char*))IVSDKEx::PatternScanner::Get("CFileLoader", "LoadWater");
-    static inline auto ms_pLoadObject        = (void(__cdecl*)(const char*))IVSDKEx::PatternScanner::Get("CFileLoader", "LoadObject");
-    static inline auto ms_pLoadPedObject     = (void(__cdecl*)(const char*))IVSDKEx::PatternScanner::Get("CFileLoader", "LoadPedObject");
-    static inline auto ms_pLoadVehicleObject = (void(__cdecl*)(const char*))IVSDKEx::PatternScanner::Get("CFileLoader", "LoadVehicleObject");
+    static inline auto ms_pLoadLevel         = (void(__cdecl*)(const char*, int))IVSDKEx::MemoryScanner::Get("CFileLoader", "LoadLevel");
+    static inline auto ms_pLoadObjectTypes   = (void(__cdecl*)(const char*))IVSDKEx::MemoryScanner::Get("CFileLoader", "LoadObjectTypes");
+    static inline auto ms_pLoadWater         = (void(__cdecl*)(const char*))IVSDKEx::MemoryScanner::Get("CFileLoader", "LoadWater");
+    static inline auto ms_pLoadObject        = (void(__cdecl*)(const char*))IVSDKEx::MemoryScanner::Get("CFileLoader", "LoadObject");
+    static inline auto ms_pLoadPedObject     = (void(__cdecl*)(const char*))IVSDKEx::MemoryScanner::Get("CFileLoader", "LoadPedObject");
+    static inline auto ms_pLoadVehicleObject = (void(__cdecl*)(const char*))IVSDKEx::MemoryScanner::Get("CFileLoader", "LoadVehicleObject");
 };

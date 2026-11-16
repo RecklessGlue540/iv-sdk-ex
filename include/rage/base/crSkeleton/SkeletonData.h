@@ -41,7 +41,7 @@ namespace rage
         crJointDataFile m_JointData;
 
     private:
-        static inline auto ms_pFindBoneData = (crBoneData* (__thiscall*)(crSkeletonData*, const char*))IVSDKEx::PatternScanner::Get("crSkeletonData", "FindBoneData");
+        static inline auto ms_pFindBoneData = (crBoneData* (__thiscall*)(crSkeletonData*, const char*))IVSDKEx::MemoryScanner::Get("crSkeletonData", "FindBoneData");
     };
     VALIDATE_SIZE(crSkeletonData, 0x40);
     VALIDATE_OFFSET(crSkeletonData, m_BoneWorldOrientInverted, 0xC);

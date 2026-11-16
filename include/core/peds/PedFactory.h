@@ -17,5 +17,5 @@ public:
     }
 
 public:
-    static inline CPedFactoryNY*& ms_pInstance = **(CPedFactoryNY***)IVSDKEx::PatternScanner::Get("CPedFactory", "ms_pInstance", 2);
+    static inline CPedFactoryNY*& ms_pInstance = **(CPedFactoryNY***)IVSDKEx::MemoryScanner::Get("CPedFactory", "ms_pInstance", 2);
 };

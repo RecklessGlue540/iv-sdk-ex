@@ -39,7 +39,7 @@ public:
     u32 m_InstructionId : 7;
 
 private:
-    static inline auto ms_pNew = (CBaseDC*(__cdecl*)(u32, u32))IVSDKEx::PatternScanner::Get("CBaseDC", "New");
+    static inline auto ms_pNew = (CBaseDC*(__cdecl*)(u32, u32))IVSDKEx::MemoryScanner::Get("CBaseDC", "New");
 };
 VALIDATE_SIZE(CBaseDC, 0x8);
 
@@ -61,7 +61,7 @@ public:
     }
 
 private:
-    static inline auto ms_pCtor = (void(__thiscall*)(CDrawSpriteUVDC*, rage::Vector2*, rage::Vector2*, rage::Vector2*, rage::Vector2*, rage::Vector2*, rage::Vector2*, rage::Vector2*, rage::Vector2*, rage::Color32, rage::grcTexture*))IVSDKEx::PatternScanner::Get("CDrawSpriteUVDC", "ctor");
+    static inline auto ms_pCtor = (void(__thiscall*)(CDrawSpriteUVDC*, rage::Vector2*, rage::Vector2*, rage::Vector2*, rage::Vector2*, rage::Vector2*, rage::Vector2*, rage::Vector2*, rage::Vector2*, rage::Color32, rage::grcTexture*))IVSDKEx::MemoryScanner::Get("CDrawSpriteUVDC", "ctor");
 };
 VALIDATE_SIZE(CDrawSpriteUVDC, 0x50);
 
@@ -78,7 +78,7 @@ public:
     }
 
 private:
-    static inline auto ms_pCtor = (void(__thiscall*)(CDrawCurvedWindowDC*, rage::Vector2*, float, float, rage::Color32))IVSDKEx::PatternScanner::Get("CDrawCurvedWindowDC", "ctor");
+    static inline auto ms_pCtor = (void(__thiscall*)(CDrawCurvedWindowDC*, rage::Vector2*, float, float, rage::Color32))IVSDKEx::MemoryScanner::Get("CDrawCurvedWindowDC", "ctor");
 };
 VALIDATE_SIZE(CDrawCurvedWindowDC, 0x1C);
 
@@ -106,7 +106,7 @@ public:
     }
 
 private:
-    static inline auto ms_pCtor = (void(__thiscall*)(CDrawRadioHudTextDC*, Rect*, rage::grcTexture*, rage::Color32))IVSDKEx::PatternScanner::Get("CDrawRadioHudTextDC", "ctor");
+    static inline auto ms_pCtor = (void(__thiscall*)(CDrawRadioHudTextDC*, Rect*, rage::grcTexture*, rage::Color32))IVSDKEx::MemoryScanner::Get("CDrawRadioHudTextDC", "ctor");
 };
 VALIDATE_SIZE(CDrawRadioHudTextDC, 0x30);
 VALIDATE_OFFSET(CDrawRadioHudTextDC, m_Verts, 0x8);
@@ -126,7 +126,7 @@ public:
     }
 
 private:
-    static inline auto ms_pCtor = (void(__thiscall*)(CDrawRectDC*, CRect*, rage::Color32))IVSDKEx::PatternScanner::Get("CDrawRectDC", "ctor");
+    static inline auto ms_pCtor = (void(__thiscall*)(CDrawRectDC*, CRect*, rage::Color32))IVSDKEx::MemoryScanner::Get("CDrawRectDC", "ctor");
 };
 VALIDATE_SIZE(CDrawRectDC, 0x1C);
 
@@ -144,7 +144,7 @@ public:
     }
 
 private:
-    static inline auto ms_pCtor = (void(__thiscall*)(CDrawSpriteDC*, rage::Vector2*, rage::Vector2*, rage::Vector2*, rage::Vector2*, rage::Color32, rage::grcTexture*))IVSDKEx::PatternScanner::Get("CDrawSpriteDC", "ctor");
+    static inline auto ms_pCtor = (void(__thiscall*)(CDrawSpriteDC*, rage::Vector2*, rage::Vector2*, rage::Vector2*, rage::Vector2*, rage::Color32, rage::grcTexture*))IVSDKEx::MemoryScanner::Get("CDrawSpriteDC", "ctor");
 };
 VALIDATE_SIZE(CDrawSpriteDC, 0x30);
 VALIDATE_OFFSET(CDrawSpriteDC, m_Verts, 0x8);

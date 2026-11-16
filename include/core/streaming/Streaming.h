@@ -64,10 +64,10 @@ public:
     }
 
 public:
-    static inline u32& m_PedModelBudget = **(u32**)IVSDKEx::PatternScanner::Get("CStreaming", "m_PedModelBudget");
-    static inline u32& m_VehicleModelBudget = **(u32**)IVSDKEx::PatternScanner::Get("CStreaming", "m_VehicleModelBudget");
-    static inline u8& ms_DisableStreaming = **(u8**)IVSDKEx::PatternScanner::Get("CStreaming", "ms_DisableStreaming", 2);
+    static inline u32& m_PedModelBudget = **(u32**)IVSDKEx::MemoryScanner::Get("CStreaming", "m_PedModelBudget");
+    static inline u32& m_VehicleModelBudget = **(u32**)IVSDKEx::MemoryScanner::Get("CStreaming", "m_VehicleModelBudget");
+    static inline u8& ms_DisableStreaming = **(u8**)IVSDKEx::MemoryScanner::Get("CStreaming", "ms_DisableStreaming", 2);
 
 private:
-    static inline auto ms_pLoadAllRequestedObjects = (void(__cdecl*)(bool))IVSDKEx::PatternScanner::Get("CStreaming", "LoadAllRequestedObjects");
+    static inline auto ms_pLoadAllRequestedObjects = (void(__cdecl*)(bool))IVSDKEx::MemoryScanner::Get("CStreaming", "LoadAllRequestedObjects");
 };

@@ -341,7 +341,7 @@ public:
     u8 m_TertiaryColor2;
     u8 m_QuaternaryColor2;
 
-    static inline auto& _ms_pPool = **(CPool<CVehicle>***)IVSDKEx::PatternScanner::Get("CVehicle", "_ms_pPool", 2);
+    static inline auto& _ms_pPool = **(CPool<CVehicle>***)IVSDKEx::MemoryScanner::Get("CVehicle", "_ms_pPool", 2);
 
 private:
     /*
@@ -708,15 +708,15 @@ private:
     */
 private:
     static inline u32 ms_VersionOffset = IVSDKEx::GetGameVersion() > 1080 ? -0x50 : 0;
-    //static inline auto ms_pProcessDirtLevel       = (void(__thiscall*)(CVehicle*))(IVSDKEx::PatternScanner::Get("CVehicle", "ProcessDirtLevel"));
-    static inline auto ms_pGetVehicleLightsStatus = (u8(__thiscall*)(CVehicle*))(IVSDKEx::PatternScanner::Get("CVehicle", "GetVehicleLightsStatus"));
-    //static inline auto ms_pProcessRespot          = (void(__thiscall*)(CVehicle*, float))(IVSDKEx::PatternScanner::Get("CVehicle", "ProcessRespotCounter"));
-    //static inline auto ms_pProcessAirControl      = (void(__thiscall*)(CVehicle*, void*))(IVSDKEx::PatternScanner::Get("CVehicle", "ProcessPlayerStabilityControls"));
-    static inline auto ms_pGetNumContactWheels    = (u32(__thiscall*)(const CVehicle*))(IVSDKEx::PatternScanner::Get("CVehicle", "GetNumContactWheels"));
-    static inline auto ms_pHeightAboveCeiling     = (float(__stdcall*)(float, s32))(IVSDKEx::PatternScanner::Get("CVehicle", "HeightAboveCeiling"));
-    static inline auto ms_pUsesSiren              = (bool(__cdecl*)(u32))(IVSDKEx::PatternScanner::Get("CVehicle", "IsLawEnforcementCarModelIndex"));
+    //static inline auto ms_pProcessDirtLevel       = (void(__thiscall*)(CVehicle*))(IVSDKEx::MemoryScanner::Get("CVehicle", "ProcessDirtLevel"));
+    static inline auto ms_pGetVehicleLightsStatus = (u8(__thiscall*)(CVehicle*))(IVSDKEx::MemoryScanner::Get("CVehicle", "GetVehicleLightsStatus"));
+    //static inline auto ms_pProcessRespot          = (void(__thiscall*)(CVehicle*, float))(IVSDKEx::MemoryScanner::Get("CVehicle", "ProcessRespotCounter"));
+    //static inline auto ms_pProcessAirControl      = (void(__thiscall*)(CVehicle*, void*))(IVSDKEx::MemoryScanner::Get("CVehicle", "ProcessPlayerStabilityControls"));
+    static inline auto ms_pGetNumContactWheels    = (u32(__thiscall*)(const CVehicle*))(IVSDKEx::MemoryScanner::Get("CVehicle", "GetNumContactWheels"));
+    static inline auto ms_pHeightAboveCeiling     = (float(__stdcall*)(float, s32))(IVSDKEx::MemoryScanner::Get("CVehicle", "HeightAboveCeiling"));
+    static inline auto ms_pUsesSiren              = (bool(__cdecl*)(u32))(IVSDKEx::MemoryScanner::Get("CVehicle", "IsLawEnforcementCarModelIndex"));
 };
 VALIDATE_SIZE(CVehicle, 0x20D0);
 
-inline float& g_highLodDistanceVehicleSetting = **(float**)IVSDKEx::PatternScanner::Get("CVehicle", "g_highLodDistanceVehicleSetting", 4);
-inline float& g_lowLodDistanceVehicleSetting = **(float**)IVSDKEx::PatternScanner::Get("CVehicle", "g_lowLodDistanceVehicleSetting", 2);
+inline float& g_highLodDistanceVehicleSetting = **(float**)IVSDKEx::MemoryScanner::Get("CVehicle", "g_highLodDistanceVehicleSetting", 4);
+inline float& g_lowLodDistanceVehicleSetting = **(float**)IVSDKEx::MemoryScanner::Get("CVehicle", "g_lowLodDistanceVehicleSetting", 2);

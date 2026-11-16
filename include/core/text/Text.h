@@ -11,7 +11,7 @@ public:
     }
 
 private:
-    static inline auto ms_pGet = (const wchar_t* (__thiscall*)(CText*, const char*))IVSDKEx::PatternScanner::Get("CText", "Get");
+    static inline auto ms_pGet = (const wchar_t* (__thiscall*)(CText*, const char*))IVSDKEx::MemoryScanner::Get("CText", "Get");
 };
 
-inline auto& TheText = **(CText**)IVSDKEx::PatternScanner::Get("CText", "TheText");
+inline auto& TheText = **(CText**)IVSDKEx::MemoryScanner::Get("CText", "TheText");

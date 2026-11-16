@@ -15,7 +15,7 @@ public:
     };
 
 public:
-    static inline auto& _ms_pPool = **(CPool<CTask>***)IVSDKEx::PatternScanner::Get("CTask", "ms_pPool", 2);
+    static inline auto& _ms_pPool = **(CPool<CTask>***)IVSDKEx::MemoryScanner::Get("CTask", "ms_pPool", 2);
 };
 
 

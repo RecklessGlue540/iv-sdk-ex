@@ -19,7 +19,7 @@ public:
     CCam* m_OnFootCam;
 
 private:
-    static inline auto ms_pNewCam = (CCam*(__thiscall*)(CCameraManager*, CCamTypes::eCamType, u32*, CCam&))IVSDKEx::PatternScanner::Get("CCameraManager", "NewCam");
+    static inline auto ms_pNewCam = (CCam*(__thiscall*)(CCameraManager*, CCamTypes::eCamType, u32*, CCam&))IVSDKEx::MemoryScanner::Get("CCameraManager", "NewCam");
 };
 VALIDATE_SIZE(CCameraManager, 0x18);
 VALIDATE_OFFSET(CCameraManager, m_FinalCam, 0x4);

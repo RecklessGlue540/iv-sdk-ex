@@ -40,7 +40,7 @@ public:
     s32 field_C8;
     s32 field_CC;
 
-    static inline auto& _ms_pPool = **(CPool<CPedMoveBlendOnFoot>***)IVSDKEx::PatternScanner::Get("CPedMoveBlendOnFoot", "_ms_pPool", 2);
+    static inline auto& _ms_pPool = **(CPool<CPedMoveBlendOnFoot>***)IVSDKEx::MemoryScanner::Get("CPedMoveBlendOnFoot", "_ms_pPool", 2);
 };
 VALIDATE_SIZE(CPedMoveBlendOnFoot, 0xD0);
 VALIDATE_OFFSET(CPedMoveBlendOnFoot, m_MaxMoveBlendRatio, 0x78);

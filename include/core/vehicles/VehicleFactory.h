@@ -17,5 +17,5 @@ public:
     }
 
 public:
-    static inline CVehicleFactoryNY*& sm_pInstance = **(CVehicleFactoryNY***)IVSDKEx::PatternScanner::Get("CVehicleFactory", "sm_pInstance", 2);
+    static inline CVehicleFactoryNY*& sm_pInstance = **(CVehicleFactoryNY***)IVSDKEx::MemoryScanner::Get("CVehicleFactory", "sm_pInstance", 2);
 };

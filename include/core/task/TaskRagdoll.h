@@ -11,7 +11,7 @@ public:
     }
 
 private:
-    static inline auto ms_pCtor = (void(__thiscall*)(CTaskComplexNM*, u32, u32, CTaskSimple*, float))IVSDKEx::PatternScanner::Get("CTaskComplexNM", "ctor");
+    static inline auto ms_pCtor = (void(__thiscall*)(CTaskComplexNM*, u32, u32, CTaskSimple*, float))IVSDKEx::MemoryScanner::Get("CTaskComplexNM", "ctor");
 };
 
 
@@ -24,7 +24,7 @@ public:
     }
 
 private:
-    static inline auto ms_pCtor = (void(__thiscall*)(CTaskSimpleNMJumpRollFromRoadVehicle*, u32, u32))IVSDKEx::PatternScanner::Get("CTaskSimpleNMJumpRollFromRoadVehicle", "ctor");
+    static inline auto ms_pCtor = (void(__thiscall*)(CTaskSimpleNMJumpRollFromRoadVehicle*, u32, u32))IVSDKEx::MemoryScanner::Get("CTaskSimpleNMJumpRollFromRoadVehicle", "ctor");
 };
 
 
@@ -37,5 +37,5 @@ public:
     }
 
 private:
-    static inline auto ms_pCtor = (void(__thiscall*)(CTaskSimpleNMHighFall*, u32, u32, u32, u32))IVSDKEx::PatternScanner::Get("CTaskSimpleNMHighFall", "ctor");
+    static inline auto ms_pCtor = (void(__thiscall*)(CTaskSimpleNMHighFall*, u32, u32, u32, u32))IVSDKEx::MemoryScanner::Get("CTaskSimpleNMHighFall", "ctor");
 };

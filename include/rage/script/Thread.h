@@ -57,11 +57,11 @@ namespace rage
         }
 
     public:
-        static inline auto& sm_CurrentThread = **(u32**)IVSDKEx::PatternScanner::Get("scrThread", "sm_CurrentThread", 1);
+        static inline auto& sm_CurrentThread = **(u32**)IVSDKEx::MemoryScanner::Get("scrThread", "sm_CurrentThread", 1);
 
     private:
-        static inline auto ms_pRegisterCommandNoChecks = (u32(__stdcall*)(u32, CommandFunction))injector::GetBranchDestination(IVSDKEx::PatternScanner::Get("scrThread", "RegisterCommandNoChecks")).get();
-        static inline auto ms_pRegisterCommand         = (u32(__cdecl*)(u32, CommandFunction))IVSDKEx::PatternScanner::Get("scrThread", "RegisterCommand");
-        static inline auto ms_pLookupCommandFunction   = (CommandFunction(__stdcall*)(u32))injector::GetBranchDestination(IVSDKEx::PatternScanner::Get("scrThread", "LookupCommandFunction")).get();
+        static inline auto ms_pRegisterCommandNoChecks = (u32(__stdcall*)(u32, CommandFunction))injector::GetBranchDestination(IVSDKEx::MemoryScanner::Get("scrThread", "RegisterCommandNoChecks")).get();
+        static inline auto ms_pRegisterCommand         = (u32(__cdecl*)(u32, CommandFunction))IVSDKEx::MemoryScanner::Get("scrThread", "RegisterCommand");
+        static inline auto ms_pLookupCommandFunction   = (CommandFunction(__stdcall*)(u32))injector::GetBranchDestination(IVSDKEx::MemoryScanner::Get("scrThread", "LookupCommandFunction")).get();
     };
 }

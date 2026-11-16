@@ -28,7 +28,7 @@ namespace rage
         }
 
     public:
-        static inline auto& sm_Globals          = **(s32***)IVSDKEx::PatternScanner::Get("scrProgram", "sm_Globals", 2); // sm_Globals[65535]
-        static inline auto& sm_ProtectedGlobals = **(s32***)IVSDKEx::PatternScanner::Get("scrProgram", "sm_ProtectedGlobals", 2); // sm_ProtectedGlobals[4100];
+        static inline auto& sm_Globals          = **(s32***)IVSDKEx::MemoryScanner::Get("scrProgram", "sm_Globals", 2); // sm_Globals[65535]
+        static inline auto& sm_ProtectedGlobals = **(s32***)IVSDKEx::MemoryScanner::Get("scrProgram", "sm_ProtectedGlobals", 2); // sm_ProtectedGlobals[4100];
     };
 }

@@ -23,8 +23,8 @@ public:
     }
 
 private:
-    static inline auto ms_pGetLocalMtx     = (rage::Matrix34*(__thiscall*)(CDynamicEntity*, u32))IVSDKEx::PatternScanner::Get("CDynamicEntity", "GetLocalMtx");
-    static inline auto ms_pBlendAnimation  = (u32* (__thiscall*)(void*, u32, u32, u32, u32, float))IVSDKEx::PatternScanner::Get("CDynamicEntity", "BlendAnimation");
+    static inline auto ms_pGetLocalMtx     = (rage::Matrix34*(__thiscall*)(CDynamicEntity*, u32))IVSDKEx::MemoryScanner::Get("CDynamicEntity", "GetLocalMtx");
+    static inline auto ms_pBlendAnimation  = (u32* (__thiscall*)(void*, u32, u32, u32, u32, float))IVSDKEx::MemoryScanner::Get("CDynamicEntity", "BlendAnimation");
 };
 VALIDATE_SIZE(CDynamicEntity, 0x110);
 VALIDATE_OFFSET(CDynamicEntity, m_Anim, 0x78);

@@ -64,7 +64,7 @@ public:
     u8 gap_1FC[0x14];
 
 private:
-    static inline auto ms_pGetConstrainedCollider = (rage::phConstrainedCollider*(__thiscall*)(CPhysical*))IVSDKEx::PatternScanner::Get("CPhysical", "GetCollider");
+    static inline auto ms_pGetConstrainedCollider = (rage::phConstrainedCollider*(__thiscall*)(CPhysical*))IVSDKEx::MemoryScanner::Get("CPhysical", "GetCollider");
 };
 VALIDATE_SIZE(CPhysical, 0x210);
 VALIDATE_OFFSET(CPhysical, m_LastDamageEntity, 0x1E4);

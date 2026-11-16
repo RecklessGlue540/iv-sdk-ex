@@ -24,7 +24,7 @@ public:
     u32 m_Bones[102];
     u8 gap_198[0x74];
 
-    static inline auto& _ms_pPool = **(CPool<CVehicleStructure>***)IVSDKEx::PatternScanner::Get("CVehicleStructure", "_ms_pPool", 2);
+    static inline auto& _ms_pPool = **(CPool<CVehicleStructure>***)IVSDKEx::MemoryScanner::Get("CVehicleStructure", "_ms_pPool", 2);
 };
 VALIDATE_SIZE(CVehicleStructure, 0x20C);
 
@@ -154,13 +154,13 @@ public:
     u8 gap_3C7[8];
 
 public:
-    static inline CRGBA* ms_vehicleColourTable = *(CRGBA**)IVSDKEx::PatternScanner::Get("CVehicleModelInfo", "ms_vehicleColourTable", 3); // ms_vehicleColourTable[196]
+    static inline CRGBA* ms_vehicleColourTable = *(CRGBA**)IVSDKEx::MemoryScanner::Get("CVehicleModelInfo", "ms_vehicleColourTable", 3); // ms_vehicleColourTable[196]
 
 private:
-    static inline auto ms_pSetFragTypeMassAndInertia     = (void(__thiscall*)(CVehicleModelInfo*, CHandlingData*, rage::Vector3*))IVSDKEx::PatternScanner::Get("CVehicleModelInfo", "SetFragTypeMassAndInertia");
-    static inline auto ms_pGetMaximumNumberOfPassengers  = (int(__cdecl*)(int))IVSDKEx::PatternScanner::Get("CVehicleModelInfo", "GetMaximumNumberOfPassengers");
-    //static inline auto ms_pChooseVehicleColour           = (void(__thiscall*)(CVehicleModelInfo*, u8*, u8*, u8*, u8*, int))IVSDKEx::PatternScanner::Get("CVehicleModelInfo", "ChooseVehicleColour");
-    static inline auto ms_pSetFallbackAnimFile           = (void(__thiscall*)(CVehicleModelInfo*, const char*))IVSDKEx::PatternScanner::Get("CVehicleModelInfo", "SetFallbackAnimFile");
+    static inline auto ms_pSetFragTypeMassAndInertia     = (void(__thiscall*)(CVehicleModelInfo*, CHandlingData*, rage::Vector3*))IVSDKEx::MemoryScanner::Get("CVehicleModelInfo", "SetFragTypeMassAndInertia");
+    static inline auto ms_pGetMaximumNumberOfPassengers  = (int(__cdecl*)(int))IVSDKEx::MemoryScanner::Get("CVehicleModelInfo", "GetMaximumNumberOfPassengers");
+    //static inline auto ms_pChooseVehicleColour           = (void(__thiscall*)(CVehicleModelInfo*, u8*, u8*, u8*, u8*, int))IVSDKEx::MemoryScanner::Get("CVehicleModelInfo", "ChooseVehicleColour");
+    static inline auto ms_pSetFallbackAnimFile           = (void(__thiscall*)(CVehicleModelInfo*, const char*))IVSDKEx::MemoryScanner::Get("CVehicleModelInfo", "SetFallbackAnimFile");
 };
 VALIDATE_SIZE(CVehicleModelInfo, 0x3D0);
 VALIDATE_OFFSET(CVehicleModelInfo, m_HandlingId, 0x8C);

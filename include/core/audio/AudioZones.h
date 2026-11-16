@@ -13,15 +13,15 @@ public:
     }
     */
 public:
-    static inline auto& m_NumSpheres       = **(u32**)IVSDKEx::PatternScanner::Get("CAudioZones", "m_NumSpheres", 2);
-    static inline auto  m_aActiveSpheres   = *(s32**)IVSDKEx::PatternScanner::Get("CAudioZones", "m_ActiveSpheres", 3);
-    static inline auto& m_NumActiveSpheres = **(u32**)IVSDKEx::PatternScanner::Get("CAudioZones", "m_NumActiveSpheres", 2);
-    static inline auto& m_NumBoxes         = **(u32**)IVSDKEx::PatternScanner::Get("CAudioZones", "m_NumBoxes", 2);
-    static inline auto  m_aActiveBoxes     = *(s32**)IVSDKEx::PatternScanner::Get("CAudioZones", "m_ActiveBoxes", 3);
-    static inline auto& m_NumActiveBoxes   = **(u32**)IVSDKEx::PatternScanner::Get("CAudioZones", "m_NumActiveBoxes", 2);
+    static inline auto& m_NumSpheres       = **(u32**)IVSDKEx::MemoryScanner::Get("CAudioZones", "m_NumSpheres", 2);
+    static inline auto  m_aActiveSpheres   = *(s32**)IVSDKEx::MemoryScanner::Get("CAudioZones", "m_ActiveSpheres", 3);
+    static inline auto& m_NumActiveSpheres = **(u32**)IVSDKEx::MemoryScanner::Get("CAudioZones", "m_NumActiveSpheres", 2);
+    static inline auto& m_NumBoxes         = **(u32**)IVSDKEx::MemoryScanner::Get("CAudioZones", "m_NumBoxes", 2);
+    static inline auto  m_aActiveBoxes     = *(s32**)IVSDKEx::MemoryScanner::Get("CAudioZones", "m_ActiveBoxes", 3);
+    static inline auto& m_NumActiveBoxes   = **(u32**)IVSDKEx::MemoryScanner::Get("CAudioZones", "m_NumActiveBoxes", 2);
 
 private:
-    //static inline auto ms_pUpdate = (void(__cdecl*)(bool, const rage::Vector4&))IVSDKEx::PatternScanner::Get("CAudioZones", "Update");
+    //static inline auto ms_pUpdate = (void(__cdecl*)(bool, const rage::Vector4&))IVSDKEx::MemoryScanner::Get("CAudioZones", "Update");
 };
 
-inline auto& LastUpdateCoors = **(rage::Vector4**)IVSDKEx::PatternScanner::Get("CAudioZones", "LastUpdateCoors", 4);
+inline auto& LastUpdateCoors = **(rage::Vector4**)IVSDKEx::MemoryScanner::Get("CAudioZones", "LastUpdateCoors", 4);

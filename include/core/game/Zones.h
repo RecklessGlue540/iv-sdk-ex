@@ -87,17 +87,17 @@ private:
     }
 
 public:
-    static inline auto& TotalNumberOfZones = **(u32**)IVSDKEx::PatternScanner::Get("CTheZones", "TotalNumberOfZones", 2);
-    static inline auto ZoneArray = *(CZone**)IVSDKEx::PatternScanner::Get("CTheZones", "ZoneArray", 1);
+    static inline auto& TotalNumberOfZones = **(u32**)IVSDKEx::MemoryScanner::Get("CTheZones", "TotalNumberOfZones", 2);
+    static inline auto ZoneArray = *(CZone**)IVSDKEx::MemoryScanner::Get("CTheZones", "ZoneArray", 1);
 
-    static inline auto& ZonesRevealed = **(u32**)IVSDKEx::PatternScanner::Get("CTheZones", "ZonesRevealed", 1);
-    static inline auto ZonesVisited = *(bool**)IVSDKEx::PatternScanner::Get("CTheZones", "ZonesVisited", 3); // ZonesVisited[100] ZonesVisited[10][10]
+    static inline auto& ZonesRevealed = **(u32**)IVSDKEx::MemoryScanner::Get("CTheZones", "ZonesRevealed", 1);
+    static inline auto ZonesVisited = *(bool**)IVSDKEx::MemoryScanner::Get("CTheZones", "ZonesVisited", 3); // ZonesVisited[100] ZonesVisited[10][10]
 
 private:
-    static inline auto ms_pCreateZone                    = (void(__cdecl*)(const char*, float, float, float, float, float, float, const char*))IVSDKEx::PatternScanner::Get("CTheZones", "CreateZone");
-    static inline auto ms_pFindZoneByLabelAndReturnIndex = (s32(__cdecl*)(const char*))IVSDKEx::PatternScanner::Get("CTheZones", "FindZoneByLabelAndReturnIndex");
+    static inline auto ms_pCreateZone                    = (void(__cdecl*)(const char*, float, float, float, float, float, float, const char*))IVSDKEx::MemoryScanner::Get("CTheZones", "CreateZone");
+    static inline auto ms_pFindZoneByLabelAndReturnIndex = (s32(__cdecl*)(const char*))IVSDKEx::MemoryScanner::Get("CTheZones", "FindZoneByLabelAndReturnIndex");
     /*
-    static inline auto ms_pSave = (int(__cdecl*)())IVSDKEx::PatternScanner::Get("CTheZones", "Save");
-    static inline auto ms_pLoad = (int(__cdecl*)())IVSDKEx::PatternScanner::Get("CTheZones", "Load");
+    static inline auto ms_pSave = (int(__cdecl*)())IVSDKEx::MemoryScanner::Get("CTheZones", "Save");
+    static inline auto ms_pLoad = (int(__cdecl*)())IVSDKEx::MemoryScanner::Get("CTheZones", "Load");
     */
 };

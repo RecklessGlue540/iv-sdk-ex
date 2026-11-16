@@ -64,5 +64,5 @@ public:
     }
 
 private:
-    static inline auto ms_pProcessLineOfSightWithOptions = (u32(__cdecl*)(const rage::Vector3&, const rage::Vector3&, const CEntity**, rage::phIntersection*, u32, u32, u32, u16, u32))IVSDKEx::PatternScanner::Get("CWorldProbe", "ProcessLineOfSightWithOptions");
+    static inline auto ms_pProcessLineOfSightWithOptions = (u32(__cdecl*)(const rage::Vector3&, const rage::Vector3&, const CEntity**, rage::phIntersection*, u32, u32, u32, u16, u32))IVSDKEx::MemoryScanner::Get("CWorldProbe", "ProcessLineOfSightWithOptions");
 };

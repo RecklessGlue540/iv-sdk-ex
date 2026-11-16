@@ -26,7 +26,7 @@ public:
     }
 
 private:
-    static inline auto ms_pOpenFile  = (rage::fiStream *(__cdecl*)(const char*, const char*))IVSDKEx::PatternScanner::Get("CFileMgr", "OpenFile");
-    static inline auto ms_pCloseFile = (void(__cdecl*)(rage::fiStream*))IVSDKEx::PatternScanner::Get("CFileMgr", "CloseFile");
-    static inline auto ms_pReadLine  = (char* (__cdecl*)(rage::fiStream*, bool))IVSDKEx::PatternScanner::Get("CFileMgr", "ReadLine");
+    static inline auto ms_pOpenFile  = (rage::fiStream *(__cdecl*)(const char*, const char*))IVSDKEx::MemoryScanner::Get("CFileMgr", "OpenFile");
+    static inline auto ms_pCloseFile = (void(__cdecl*)(rage::fiStream*))IVSDKEx::MemoryScanner::Get("CFileMgr", "CloseFile");
+    static inline auto ms_pReadLine  = (char* (__cdecl*)(rage::fiStream*, bool))IVSDKEx::MemoryScanner::Get("CFileMgr", "ReadLine");
 };

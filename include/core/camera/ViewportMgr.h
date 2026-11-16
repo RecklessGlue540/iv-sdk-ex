@@ -38,10 +38,10 @@ public:
         return ms_pCalculateAspectRatio(this, a1);
     }
 private:
-    static inline auto ms_pCalculateAspectRatio = (float(__thiscall*)(CViewportManager*, bool))IVSDKEx::PatternScanner::Get("CViewportManager", "CalculateAspectRatio");
+    static inline auto ms_pCalculateAspectRatio = (float(__thiscall*)(CViewportManager*, bool))IVSDKEx::MemoryScanner::Get("CViewportManager", "CalculateAspectRatio");
 };
 VALIDATE_OFFSET(CViewportManager, m_GameViewportIndex, 0x20);
 VALIDATE_OFFSET(CViewportManager, m_ForceHudWidescreen, 0x453);
 VALIDATE_OFFSET(CViewportManager, m_TimeScrollOnWideScreenBorders, 0x45C);
 
-inline CViewportManager& gVpMan = **(CViewportManager**)IVSDKEx::PatternScanner::Get("CViewportManager", "gVpMan", 1);
+inline CViewportManager& gVpMan = **(CViewportManager**)IVSDKEx::MemoryScanner::Get("CViewportManager", "gVpMan", 1);

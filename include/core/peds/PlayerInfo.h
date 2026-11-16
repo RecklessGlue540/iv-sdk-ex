@@ -177,7 +177,7 @@ private:
     static inline u32 ms_VersionOffset1    = IVSDKEx::GetGameVersion() > 1080 ? 0x10 : 0;
     static inline u32 ms_VersionOffset2    = IVSDKEx::GetGameVersion() > 1080 ? 0xC : 0;
 
-    //static inline auto ms_pIsPlayerActive         = (bool(__cdecl*)(int))IVSDKEx::PatternScanner::Get("CPlayerInfo", "IsPlayerActive");
-    static inline auto ms_pWorkOutEnergyFromHunger = (void (__thiscall*)(CPlayerInfo*))IVSDKEx::PatternScanner::Get("CPlayerInfo", "WorkOutEnergyFromHunger");
+    //static inline auto ms_pIsPlayerActive         = (bool(__cdecl*)(int))IVSDKEx::MemoryScanner::Get("CPlayerInfo", "IsPlayerActive");
+    static inline auto ms_pWorkOutEnergyFromHunger = (void (__thiscall*)(CPlayerInfo*))IVSDKEx::MemoryScanner::Get("CPlayerInfo", "WorkOutEnergyFromHunger");
 };
 VALIDATE_SIZE(CPlayerInfo, 0x5C0);

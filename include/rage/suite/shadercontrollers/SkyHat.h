@@ -31,4 +31,4 @@ namespace rage
     VALIDATE_OFFSET(SkyDome, m_DrawSunOnlyTechID, 0x310);
 }
 
-inline rage::SkyDome*& TheSkyDome = **(rage::SkyDome***)IVSDKEx::PatternScanner::Get("SkyDome", "TheSkyDome", 1);
+inline rage::SkyDome*& TheSkyDome = **(rage::SkyDome***)IVSDKEx::MemoryScanner::Get("SkyDome", "TheSkyDome", 1);

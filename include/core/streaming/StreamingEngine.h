@@ -14,9 +14,9 @@ public:
     }
 
 public:
-    static inline CStreamingInfoManager& ms_info = **(CStreamingInfoManager**)IVSDKEx::PatternScanner::Get("CStreamingEngine", "ms_info", 2);
-    static inline CModuleDescArray& ms_modules   = **(CModuleDescArray**)IVSDKEx::PatternScanner::Get("CStreamingEngine", "ms_modules", 1);
+    static inline CStreamingInfoManager& ms_info = **(CStreamingInfoManager**)IVSDKEx::MemoryScanner::Get("CStreamingEngine", "ms_info", 2);
+    static inline CModuleDescArray& ms_modules   = **(CModuleDescArray**)IVSDKEx::MemoryScanner::Get("CStreamingEngine", "ms_modules", 1);
 
 private:
-    static inline auto ms_pAddImageToList = (void(__cdecl*)(const char*, u8, u32))IVSDKEx::PatternScanner::Get("CStreamingEngine", "AddImageToList");
+    static inline auto ms_pAddImageToList = (void(__cdecl*)(const char*, u8, u32))IVSDKEx::MemoryScanner::Get("CStreamingEngine", "AddImageToList");
 };

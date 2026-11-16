@@ -41,13 +41,13 @@ public:
     }
 
 public:
-    static inline CQuadTreeNode*& sm_pQuadTree = **(CQuadTreeNode***)IVSDKEx::PatternScanner::Get("CIplStore", "ms_pQuadTree", 2);
-    static inline CPool<IplDef>*& ms_pPool = **(CPool<IplDef>***)IVSDKEx::PatternScanner::Get("CIplStore", "ms_pPool", 1);
-    static inline bool& gbIplsNeededAtPosn = **(bool**)IVSDKEx::PatternScanner::Get("CIplStore", "gbIplsNeededAtPosn", 2);
-    static inline rage::Vector3& gvecIplsNeededAtPosn = **(rage::Vector3**)IVSDKEx::PatternScanner::Get("CIplStore", "gvecIplsNeededAtPosn", 4);
-    static inline u32& ms_streamingId = **(u32**)IVSDKEx::PatternScanner::Get("CIplStore", "ms_streamingId", 1);
+    static inline CQuadTreeNode*& sm_pQuadTree = **(CQuadTreeNode***)IVSDKEx::MemoryScanner::Get("CIplStore", "ms_pQuadTree", 2);
+    static inline CPool<IplDef>*& ms_pPool = **(CPool<IplDef>***)IVSDKEx::MemoryScanner::Get("CIplStore", "ms_pPool", 1);
+    static inline bool& gbIplsNeededAtPosn = **(bool**)IVSDKEx::MemoryScanner::Get("CIplStore", "gbIplsNeededAtPosn", 2);
+    static inline rage::Vector3& gvecIplsNeededAtPosn = **(rage::Vector3**)IVSDKEx::MemoryScanner::Get("CIplStore", "gvecIplsNeededAtPosn", 4);
+    static inline u32& ms_streamingId = **(u32**)IVSDKEx::MemoryScanner::Get("CIplStore", "ms_streamingId", 1);
 
 private:
-    static inline auto ms_pRequestAboutPosition     = (void(__cdecl*)(const rage::Vector3&, bool))IVSDKEx::PatternScanner::Get("CIplStore", "RequestAboutPosition");
-    static inline auto ms_pSetIplsRequired          = (void(__cdecl*)(const rage::Vector3&))injector::GetBranchDestination(IVSDKEx::PatternScanner::Get("CIplStore", "SetIplsRequired")).get();
+    static inline auto ms_pRequestAboutPosition     = (void(__cdecl*)(const rage::Vector3&, bool))IVSDKEx::MemoryScanner::Get("CIplStore", "RequestAboutPosition");
+    static inline auto ms_pSetIplsRequired          = (void(__cdecl*)(const rage::Vector3&))injector::GetBranchDestination(IVSDKEx::MemoryScanner::Get("CIplStore", "SetIplsRequired")).get();
 };

@@ -23,7 +23,7 @@ public:
     bool m_Found;
     u8 gap_56[0xA];
 
-    static inline auto& _ms_pPool = **(CPool<CStuntJump>***)IVSDKEx::PatternScanner::Get("CStuntJump", "_ms_pPool");
+    static inline auto& _ms_pPool = **(CPool<CStuntJump>***)IVSDKEx::MemoryScanner::Get("CStuntJump", "_ms_pPool");
 };
 VALIDATE_SIZE(CStuntJump, 0x60);
 VALIDATE_OFFSET(CStuntJump, m_Camera, 0x40);
@@ -46,11 +46,11 @@ public:
     }
     */
 public:
-    static inline auto& m_bActive = **(bool**)IVSDKEx::PatternScanner::Get("CStuntJumpManager", "m_bActive", 2);
-    static inline auto& m_iNumCompleted = **(u32**)IVSDKEx::PatternScanner::Get("CStuntJumpManager", "m_iNumCompleted", 1);
-    static inline auto& m_iNumJumps = **(u32**)IVSDKEx::PatternScanner::Get("CStuntJumpManager", "m_iNumJumps");
+    static inline auto& m_bActive = **(bool**)IVSDKEx::MemoryScanner::Get("CStuntJumpManager", "m_bActive", 2);
+    static inline auto& m_iNumCompleted = **(u32**)IVSDKEx::MemoryScanner::Get("CStuntJumpManager", "m_iNumCompleted", 1);
+    static inline auto& m_iNumJumps = **(u32**)IVSDKEx::MemoryScanner::Get("CStuntJumpManager", "m_iNumJumps");
 
 private:
-    //static inline auto ms_pSave = (int(__cdecl*)())IVSDKEx::PatternScanner::Get("CStuntJumpManager", "Save");
-    //static inline auto ms_pLoad = (int(__cdecl*)())IVSDKEx::PatternScanner::Get("CStuntJumpManager", "Load");
+    //static inline auto ms_pSave = (int(__cdecl*)())IVSDKEx::MemoryScanner::Get("CStuntJumpManager", "Save");
+    //static inline auto ms_pLoad = (int(__cdecl*)())IVSDKEx::MemoryScanner::Get("CStuntJumpManager", "Load");
 };

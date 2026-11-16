@@ -14,7 +14,7 @@ namespace rage
 
         u8 gap_0[0x5C];
     private:
-        static inline auto ms_pLoadMetadataFile = (void(__thiscall*)(audMetadataManager*, const char*))IVSDKEx::PatternScanner::Get("audMetadataManager", "LoadMetadataFile");
+        static inline auto ms_pLoadMetadataFile = (void(__thiscall*)(audMetadataManager*, const char*))IVSDKEx::MemoryScanner::Get("audMetadataManager", "LoadMetadataFile");
     };
     VALIDATE_SIZE(audMetadataManager, 0x5C);
 }

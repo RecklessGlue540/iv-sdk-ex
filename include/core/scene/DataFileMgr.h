@@ -28,8 +28,8 @@ public:
     DataFile m_LastType;
 
 private:
-    static inline auto ms_pParseLine = (void(__thiscall*)(CDataFileMgr*, const char*))IVSDKEx::PatternScanner::Get("CDataFileMgr", "ParseLine");
+    static inline auto ms_pParseLine = (void(__thiscall*)(CDataFileMgr*, const char*))IVSDKEx::MemoryScanner::Get("CDataFileMgr", "ParseLine");
 };
 VALIDATE_SIZE(CDataFileMgr, 0x718);
 
-inline CDataFileMgr*& gDataFileMgr = *(CDataFileMgr**)IVSDKEx::PatternScanner::Get("CDataFileMgr", "gDataFileMgr", 2);
+inline CDataFileMgr*& gDataFileMgr = *(CDataFileMgr**)IVSDKEx::MemoryScanner::Get("CDataFileMgr", "gDataFileMgr", 2);

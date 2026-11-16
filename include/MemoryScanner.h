@@ -8,12 +8,13 @@
 
 namespace IVSDKEx
 {
-    class PatternScanner
+    class MemoryScanner
     {
     public:
-        PatternScanner() = delete;
+        MemoryScanner() = delete;
 
         static uintptr_t Get(std::string_view section, std::string_view key, uint32_t offset = 0, uint32_t index = 0);
+        static uintptr_t GetVTable(std::string_view mangledName);
 
     private:
         static void Init();
@@ -58,7 +59,11 @@ namespace IVSDKEx
         };
 
     public:
-        static inline AddressCache msAddresses;
-        static inline uintptr_t msBaseAddress = 0;
+        static inline AddressCache ms_Addresses;
+        static inline uintptr_t ms_BaseAddress = 0;
+        static inline uintptr_t ms_ReadOnlyDataSectionBegin = 0;
+        static inline uintptr_t ms_ReadOnlyDataSectionEnd   = 0;
+        static inline uintptr_t ms_InitDataSectionBegin = 0;
+        static inline uintptr_t ms_InitDataSectionEnd = 0;
     };
 }

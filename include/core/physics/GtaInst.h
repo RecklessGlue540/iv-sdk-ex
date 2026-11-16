@@ -21,7 +21,7 @@ public:
     }
 
 private:
-    static inline auto ms_pBreakOffAbove = (phInstGta*(__thiscall*)(phInstGta*, signed int))injector::GetBranchDestination(IVSDKEx::PatternScanner::Get("phInstGta", "BreakOffAbove")).get();
+    static inline auto ms_pBreakOffAbove = (phInstGta*(__thiscall*)(phInstGta*, signed int))injector::GetBranchDestination(IVSDKEx::MemoryScanner::Get("phInstGta", "BreakOffAbove")).get();
 };
 VALIDATE_OFFSET(phInstGta, m_FragType, 0x6C);
 VALIDATE_OFFSET(phInstGta, m_UnkImportant, 0x5C);

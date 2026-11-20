@@ -18,9 +18,13 @@ public:
         return ms_pNew(size, unused);
     }
 
-    void operator delete(void*, u32, u32)
+    void operator delete(void* ptr, u32 unused)
     {
-    };
+    }
+
+    void operator delete(void* ptr)
+    {
+    }
 
     u32 GetSize() const
     {
@@ -47,21 +51,23 @@ VALIDATE_SIZE(CBaseDC, 0x8);
 class CDrawSpriteUVDC : public CBaseDC
 {
 public:
-    rage::Vector2 m_Verts[4];
-    rage::Vector2 m_UVVerts[4];
-    rage::grcTexture* m_Texture;
-    rage::Color32 m_Color;
-    // coords are ratio of screen (0-1)
-    // first set is for position
-    // second set is for uv multiplier? all 4 vertices
-    // 0 1, 0 0, 1 1, 1 0 draws exactly like CDrawSpriteDC
-    CDrawSpriteUVDC(rage::Vector2* bl, rage::Vector2* tl, rage::Vector2* br, rage::Vector2* tr, rage::Vector2* bl2, rage::Vector2* tl2, rage::Vector2* br2, rage::Vector2* tr2, rage::Color32 color, rage::grcTexture* texture)
+    // coords are screen relative [0.0f, 1.0f]
+    CDrawSpriteUVDC(const rage::Vector2& bottomLeft, const rage::Vector2& topLeft, const rage::Vector2& bottomRight, const rage::Vector2& topRight,
+                    const rage::Vector2& bottomLeftUV, const rage::Vector2& topLeftUV, const rage::Vector2& bottomRightUV, const rage::Vector2& topRightUV,
+                    const rage::Color32 color, rage::grcTexture* texture)
+        : m_Vertices{bottomLeft, topLeft, bottomRight, topRight}, m_Texture(texture), m_Color(color)
     {
-        ms_pCtor(this, bl, tl, br, tr, bl2, tl2, br2, tr2, color, texture);
+        *(u32*)this = ms_pVFT;
     }
 
+public:
+    rage::Vector2 m_Vertices[4];
+    rage::Vector2 m_UvVertices[4];
+    rage::grcTexture* m_Texture;
+    rage::Color32 m_Color;
+
 private:
-    static inline auto ms_pCtor = (void(__thiscall*)(CDrawSpriteUVDC*, rage::Vector2*, rage::Vector2*, rage::Vector2*, rage::Vector2*, rage::Vector2*, rage::Vector2*, rage::Vector2*, rage::Vector2*, rage::Color32, rage::grcTexture*))IVSDKEx::MemoryScanner::Get("CDrawSpriteUVDC", "ctor");
+    static inline u32 ms_pVFT = (u32)IVSDKEx::MemoryScanner::GetVTable(".?AVCDrawSpriteUVDC@@");
 };
 VALIDATE_SIZE(CDrawSpriteUVDC, 0x50);
 
@@ -69,16 +75,22 @@ VALIDATE_SIZE(CDrawSpriteUVDC, 0x50);
 class CDrawCurvedWindowDC : public CBaseDC
 {
 public:
-    u8 gap_8[0x14];
-    // coords are ratio of screen (0-1)
-    // RGB is ignored, only alpha used
-    CDrawCurvedWindowDC(rage::Vector2* v, float xsize, float ysize, rage::Color32 color)
+    // `position`, `width` and `height` are screen relative [0.0f, 1.0f]
+    // only the alpha channel of `color` is used
+    CDrawCurvedWindowDC(const rage::Vector2& position, float width, float height, const rage::Color32 color)
+        : m_Position(position), m_Width(width), m_Height(height), m_Color(color)
     {
-        ms_pCtor(this, v, xsize, ysize, color);
+        *(u32*)this = ms_pVFT;
     }
 
+public:
+    rage::Vector2 m_Position;
+    float m_Width;
+    float m_Height;
+    rage::Color32 m_Color;
+
 private:
-    static inline auto ms_pCtor = (void(__thiscall*)(CDrawCurvedWindowDC*, rage::Vector2*, float, float, rage::Color32))IVSDKEx::MemoryScanner::Get("CDrawCurvedWindowDC", "ctor");
+    static inline u32 ms_pVFT = (u32)IVSDKEx::MemoryScanner::GetVTable(".?AVCDrawCurvedWindowDC@@");
 };
 VALIDATE_SIZE(CDrawCurvedWindowDC, 0x1C);
 
@@ -95,38 +107,40 @@ public:
     };
 
 public:
-    rage::Vector2 m_Verts[4];
-    rage::grcTexture* m_Texture;
-    rage::Color32 m_Color;
-    // coords are ratio of screen (0-1)
-    // same as CDrawSpriteDC but with different params?
-    CDrawRadioHudTextDC(Rect* pos, rage::grcTexture* texture, rage::Color32 color)
+    // `rect` coords are screen relative [0.0f, 1.0f]
+    CDrawRadioHudTextDC(const Rect& rect, rage::grcTexture* texture, const rage::Color32 color)
+        : m_Vertices{rect.BottomLeft, rect.TopLeft, rect.BottomRight, rect.TopRight}, m_Texture(texture), m_Color(color)
     {
-        ms_pCtor(this, pos, texture, color);
+        *(u32*)this = ms_pVFT;
     }
 
+public:
+    rage::Vector2 m_Vertices[4];
+    rage::grcTexture* m_Texture;
+    rage::Color32 m_Color;
+
 private:
-    static inline auto ms_pCtor = (void(__thiscall*)(CDrawRadioHudTextDC*, Rect*, rage::grcTexture*, rage::Color32))IVSDKEx::MemoryScanner::Get("CDrawRadioHudTextDC", "ctor");
+    static inline u32 ms_pVFT = (u32)IVSDKEx::MemoryScanner::GetVTable(".?AVCDrawRadioHudTextDC@@");
 };
 VALIDATE_SIZE(CDrawRadioHudTextDC, 0x30);
-VALIDATE_OFFSET(CDrawRadioHudTextDC, m_Verts, 0x8);
-VALIDATE_OFFSET(CDrawRadioHudTextDC, m_Texture, 0x28);
-VALIDATE_OFFSET(CDrawRadioHudTextDC, m_Color, 0x2C);
 
 
 class CDrawRectDC : public CBaseDC
 {
 public:
-    u8 gap_8[0x14];
-    // coords are by pixel
-    // also works in main menu
-    CDrawRectDC(CRect* rect, rage::Color32 color)
+    // `rect` coords are absolute screen coordinates.
+    CDrawRectDC(const CRect& rect, const rage::Color32 color)
+        : m_Rect(rect), m_Color(color)
     {
-        ms_pCtor(this, rect, color);
+        *(u32*)this = ms_pVFT;
     }
 
+public:
+    CRect m_Rect;
+    rage::Color32 m_Color;
+
 private:
-    static inline auto ms_pCtor = (void(__thiscall*)(CDrawRectDC*, CRect*, rage::Color32))IVSDKEx::MemoryScanner::Get("CDrawRectDC", "ctor");
+    static inline u32 ms_pVFT = (u32)IVSDKEx::MemoryScanner::GetVTable(".?AVCDrawRectDC@@");
 };
 VALIDATE_SIZE(CDrawRectDC, 0x1C);
 
@@ -134,19 +148,19 @@ VALIDATE_SIZE(CDrawRectDC, 0x1C);
 class CDrawSpriteDC : public CBaseDC
 {
 public:
-    rage::Vector2 m_Verts[4];
-    rage::grcTexture* m_Texture;
-    rage::Color32 m_Color;
-    // coords are ratio of screen (0-1)
-    CDrawSpriteDC(rage::Vector2* bl, rage::Vector2* tl, rage::Vector2* br, rage::Vector2* tr, rage::Color32 color, rage::grcTexture* texture)
+    // coords are screen relative [0.0f, 1.0f]
+    CDrawSpriteDC(const rage::Vector2& bottomLeft, const rage::Vector2& topLeft, const rage::Vector2& bottomRight, const rage::Vector2& topRight, const rage::Color32 color, rage::grcTexture* texture)
+        : m_Vertices{bottomLeft, topLeft, bottomRight, topRight}, m_Texture(texture), m_Color(color)
     {
-        ms_pCtor(this, bl, tl, br, tr, color, texture);
+        *(u32*)this = ms_pVFT;
     }
 
+public:
+    rage::Vector2 m_Vertices[4];
+    rage::grcTexture* m_Texture;
+    rage::Color32 m_Color;
+
 private:
-    static inline auto ms_pCtor = (void(__thiscall*)(CDrawSpriteDC*, rage::Vector2*, rage::Vector2*, rage::Vector2*, rage::Vector2*, rage::Color32, rage::grcTexture*))IVSDKEx::MemoryScanner::Get("CDrawSpriteDC", "ctor");
+    static inline u32 ms_pVFT = (u32)IVSDKEx::MemoryScanner::GetVTable(".?AVCDrawSpriteDC@@");
 };
 VALIDATE_SIZE(CDrawSpriteDC, 0x30);
-VALIDATE_OFFSET(CDrawSpriteDC, m_Verts, 0x8);
-VALIDATE_OFFSET(CDrawSpriteDC, m_Texture, 0x28);
-VALIDATE_OFFSET(CDrawSpriteDC, m_Color, 0x2C);

@@ -5,11 +5,20 @@
 class CTaskSimpleSidewaysDive : public CTaskSimple
 {
 public:
-    __forceinline CTaskSimpleSidewaysDive(bool direction)
+    enum eDiveDirection : s32
     {
-        ms_pCtor(this, direction);
+        // TOOD: eDiveDirection
+    };
+
+public:
+    CTaskSimpleSidewaysDive(eDiveDirection direction)
+        : m_DiveDirection(direction)
+    {
+        *(u32*)this = ms_pVFT;
     }
 
-private:
-    static inline auto ms_pCtor = (void(__thiscall*)(CTaskSimpleSidewaysDive*, bool))IVSDKEx::MemoryScanner::Get("CTaskSimpleSidewaysDive", "ctor");
+public:
+    eDiveDirection m_DiveDirection;
+
+    static inline u32 ms_pVFT = (u32)IVSDKEx::MemoryScanner::GetVTable(".?AVCTaskSimpleSidewaysDive@@");
 };

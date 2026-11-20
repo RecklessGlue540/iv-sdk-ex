@@ -2,6 +2,17 @@
 
 #include "../../rage/base/atl/Array.h"
 
+enum AnimGroupId : u32
+{
+    // TODO: AnimGroupId
+};
+
+enum AnimId : u32
+{
+    // TODO: AnimId
+};
+
+
 class CAnimAssociations
 {
 public:

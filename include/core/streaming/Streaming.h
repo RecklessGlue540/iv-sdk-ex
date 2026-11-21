@@ -9,7 +9,7 @@ public:
     // Parameters:
     //    objectIndex: The index of the object in whatever form it's stored for example, a pool index in the case of models and txds.
     //    moduleIndex: Index into CStreamingEngine::ms_modules.m_Modules. CModelInfo::ms_streamingId, CTxdStore::ms_streamingId etc.
-    //    flags: See CStreamingInfo::m_Flags.
+    //    flags: Often 8. See CStreamingInfo::m_Flags.
     // Returns true if the object could be requested.
     static inline bool RequestObject(u32 objectIndex, u32 moduleIndex, s32 flags)
     {

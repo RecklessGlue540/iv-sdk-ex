@@ -1,12 +1,7 @@
 #include "Plugin.h"
 #include "GameEvents.h"
-#include "iv-sdk/Scripting/Scripting.h"
-#include "core/templates/Pool.h"
-#include "core/modelinfo/ModelInfo.h"
-#include "core/modelinfo/VehicleModelInfo.h"
-#include "rage/base/physics/ConstrainedCollider.h"
-#include "rage/base/StringHash.h"
-#include "core/vehicles/Vehicle.h"
+#include "iv-sdk/Everything.h"
+#include "iv-sdk/Natives.h"
 
 class PoolsExample : public Plugin<PoolsExample>
 {
@@ -26,8 +21,8 @@ public:
             if(auto ped = pool->Get(i))
             {
                 int handle = pool->GetIndex(ped);
-                Scripting::SET_CHAR_ACCURACY(handle, 100);
-                Scripting::SET_CHAR_SHOOT_RATE(handle, 100);
+                ScriptNatives::SET_CHAR_ACCURACY(handle, 100);   // equivalent to ped->GetWeaponMgr().GetAccuracy() = 100;
+                ScriptNatives::SET_CHAR_SHOOT_RATE(handle, 100); // equivalent to ped->GetWeaponMgr().GetShootRate() = 100;
             }
         }
     }
@@ -36,7 +31,7 @@ public:
     static void PoolExample2()
     {
         int index;
-        auto mdlinfo = (CVehicleModelInfo*)CModelInfo::GetModelInfo(rage::atStringHash("rom"), &index);
+        auto mdlinfo = (CVehicleModelInfo*)CModelInfo::GetModelInfo("rom", &index);
 
         auto pool = CVehicle::_ms_pPool;
         for(uint32_t i = 0; i < pool->m_Count; i++)

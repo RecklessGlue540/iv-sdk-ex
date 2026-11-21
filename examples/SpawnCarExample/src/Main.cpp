@@ -1,13 +1,7 @@
 #include "Plugin.h"
 #include "GameEvents.h"
+#include "iv-sdk/Everything.h"
 #include "iv-sdk/Natives.h"
-#include "core/streaming/Streaming.h"
-#include "core/scene/World.h"
-#include "core/modelinfo/ModelInfo.h"
-#include "rage/base/StringHash.h"
-#include "core/vehicles/VehicleFactory.h"
-#include "core/peds/PlayerInfo.h"
-#include "core/peds/Ped.h"
 
 class SpawnCarExample : public Plugin<SpawnCarExample>
 {
@@ -18,17 +12,34 @@ class SpawnCarExample : public Plugin<SpawnCarExample>
 
     static void SpawnCarLoop()
     {
-        // spawn an admiral if L is pressed
         if(ScriptNatives::IS_GAME_KEYBOARD_KEY_JUST_PRESSED(KEY_L))
         {
-            int index;
-            auto mdl = CModelInfo::GetModelInfo(rage::atStringHash("admiral"), &index);
-            ScriptNatives::REQUEST_MODEL(rage::atStringHash("admiral"));
-            CStreaming::LoadAllRequestedObjects(0);
-            rage::Matrix34 mtx = *CWorld::FindPlayerPed()->m_TransformMatrix;
-            mtx.d.x += 2;
-            CVehicle* veh = CVehicleFactoryNY::sm_pInstance->CreateVehicle(index, RANDOM_VEHICLE, &mtx, 1);
-            CWorld::Add(veh, 0);
+            s32 modelIndex;
+            auto modelInfo = CModelInfo::GetModelInfo("admiral", &modelIndex);
+
+            rage::Matrix34 mtx = gCamSys.m_Manager.m_FinalCam->m_Frame.m_WorldMatrix.GetMatrix34();
+
+            rage::Vector4 forward = rage::Vector4(mtx.b, 1.0f);
+            forward /= sqrtf(forward.x * forward.x + forward.y * forward.y + forward.z * forward.z); // normalize
+
+            rage::Vector3 source = mtx.d;
+            rage::Vector3 target = mtx.d + (rage::Vector4(forward) * 20.0f).xyz();
+            mtx = {};
+            rage::phIntersection intersection{};
+            if(CWorldProbe::ProcessLineOfSightWithOptions(source, target, nullptr, &intersection, LOS_STATIC_COLLISION | LOS_BUILDINGS | LOS_OBJECTS, 1, 0, 0))
+            {
+                mtx.d = intersection.m_Position + modelInfo->m_BoundingBoxMax[2];
+            }
+            else
+            {
+                mtx.d = target;
+            }
+
+            CStreaming::RequestObject(modelIndex, CModelInfo::ms_streamingId, 0);
+            CStreaming::LoadAllRequestedObjects(false);
+            CVehicle* vehicle = CVehicleFactoryNY::sm_pInstance->CreateVehicle(modelIndex, RANDOM_VEHICLE, &mtx, false);
+            CWorld::Add(vehicle, false);
+            vehicle->ActivatePhysics();
         }
     }
 } gSpawnCarExample;

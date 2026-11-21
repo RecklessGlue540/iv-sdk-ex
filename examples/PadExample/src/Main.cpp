@@ -1,12 +1,6 @@
 #include "Plugin.h"
 #include "GameEvents.h"
-#include "core/peds/PlayerInfo.h"
-#include "core/scene/World.h"
-#include "core/peds/Ped.h"
-#include "core/system/Control.h"
-#include "core/system/GtaTimer.h"
-#include "core/physics/GtaInst.h"
-#include "rage/base/physics/ConstrainedCollider.h"
+#include "iv-sdk/Everything.h"
 
 class PadExample : public Plugin<PadExample>
 {

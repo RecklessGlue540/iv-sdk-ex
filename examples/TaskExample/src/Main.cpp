@@ -1,12 +1,8 @@
 #include "Plugin.h"
 #include "GameEvents.h"
-#include "iv-sdk/Scripting/Scripting.h"
-#include "core/task/TaskGoTo.h"
-#include "core/task/movement/TaskDamageDeath.h"
-#include "core/Pools.h"
-#include "core/peds/PlayerInfo.h"
-#include "core/script/Script.h"
-#include "core/scene/World.h"
+#include "iv-sdk/Everything.h"
+#include "iv-sdk/Natives.h"
+#include "iv-sdk/Pools.h"
 
 class TaskExample : public Plugin<TaskExample>
 {
@@ -18,20 +14,20 @@ public:
 
     static void TasksLoop()
     {
-        if(Scripting::IS_GAME_KEYBOARD_KEY_JUST_PRESSED(KEY_L))
+        if(ScriptNatives::IS_GAME_KEYBOARD_KEY_JUST_PRESSED(KEY_L))
         {
             auto task = new CTaskComplexWanderStandard(2, 0, 1, 2.5, 1);
             if(task)
             {
                 // this needs to be set otherwise GivePedScriptedTask will attempt to read a nullptr
                 rage::scrThread::sm_CurrentThread = (uint32_t)&msThreadDummy;
-                CTheScripts::GivePedScriptedTask(CPools::ms_pPedPool->GetIndex(CWorld::FindPlayerPed()), task, 26);
+                CTheScripts::GivePedScriptedTask(Pools::ms_PedPool->GetIndex(CWorld::FindPlayerPed()), task, 26);
             }
         }
 
-        if(Scripting::IS_GAME_KEYBOARD_KEY_JUST_PRESSED(KEY_K))
+        if(ScriptNatives::IS_GAME_KEYBOARD_KEY_JUST_PRESSED(KEY_K))
         {
-            auto task = new CTaskComplexDie(0, 0, 44, 190, 4.0, 0.0, 1);
+            auto task = new CTaskComplexDie(nullptr, WEAPON_UNARMED, (AnimGroupId)44, (AnimId)190, 4.0, 0.0, true);
             if(task)
             {
                 // this needs to be set otherwise GivePedScriptedTask will attempt to read a nullptr
@@ -39,7 +35,7 @@ public:
                 // TASK_DIE does this but it's not required
                 //FindPlayerPed()->SetHealth(0.0, 0);
 
-                CTheScripts::GivePedScriptedTask(CPools::ms_pPedPool->GetIndex(CWorld::FindPlayerPed()), task, 5);
+                CTheScripts::GivePedScriptedTask(Pools::ms_PedPool->GetIndex(CWorld::FindPlayerPed()), task, 5);
             }
         }
     }

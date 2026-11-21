@@ -1,12 +1,7 @@
 #include "Plugin.h"
 #include "GameEvents.h"
-#include "iv-sdk/Scripting/Scripting.h"
-#include "core/streaming/Streaming.h"
-#include "core/modelinfo/ModelInfo.h"
-#include "core/peds/PlayerInfo.h"
-#include "core/peds/PedFactory.h"
-#include "core/scene/World.h"
-#include "rage/base/StringHash.h"
+#include "iv-sdk/Everything.h"
+#include "iv-sdk/Natives.h"
 
 class SpawnPedExample : public Plugin<SpawnPedExample>
 {
@@ -18,18 +13,34 @@ public:
 
     static void SpawnPedLoop()
     {
-        // spawn m_y_multiplayer if L is pressed
-        if(Scripting::IS_GAME_KEYBOARD_KEY_JUST_PRESSED(KEY_L))
+        if(ScriptNatives::IS_GAME_KEYBOARD_KEY_JUST_PRESSED(KEY_L))
         {
-            int index;
-            auto mdl = CModelInfo::GetModelInfo(rage::atStringHash("m_y_multiplayer"), &index);
-            Scripting::REQUEST_MODEL(rage::atStringHash("m_y_multiplayer"));
+            s32 modelIndex;
+            auto modelInfo = CModelInfo::GetModelInfo("m_y_multiplayer", &modelIndex);
+
+            rage::Matrix34 mtx = gCamSys.m_Manager.m_FinalCam->m_Frame.m_WorldMatrix.GetMatrix34();
+
+            rage::Vector4 forward = rage::Vector4(mtx.b, 1.0f);
+            forward /= sqrtf(forward.x * forward.x + forward.y * forward.y + forward.z * forward.z); // normalize
+
+            rage::Vector3 source = mtx.d;
+            rage::Vector3 target = mtx.d + (rage::Vector4(forward) * 20.0f).xyz();
+            mtx = {};
+            rage::phIntersection intersection{};
+            if(CWorldProbe::ProcessLineOfSightWithOptions(source, target, nullptr, &intersection, LOS_STATIC_COLLISION | LOS_BUILDINGS | LOS_OBJECTS | LOS_VEHICLES, 1, 0, 0))
+            {
+                mtx.d = intersection.m_Position + modelInfo->m_BoundingBoxMax[2];
+            }
+            else
+            {
+                mtx.d = target;
+            }
+
+            CStreaming::RequestObject(modelIndex, CModelInfo::ms_streamingId, 0);
             CStreaming::LoadAllRequestedObjects(0);
             CControlledByInfo data = { .m_IsControlledByNetwork = false, .m_IsPlayer = false};
-            rage::Matrix34 mtx = *CWorld::FindPlayerPed()->m_TransformMatrix;
-            mtx.d.x += 2;
-            CPed* ped = CPedFactoryNY::ms_pInstance->CreatePed(&data, index, &mtx, 1, 1);
-            CWorld::Add(ped, 0);
+            CPed* ped = CPedFactoryNY::ms_pInstance->CreatePed(&data, modelIndex, &mtx, false, true);
+            CWorld::Add(ped, false);
         }
     }
 } gSpawnPedExample;

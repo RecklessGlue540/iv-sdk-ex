@@ -1,8 +1,6 @@
 #include "Plugin.h"
 #include "GameEvents.h"
-#include "core/scene/FileLoader.h"
-#include "core/streaming/Streaming.h"
-#include "core/streaming/StreamingEngine.h"
+#include "iv-sdk/Everything.h"
 
 // ran after the sdk initializes, add all your hooks/events/etc here
 class LoadFilesExample : public Plugin<LoadFilesExample>

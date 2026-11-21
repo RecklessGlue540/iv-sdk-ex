@@ -20,7 +20,7 @@ public:
     eLoadStatus m_Status : 2;
     s32 mCdBlockSize     : 30;
     s16 field_C;
-    s16 m_Flags; // 0x2  = deletable
+    s16 m_Flags; // 0x2  = not deletable
                  // 0x10 = priority
                  // 0x200 = used by loading objects?
                  // 0x800 = in img archive
@@ -43,7 +43,7 @@ public:
     // Asks the streamer to load this object.
     // Parameters:
     //    objectIndex: CStreamingEngine::ms_modules.m_Modules[moduleIndex].StartIndex + the index of the object in whatever form it's stored for example, a pool index in the case of models and txds.
-    //    flags: See CStreamingInfo::m_Flags.
+    //    flags: Often 8. See CStreamingInfo::m_Flags.
     // Returns true if the object could be requested.
     __forceinline bool RequestObject(u32 objectIndex, s16 flags)
     {

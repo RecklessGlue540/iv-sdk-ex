@@ -71,12 +71,12 @@ public:
     //     roomIndex: Index of the room this light is in. 0 if unused.
     //     shadowTrackingId: Arbitrary 32 bit number used to identify this light's shadow.
     static __forceinline void AddSceneLight(C2dEffect* lightFx, CLightType type, eLightFlags flags, const rage::Vector3& direction, const rage::Vector3& tangent, const rage::Vector3& position, const rage::Vector4& color,
-                        float intensity, s32 textureHash, s32 txdSlot, float radius, float innerConeAngle, float outerConeAngle, s32 interiorHandle, s32 roomIndex, s32 shadowTrackingId)
+                                            float intensity, s32 textureHash, s32 txdSlot, float radius, float innerConeAngle, float outerConeAngle, float volumeSize, float volumeScale, s32 interiorHandle, s32 roomIndex, s32 shadowTrackingId)
     {
-        ms_pAddSceneLights(lightFx, type, flags, direction, tangent, position, color, intensity, textureHash, txdSlot, radius, innerConeAngle, outerConeAngle, interiorHandle, roomIndex, shadowTrackingId);
+        ms_pAddSceneLights(lightFx, type, flags, direction, tangent, position, color, intensity, textureHash, txdSlot, radius, innerConeAngle, outerConeAngle, volumeSize, volumeScale, interiorHandle, roomIndex, shadowTrackingId);
     }
 
 private:
     static inline auto ms_pAddSceneLights = (void(__cdecl*)(C2dEffect*, CLightType, eLightFlags, const rage::Vector3&, const rage::Vector3&, const rage::Vector3&, const rage::Vector4&,
-                                                            float, s32, s32, float, float, float, s32, s32, s32))IVSDKEx::MemoryScanner::Get("CLights", "AddSceneLight");
+                                                            float, s32, s32, float, float, float, float, float, s32, s32, s32))IVSDKEx::MemoryScanner::Get("CLights", "AddSceneLight");
 };

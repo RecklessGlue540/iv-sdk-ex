@@ -2,8 +2,6 @@
 
 #include "../../../Common.h"
 
-#include <cmath>
-
 namespace rage
 {
     class Vector2

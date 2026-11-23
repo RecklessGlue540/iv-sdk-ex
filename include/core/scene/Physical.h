@@ -1,6 +1,6 @@
 #pragma once
 
-#include "dynamicentity.h"
+#include "DynamicEntity.h"
 #include "../../rage/base/Vector/Quaternion.h"
 #include "../../rage/base/Vector/Vector3.h"
 

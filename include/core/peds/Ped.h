@@ -1,6 +1,5 @@
 #pragma once
 
-#include "../../Common.h"
 #include "PedVariationMgr.h"
 #include "../templates/Pool.h"
 #include "../scene/Physical.h"
@@ -14,14 +13,6 @@ class CVehicle;
 class CControl;
 class CPedMoveBlendOnFoot;
 class CPedBase;
-
-
-class CControlledByInfo
-{
-public:
-    bool m_IsControlledByNetwork;
-    bool m_IsPlayer;
-};
 
 
 class CPed : public CPhysical

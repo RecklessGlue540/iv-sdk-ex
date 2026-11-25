@@ -2,6 +2,7 @@
 
 #include "Vector4.h"
 #include "Matrix34.h"
+#include "Matrix33.h"
 
 namespace rage
 {
@@ -37,6 +38,11 @@ namespace rage
         inline constexpr Matrix34 GetMatrix34() const
         {
             return Matrix34(a.xyz(), b.xyz(), c.xyz(), d.xyz());
+        }
+
+        inline constexpr Matrix33 GetMatrix33() const
+        {
+            return Matrix33(a.xyz(), b.xyz(), c.xyz());
         }
 
     public:

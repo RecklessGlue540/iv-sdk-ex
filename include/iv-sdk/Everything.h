@@ -162,6 +162,7 @@
 #include "../rage/base/phbound/Bound.h"
 #include "../rage/base/phbound/BoundComposite.h"
 
+#include "../rage/base/physics/Archetype.h"
 #include "../rage/base/physics/ConstrainedCollider.h"
 #include "../rage/base/physics/Inst.h"
 #include "../rage/base/physics/Sleep.h"

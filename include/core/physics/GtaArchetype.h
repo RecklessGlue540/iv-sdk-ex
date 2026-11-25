@@ -1,12 +1,18 @@
 #pragma once
 
 #include "../../Common.h"
+#include "../../rage/base/physics/Archetype.h"
 
 namespace rage
 {
     class rmcDrawable;
 }
-class phArchetypeGta;
+
+
+class phArchetypeGta : public rage::phArchetypeDamp
+{
+};
+
 
 class gtaFragType
 {

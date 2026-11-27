@@ -64,6 +64,7 @@
 
 #include "../core/physics/GtaArchetype.h"
 #include "../core/physics/GtaInst.h"
+#include "../core/physics/GtaMaterial.h"
 #include "../core/physics/WorldProbe.h"
 
 #include "../core/renderer/Clouds.h"
@@ -159,8 +160,17 @@
 #include "../rage/base/paging/Base.h"
 #include "../rage/base/paging/Dictionary.h"
 
-#include "../rage/base/phbound/Bound.h"
 #include "../rage/base/phbound/BoundComposite.h"
+#include "../rage/base/phbound/BoundBox.h"
+#include "../rage/base/phbound/BoundBVH.h"
+#include "../rage/base/phbound/BoundCapsule.h"
+#include "../rage/base/phbound/BoundGeom.h"
+#include "../rage/base/phbound/BoundSphere.h"
+#include "../rage/base/phbound/BoundSurface.h"
+#include "../rage/base/phbound/BoundTaperedCapsule.h"
+
+#include "../rage/base/phbullet/btConvexConcaveCollisionAlgorithm.h"
+#include "../rage/base/phbullet/OptimizedBvh.h"
 
 #include "../rage/base/physics/Archetype.h"
 #include "../rage/base/physics/ConstrainedCollider.h"

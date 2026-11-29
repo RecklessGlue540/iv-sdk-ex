@@ -5,17 +5,24 @@
 class CVehicleFactory
 {
 public:
-
-};
-
-class CVehicleFactoryNY : CVehicleFactory
-{
-public:
-    CVehicle* CreateVehicle(u32 model, u32 createdBy, rage::Matrix34* mat, bool network)
+    CVehicle* CreateVehicle(s32 modelIndex, eVehicleCreatedBy createdBy, const rage::Matrix34& mtx, bool networked)
     {
-        return ((CVehicle*(__thiscall*)(CVehicleFactoryNY*, u32, u32, rage::Matrix34*, bool))(*(void***)this)[1])(this, model, createdBy, mat, network);
+        auto fn = (CVehicle* (__thiscall*)(CVehicleFactory*, s32, u32, const rage::Matrix34&, bool))vft[1];
+        return fn(this, modelIndex, createdBy, mtx, networked);
     }
 
+    void Destroy(CVehicle& vehicle)
+    {
+        auto fn = (void (__thiscall*)(CVehicleFactory*, CVehicle&))vft[2];
+        return fn(this, vehicle);
+    }
+
+public:
+    u32* vft;
+};
+
+class CVehicleFactoryNY : public CVehicleFactory
+{
 public:
     static inline CVehicleFactoryNY*& sm_pInstance = **(CVehicleFactoryNY***)IVSDKEx::MemoryScanner::Get("CVehicleFactory", "sm_pInstance", 2);
 };

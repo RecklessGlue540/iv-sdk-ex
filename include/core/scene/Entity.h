@@ -5,29 +5,44 @@
 #include "../../rage/base/Vector/Matrix34.h"
 #include "../../rage/base/Vector/Vector4.h"
 
-enum eEntityFlags : u32
+enum eEntityFlags : s32
 {
     ENTITYFLAG_HAS_COLLISION            = 1 << 0,
+    ENTITYFLAG_1                        = 1 << 1,
     ENTITYFLAG_IS_STATIC                = 1 << 2,
     ENTITYFLAG_IS_WAITING_FOR_COLLISION = 1 << 3,
     ENTITYFLAG_STATIC_PHYSICS           = 1 << 4,
     ENTITYFLAG_IS_VISIBLE               = 1 << 5,
     ENTITYFLAG_IS_BIG_BUILDING          = 1 << 6,
     ENTITYFLAG_IS_SLOD                  = 1 << 7,
+    ENTITYFLAG_8                        = 1 << 8,
+    ENTITYFLAG_9                        = 1 << 9,
+    ENTITYFLAG_10                       = 1 << 10,
+    ENTITYFLAG_11                       = 1 << 11,
+    ENTITYFLAG_12                       = 1 << 12,
     ENTITYFLAG_IS_DECAL                 = 1 << 13,
     ENTITYFLAG_IS_ALPHA_CLIPPED         = 1 << 14,
     ENTITYFLAG_IS_TRANSPARENT           = 1 << 15,
+    ENTITYFLAG_16                       = 1 << 16,
+    ENTITYFLAG_17                       = 1 << 17,
     ENTITYFLAG_IS_IN_VIEW               = 1 << 18,
+    ENTITYFLAG_19                       = 1 << 19,
+    ENTITYFLAG_20                       = 1 << 20,
     ENTITYFLAG_IS_PROC_OBJECT           = 1 << 21,
     ENTITYFLAG_IS_FLOATINNG_PROC_OBJECT = 1 << 22,
     ENTITYFLAG_HAS_LIGHT_SHAFT_EFFECT   = 1 << 23,
+    ENTITYFLAG_24                       = 1 << 24,
+    ENTITYFLAG_25                       = 1 << 25,
     ENTITYFLAG_HAS_PHYSICS_INST         = 1 << 26,
     ENTITYFLAG_IN_INTERIOR              = 1 << 27,
-    ENTITYFLAG_HAS_LOD                  = 1 << 30
+    ENTITYFLAG_28                       = 1 << 28,
+    ENTITYFLAG_29                       = 1 << 29,
+    ENTITYFLAG_HAS_LOD                  = 1 << 30,
+    ENTITYFLAG_31                       = 1 << 31
 };
 BITMASK_ENUM_OPERATORS(eEntityFlags);
 
-enum eEntityFlags2 : u32
+enum eEntityFlags2 : s32
 {
     // Entity types:
     //   Building        = 0x40  (1)
@@ -39,9 +54,37 @@ enum eEntityFlags2 : u32
     //   Interior        = 0x200 (8)
     //   Particle System = 0x280 (10)
     ENTITY_TYPE_MASK              = 0x3C0,
+    ENTITYFLAG2_0                 = 1 << 0,
+    ENTITYFLAG2_1                 = 1 << 1,
+    ENTITYFLAG2_2                 = 1 << 2,
+    ENTITYFLAG2_3                 = 1 << 3,
+    ENTITYFLAG2_4                 = 1 << 4,
+    ENTITYFLAG2_5                 = 1 << 5,
+    ENTITYFLAG2_6                 = 1 << 6,
+    ENTITYFLAG2_7                 = 1 << 7,
+    ENTITYFLAG2_8                 = 1 << 8,
+    ENTITYFLAG2_9                 = 1 << 9,
+    ENTITYFLAG2_10                = 1 << 10,
+    ENTITYFLAG2_11                = 1 << 11,
+    ENTITYFLAG2_12                = 1 << 12,
+    ENTITYFLAG2_13                = 1 << 13,
+    ENTITYFLAG2_14                = 1 << 14,
     ENTITYFLAG2_IS_INTERIOR       = 1 << 15,
+    ENTITYFLAG2_16                = 1 << 16,
+    ENTITYFLAG2_17                = 1 << 17,
+    ENTITYFLAG2_18                = 1 << 18,
+    ENTITYFLAG2_19                = 1 << 19,
+    ENTITYFLAG2_20                = 1 << 20,
     ENTITYFLAG2_IS_ON_FIRE        = 1 << 21,
     ENTITYFLAG2_HAS_COORDS_MATRIX = 1 << 22,
+    ENTITYFLAG2_23                = 1 << 23,
+    ENTITYFLAG2_24                = 1 << 24,
+    ENTITYFLAG2_25                = 1 << 25,
+    ENTITYFLAG2_26                = 1 << 26,
+    ENTITYFLAG2_27                = 1 << 27,
+    ENTITYFLAG2_28                = 1 << 28,
+    ENTITYFLAG2_29                = 1 << 29,
+    ENTITYFLAG2_30                = 1 << 30,
     ENTITYFLAG2_HAS_BOUND_BOX     = 1 << 31
 };
 BITMASK_ENUM_OPERATORS(eEntityFlags2);

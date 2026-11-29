@@ -5,6 +5,48 @@
 #include "../../rage/base/Vector/Matrix34.h"
 #include "../../rage/base/Vector/Vector4.h"
 
+enum eEntityFlags : u32
+{
+    ENTITYFLAG_HAS_COLLISION            = 1 << 0,
+    ENTITYFLAG_IS_STATIC                = 1 << 2,
+    ENTITYFLAG_IS_WAITING_FOR_COLLISION = 1 << 3,
+    ENTITYFLAG_STATIC_PHYSICS           = 1 << 4,
+    ENTITYFLAG_IS_VISIBLE               = 1 << 5,
+    ENTITYFLAG_IS_BIG_BUILDING          = 1 << 6,
+    ENTITYFLAG_IS_SLOD                  = 1 << 7,
+    ENTITYFLAG_IS_DECAL                 = 1 << 13,
+    ENTITYFLAG_IS_ALPHA_CLIPPED         = 1 << 14,
+    ENTITYFLAG_IS_TRANSPARENT           = 1 << 15,
+    ENTITYFLAG_IS_IN_VIEW               = 1 << 18,
+    ENTITYFLAG_IS_PROC_OBJECT           = 1 << 21,
+    ENTITYFLAG_IS_FLOATINNG_PROC_OBJECT = 1 << 22,
+    ENTITYFLAG_HAS_LIGHT_SHAFT_EFFECT   = 1 << 23,
+    ENTITYFLAG_HAS_PHYSICS_INST         = 1 << 26,
+    ENTITYFLAG_IN_INTERIOR              = 1 << 27,
+    ENTITYFLAG_HAS_LOD                  = 1 << 30
+};
+BITMASK_ENUM_OPERATORS(eEntityFlags);
+
+enum eEntityFlags2 : u32
+{
+    // Entity types:
+    //   Building        = 0x40  (1)
+    //   Vehicle         = 0x80  (2)
+    //   Ped             = 0xC0  (3)
+    //   Cutscene Object = 0x100 (4)
+    //   Dummy           = 0x140 (5)
+    //   Portal          = 0x1C0 (7)
+    //   Interior        = 0x200 (8)
+    //   Particle System = 0x280 (10)
+    ENTITY_TYPE_MASK              = 0x3C0,
+    ENTITYFLAG2_IS_INTERIOR       = 1 << 15,
+    ENTITYFLAG2_IS_ON_FIRE        = 1 << 21,
+    ENTITYFLAG2_HAS_COORDS_MATRIX = 1 << 22,
+    ENTITYFLAG2_HAS_BOUND_BOX     = 1 << 31
+};
+BITMASK_ENUM_OPERATORS(eEntityFlags2);
+
+
 class CNetworkObject; // TODO: CNetworkObject
 class phInstGta;
 class CPhysical;
@@ -98,17 +140,8 @@ public:
     u8 gap_0[0x10];
     CSimpleTransform m_SimpleTransform;
     rage::Matrix34* m_TransformMatrix;
-    struct
-    {
-        u32 unk1        : 3;
-        // & 8
-        u32 m_IsStatic  : 1;
-        u32 unk2        : 1;
-        // >> 5 & 1 - visible
-        u32 m_IsVisible : 1;
-        u32 unk3        : 26;
-    } m_EntityFlags;
-    u32 m_EntityFlags2;
+    eEntityFlags m_EntityFlags;
+    eEntityFlags2 m_EntityFlags2;
     u16 m_RandomSeed; // Per entity random seed.
     u16 m_ModelIndex;
     CReference* m_References;

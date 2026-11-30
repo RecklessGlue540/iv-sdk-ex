@@ -42,7 +42,7 @@ public:
 
 public:
     static inline CQuadTreeNode*& sm_pQuadTree = **(CQuadTreeNode***)IVSDKEx::MemoryScanner::Get("CIplStore", "ms_pQuadTree", 2);
-    static inline CPool<IplDef>*& ms_pPool = **(CPool<IplDef>***)IVSDKEx::MemoryScanner::Get("CIplStore", "ms_pPool", 1);
+    static inline CPool<IplDef>*& _ms_pPool = **(CPool<IplDef>***)IVSDKEx::MemoryScanner::Get("CIplStore", "_ms_pPool", 1);
     static inline bool& gbIplsNeededAtPosn = **(bool**)IVSDKEx::MemoryScanner::Get("CIplStore", "gbIplsNeededAtPosn", 2);
     static inline rage::Vector3& gvecIplsNeededAtPosn = **(rage::Vector3**)IVSDKEx::MemoryScanner::Get("CIplStore", "gvecIplsNeededAtPosn", 4);
     static inline u32& ms_streamingId = **(u32**)IVSDKEx::MemoryScanner::Get("CIplStore", "ms_streamingId", 1);

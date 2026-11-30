@@ -25,7 +25,7 @@ namespace Pools
     CPool<CPedMoveBlendOnFoot>*& ms_PedMoveBlendPool = CPedMoveBlendOnFoot::_ms_pPool;
     CPool<CPedBase>*&            ms_PedBasePool = CPedBase::_ms_pPool;
     CPool<CQuadTreeNode>*&       ms_QuadTreeNodePool = CQuadTreeNode::_ms_pPool;
-    CPool<IplDef>*&              ms_IplDefPool = CIplStore::ms_pPool;
+    CPool<IplDef>*&              ms_IplDefPool = CIplStore::_ms_pPool;
 
     //static inline auto& ms_DummyTaskPool = **(CPool<CDummyTask>***)IVSDKEx::MemoryScanner::Get("CDummyTask", "_ms_pPool", 2);                        // TODO: CDummyTask
     //static inline auto& ms_DummyPedPool = **(CPool<CDummyPed>***)IVSDKEx::MemoryScanner::Get("CDummyPed", "_ms_pPool", 1);                           // TODO: CDummyPed

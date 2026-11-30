@@ -12,8 +12,8 @@
 
 namespace IVSDKEx
 {
-    static std::string sGameVersionStr{};
-    static std::filesystem::path sPluginWorkingDir{};
+    static std::string s_GameVersionStr{};
+    static std::filesystem::path s_PluginWorkingDir{};
 
     void MemoryScanner::Init()
     {
@@ -43,10 +43,10 @@ namespace IVSDKEx
                         VS_FIXEDFILEINFO* verInfo = (VS_FIXEDFILEINFO*)lpBuffer;
                         if(verInfo->dwSignature == 0xfeef04bd)
                         {
-                            sGameVersionStr  = std::to_string((verInfo->dwFileVersionMS >> 16) & 0xffff);
-                            sGameVersionStr += std::to_string((verInfo->dwFileVersionMS >> 0) & 0xffff);
-                            sGameVersionStr += std::to_string((verInfo->dwFileVersionLS >> 16) & 0xffff);
-                            sGameVersionStr += std::to_string((verInfo->dwFileVersionLS >> 0) & 0xffff);
+                            s_GameVersionStr  = std::to_string((verInfo->dwFileVersionMS >> 16) & 0xffff);
+                            s_GameVersionStr += std::to_string((verInfo->dwFileVersionMS >> 0) & 0xffff);
+                            s_GameVersionStr += std::to_string((verInfo->dwFileVersionLS >> 16) & 0xffff);
+                            s_GameVersionStr += std::to_string((verInfo->dwFileVersionLS >> 0) & 0xffff);
                         }
                     }
                 }
@@ -76,12 +76,12 @@ namespace IVSDKEx
                 break;
         }
 
-        sPluginWorkingDir = std::filesystem::current_path();
+        s_PluginWorkingDir = std::filesystem::current_path();
 
-        std::string versionFilePath = sPluginWorkingDir.string() + "\\" + "IVSDKEx." + sGameVersionStr + ".ini";
+        std::string versionFilePath = s_PluginWorkingDir.string() + "\\" + "IVSDKEx." + s_GameVersionStr + ".ini";
         ms_Addresses.ConfigPath = versionFilePath;
 
-        std::ifstream patternsFile(sPluginWorkingDir.string() + "\\" + "IVSDKEx.Patterns.ini");
+        std::ifstream patternsFile(s_PluginWorkingDir.string() + "\\" + "IVSDKEx.Patterns.ini");
         std::ifstream versionFile(versionFilePath);
 
         if(!versionFile.good() && !patternsFile.good())
@@ -91,20 +91,44 @@ namespace IVSDKEx
         }
 
         if(versionFile.good())
-            ReadConfigFile(versionFile);
+            ReadConfigFile(versionFile, false);
         else
-            ReadConfigFile(patternsFile);
+            ReadConfigFile(patternsFile, true);
     }
 
-    void MemoryScanner::ReadConfigFile(std::ifstream& file)
+    void MemoryScanner::ReadConfigFile(std::ifstream& file, bool isPatternsFile)
     {
+        // if the patterns file is being read twice it means an address is not in the patterns or addresses config.
+        static bool s_PatternsRead = false;
+        if(s_PatternsRead)
+            return;
+
+        FILE* fp;
+        if(isPatternsFile)
+        {
+            AllocConsole();
+            freopen_s(&fp, "CONOUT$", "w", stdout);
+            s_PatternsRead = true;
+        }
+
         std::string line;
+        std::size_t linesRead = 0;
+        std::size_t numLines = 0;
         std::string section;
         std::stringstream errors;
-        uint32_t numErrors = 0;
+        size_t numErrors = 0;
+
+        // get the number of lines to use as a progress indicator.
+        while(std::getline(file, line))
+            ++numLines;
+
+        file.clear();
+        file.seekg(0, std::ios::beg);
 
         while(std::getline(file, line))
         {
+            linesRead++;
+
             size_t start = line.find_first_not_of(" \t\r\n");
 
             if(start == std::string::npos)
@@ -167,6 +191,9 @@ namespace IVSDKEx
                     // pattern
                     else
                     {
+                        float progress = ((float)linesRead / (float)numLines) * 100.0f;
+                        printf("[IVSDKEX] (%.3f%%) Scanning pattern for section \"%s\" and key \"%s\"\n", progress, section.c_str(), key.c_str());
+
                         hook::pattern pattern;
                         bool foundMatches = false;
                         // multiple patterns
@@ -180,6 +207,7 @@ namespace IVSDKEx
                                 if(start != std::string::npos)
                                 {
                                     std::string patternStr = value.substr(start, end - start + 1);
+
                                     pattern = hook::pattern(patternStr);
                                     foundMatches = foundMatches || !pattern.empty();
 
@@ -194,6 +222,9 @@ namespace IVSDKEx
                         // one pattern
                         else
                         {
+                            float progress = ((float)linesRead / (float)numLines) * 100.0f;
+                            printf("[IVSDKEX] (%.3f%%) Scanning pattern for section \"%s\" and key \"%s\"\n", progress, section.c_str(), key.c_str());
+
                             pattern = hook::pattern(value);
                             foundMatches = foundMatches || !pattern.empty();
 
@@ -218,9 +249,22 @@ namespace IVSDKEx
         {
             std::string errorsStr = "No matches were found for the following pattern section key pairs:\n";
             errorsStr.append(errors.str());
-            errorsStr.append("\nGame Version: ").append(sGameVersionStr);
+            errorsStr.append("\nGame Version: ").append(s_GameVersionStr);
             MessageBoxA(nullptr, errorsStr.c_str(), "IVSDKEx", MB_ICONERROR);
+
+            if(isPatternsFile)
+            {
+                freopen_s(&fp, "NUL", "w", stdout);
+                FreeConsole();
+            }
+
             std::abort();
+        }
+
+        if(isPatternsFile)
+        {
+            freopen_s(&fp, "NUL", "w", stdout);
+            FreeConsole();
         }
     }
 
@@ -235,7 +279,7 @@ namespace IVSDKEx
         }
 
         std::ifstream patternsFile("IVSDKEx.Patterns.ini");
-        ReadConfigFile(patternsFile);
+        ReadConfigFile(patternsFile, true);
 
         if(ms_Addresses.Map.contains(mapKey))
         {

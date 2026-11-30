@@ -18,7 +18,7 @@ namespace IVSDKEx
 
     private:
         static void Init();
-        static void ReadConfigFile(std::ifstream& file);
+        static void ReadConfigFile(std::ifstream& file, bool isPatternsFile);
 
     private:
         struct AddressMapKey

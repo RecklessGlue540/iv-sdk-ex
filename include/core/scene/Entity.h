@@ -4,6 +4,9 @@
 #include "../renderer/GtaDrawable.h"
 #include "../../rage/base/Vector/Matrix34.h"
 #include "../../rage/base/Vector/Vector4.h"
+#include <stdlib.h>
+
+#define ENTITY_TYPE_MASK (0xFF << 6)
 
 enum eEntityFlags : s32
 {
@@ -44,26 +47,24 @@ BITMASK_ENUM_OPERATORS(eEntityFlags);
 
 enum eEntityFlags2 : s32
 {
-    // Entity types:
-    //   Building        = 0x40  (1)
-    //   Vehicle         = 0x80  (2)
-    //   Ped             = 0xC0  (3)
-    //   Cutscene Object = 0x100 (4)
-    //   Dummy           = 0x140 (5)
-    //   Portal          = 0x1C0 (7)
-    //   Interior        = 0x200 (8)
-    //   Particle System = 0x280 (10)
-    ENTITY_TYPE_MASK              = 0x3C0,
     ENTITYFLAG2_0                 = 1 << 0,
     ENTITYFLAG2_1                 = 1 << 1,
     ENTITYFLAG2_2                 = 1 << 2,
     ENTITYFLAG2_3                 = 1 << 3,
     ENTITYFLAG2_4                 = 1 << 4,
     ENTITYFLAG2_5                 = 1 << 5,
-    ENTITYFLAG2_6                 = 1 << 6,
-    ENTITYFLAG2_7                 = 1 << 7,
-    ENTITYFLAG2_8                 = 1 << 8,
-    ENTITYFLAG2_9                 = 1 << 9,
+
+    ENTITYFLAG2_TYPE_BUILDING        = 1 << 6,
+    ENTITYFLAG2_TYPE_VEHICLE         = 2 << 6,
+    ENTITYFLAG2_TYPE_PED             = 3 << 6,
+    ENTITYFLAG2_TYPE_CUTSCENE_OBJECT = 4 << 6,
+    ENTITYFLAG2_IS_DUMMY             = 5 << 6,
+    ENTITYFLAG2_TYPE_6               = 6 << 6,
+    ENTITYFLAG2_TYPE_PORTAL          = 7 << 6,
+    ENTITYFLAG2_TYPE_INTERIOR        = 8 << 6,
+    ENTITYFLAG2_TYPE_9               = 9 << 6,
+    ENTITYFLAG2_TYPE_PARTICLE_SYSTEM = 10 << 6,
+
     ENTITYFLAG2_10                = 1 << 10,
     ENTITYFLAG2_11                = 1 << 11,
     ENTITYFLAG2_12                = 1 << 12,
@@ -106,6 +107,53 @@ VALIDATE_SIZE(CSimpleTransform, 0x10);
 class CEntity
 {
 public:
+    void Construct()
+    {
+        vft = ms_pVFT;
+        memset(gap_4, 0, sizeof(gap_4));
+
+        m_SimpleTransform = CSimpleTransform();
+        m_TransformMatrix = nullptr;
+
+        m_EntityFlags  = ENTITYFLAG_IS_VISIBLE | ENTITYFLAG_31;
+        m_EntityFlags2 = ENTITYFLAG2_2 | ENTITYFLAG2_3 | ENTITYFLAG2_11;
+
+        m_RandomSeed = rand();
+        m_ModelIndex = 0xFFFF;
+
+        m_References = nullptr;
+        m_DrawableReference = nullptr;
+        m_PhysicsInst = nullptr;
+        m_NetworkObject = nullptr;
+
+        m_ScanCode = 0;
+
+        m_RoomIndex = 63;
+        m_Interior = -1;
+
+        field_41 = 0;
+        field_42 = -1;
+        field_44 = -1;
+        field_46 = 0;
+
+        m_Lod = nullptr;
+        m_NumParentLods = 0;
+        m_DrawDistance = 0.0f;
+
+        field_54 = 0;
+        m_Unknown_58 = 0;
+        m_AmbientScale = 255;
+        m_Alpha = 255;
+
+        field_5C = 0;
+        field_5E = 0;
+        field_60 = -1;
+
+        field_62 = 0;
+        field_64 = -1;
+        field_68 = -1;
+    }
+
     void RegisterReference(CEntity** entity)
     {
         CReference* ref = CReferences::pEmptyList;
@@ -180,7 +228,8 @@ public:
     }
 
 public:
-    u8 gap_0[0x10];
+    u32* vft;
+    u8 gap_4[0xC];
     CSimpleTransform m_SimpleTransform;
     rage::Matrix34* m_TransformMatrix;
     eEntityFlags m_EntityFlags;
@@ -192,19 +241,27 @@ public:
     phInstGta* m_PhysicsInst; // Cars have fraginst, peds have phinst.
     u32 m_ScanCode;
     u8 m_RoomIndex;
-    u8 gap[0x7];
-    u32 m_Interior; // Handle of the interior this entity is in in the CInteriorInst pool.
+    s8 field_41;
+    s16 field_42;
+    s16 field_44;
+    s16 field_46;
+    s32 m_Interior; // Handle of the interior this entity is in in the CInteriorInst pool.
     CEntity* m_Lod;
     float m_DrawDistance;
-    u8 gap_54[0x4];
-    u32 m_Unknown1     : 24;
+    s32 field_54;
+    u32 m_Unknown_58   : 24;
     u32 m_AmbientScale : 8;
-    u8 gap_5C[0x5];
-    u8 m_NumParentLods;
-    u8 gap_62;
+    s16 field_5C;
+    s16 field_5E;
+    s8 field_60;
+    u8 m_NumParentLods; // Number of entities that use th_s entity as a lod.
+    u8 field_62;
     u8 m_Alpha;
-    u8 gap_64[0x8];
+    s32 field_64;
+    s32 field_68;
     CNetworkObject* m_NetworkObject;
+
+    static inline u32* ms_pVFT = (u32*)IVSDKEx::MemoryScanner::GetVTable(".?AVCEntity@@");
 };
 VALIDATE_SIZE(CEntity, 0x70);
 VALIDATE_OFFSET(CEntity, m_DrawDistance, 0x50);

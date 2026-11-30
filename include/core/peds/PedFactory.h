@@ -3,14 +3,6 @@
 #include "Ped.h"
 #include "DummyPed.h"
 
-class CControlledByInfo
-{
-public:
-    bool m_IsControlledByNetwork;
-    bool m_IsPlayer;
-};
-
-
 class CPedFactory
 {
 public:

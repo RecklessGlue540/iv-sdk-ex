@@ -15,9 +15,27 @@ class CPedMoveBlendOnFoot;
 class CPedBase;
 
 
+class CControlledByInfo
+{
+public:
+    bool m_IsControlledByNetwork;
+    bool m_IsPlayer;
+};
+
+
 class CPed : public CPhysical
 {
 public:
+    inline void Construct(const CPed& cloneFromPed)
+    {
+        ms_pCtor_1(this, cloneFromPed);
+    }
+
+    inline void Construct(const CControlledByInfo& controlledBy, s32 modelIndex)
+    {
+        ms_pCtor_2(this, controlledBy, modelIndex);
+    }
+
     __forceinline CControl* GetPlayerControls()
     {
         return ms_pGetPlayerControls(this);
@@ -191,8 +209,10 @@ private:
     static inline u32 ms_VersionOffset  = IVSDKEx::GetGameVersion() > 1080 ? -0x10 : 0;
     //static inline auto ms_pProcessWeaponSwitch = (void(__thiscall*)(CPed*))IVSDKEx::MemoryScanner::Get("CPed", "ProcessWeaponSwitch");
     //static inline auto ms_pProcessHeading      = (void(__thiscall*)(CPed*))IVSDKEx::MemoryScanner::Get("CPed", "ProcessHeading");
-    static inline auto ms_pGetPlayerControls    = (CControl*(__thiscall*)(CPed*))IVSDKEx::MemoryScanner::Get("CPed", "GetPlayerControls");
-    static inline auto ms_pGetVehicle          = (CVehicle*(__thiscall*)(CPed*))IVSDKEx::MemoryScanner::Get("CPed", "GetVehicle");
+    static inline auto ms_pCtor_1            = (void(__thiscall*)(CPed*, const CPed&))IVSDKEx::MemoryScanner::Get("CPed", "ctor_1");
+    static inline auto ms_pCtor_2            = (void(__thiscall*)(CPed*, const CControlledByInfo&, s32))IVSDKEx::MemoryScanner::Get("CPed", "ctor_2");
+    static inline auto ms_pGetPlayerControls = (CControl*(__thiscall*)(CPed*))IVSDKEx::MemoryScanner::Get("CPed", "GetPlayerControls");
+    static inline auto ms_pGetVehicle        = (CVehicle*(__thiscall*)(CPed*))IVSDKEx::MemoryScanner::Get("CPed", "GetVehicle");
 };
 VALIDATE_SIZE(CPed, 0xF00);
 VALIDATE_OFFSET(CPed, m_ClimbAnimRate, 0x278);

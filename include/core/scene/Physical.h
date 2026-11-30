@@ -9,6 +9,11 @@ namespace rage { class phConstrainedCollider; }
 class CPhysical : public CDynamicEntity
 {
 public:
+    inline void Construct()
+    {
+        ms_pCtor(this);
+    }
+
     __forceinline void ActivatePhysics()
     {
         ms_pActivatePhysics(this);
@@ -74,6 +79,7 @@ public:
     u8 gap_1FC[0x14];
 
 private:
+    static inline auto ms_pCtor = (void(__thiscall*)(CPhysical*))IVSDKEx::MemoryScanner::Get("CPhysical", "ctor");
     static inline auto ms_pActivatePhysics = (rage::phConstrainedCollider*(__thiscall*)(CPhysical*))IVSDKEx::MemoryScanner::Get("CPhysical", "ActivatePhysics");
     static inline auto ms_pDeActivatePhysics = (rage::phConstrainedCollider*(__thiscall*)(CPhysical*))IVSDKEx::MemoryScanner::Get("CPhysical", "DeActivatePhysics");
     static inline auto ms_pGetConstrainedCollider = (rage::phConstrainedCollider*(__thiscall*)(CPhysical*))IVSDKEx::MemoryScanner::Get("CPhysical", "GetCollider");

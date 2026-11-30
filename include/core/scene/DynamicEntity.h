@@ -7,9 +7,14 @@ class CAnimBlender; // TODO: CAnimBlender
 class CDynamicEntity : public CEntity
 {
 public:
+    inline void Construct()
+    {
+        ms_pCtor(this);
+    }
+
     u8 gap_70[0x8];
     CAnimBlender* m_Anim;
-    u8 gap_7c[0x94];
+    u8 gap_7C[0x94];
 
     // Used for reading bone positions e.g. seat locations.
     __forceinline rage::Matrix34* GetLocalMtx(u32 boneID)
@@ -23,6 +28,7 @@ public:
     }
 
 private:
+    static inline auto ms_pCtor            = (void(__thiscall*)(CDynamicEntity*))IVSDKEx::MemoryScanner::Get("CDynamicEntity", "ctor");
     static inline auto ms_pGetLocalMtx     = (rage::Matrix34*(__thiscall*)(CDynamicEntity*, u32))IVSDKEx::MemoryScanner::Get("CDynamicEntity", "GetLocalMtx");
     static inline auto ms_pBlendAnimation  = (u32* (__thiscall*)(void*, u32, u32, u32, u32, float))IVSDKEx::MemoryScanner::Get("CDynamicEntity", "BlendAnimation");
 };

@@ -25,6 +25,11 @@ enum eHierarchyId : s32
 class CVehicle : public CPhysical
 {
 public:
+    inline void Construct()
+    {
+        ms_pCtor(this);
+    }
+
     __forceinline void Fix()
     {
         ((void(__thiscall*)(CVehicle*))(*(void***)this)[101])(this);
@@ -708,6 +713,7 @@ private:
     */
 private:
     static inline u32 ms_VersionOffset = IVSDKEx::GetGameVersion() > 1080 ? -0x50 : 0;
+    static inline auto ms_pCtor                   = (void(__thiscall*)(CVehicle*))IVSDKEx::MemoryScanner::Get("CVehicle", "ctor");
     //static inline auto ms_pProcessDirtLevel       = (void(__thiscall*)(CVehicle*))(IVSDKEx::MemoryScanner::Get("CVehicle", "ProcessDirtLevel"));
     static inline auto ms_pGetVehicleLightsStatus = (u8(__thiscall*)(CVehicle*))(IVSDKEx::MemoryScanner::Get("CVehicle", "GetVehicleLightsStatus"));
     //static inline auto ms_pProcessRespot          = (void(__thiscall*)(CVehicle*, float))(IVSDKEx::MemoryScanner::Get("CVehicle", "ProcessRespotCounter"));

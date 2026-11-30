@@ -8,6 +8,17 @@ class CWeapon; // TODO: CWeapon
 class CObject : public CPhysical
 {
 public:
+    inline void Construct()
+    {
+        ms_pCtor_1(this);
+    }
+
+    inline void Construct(s32 modelIndex, bool initAnimations, bool initPhysics)
+    {
+        ms_pCtor_2(this, modelIndex, initAnimations, initPhysics);
+    }
+
+public:
     s32 m_Flags;
     s32 field_214;
     s8 gap_218[0x8];
@@ -37,6 +48,10 @@ public:
     u8 gap_290[0x90];
 
     static inline auto& _ms_pPool = **(CPool<CObject>***)IVSDKEx::MemoryScanner::Get("CObject", "_ms_pPool", 2);
+
+private:
+    static inline auto ms_pCtor_1 = (void(__thiscall*)(CObject*))IVSDKEx::MemoryScanner::Get("CObject", "ctor_1");
+    static inline auto ms_pCtor_2 = (void(__thiscall*)(CObject*, s32, bool, bool))IVSDKEx::MemoryScanner::Get("CObject", "ctor_2");
 };
 VALIDATE_SIZE(CObject, 0x320);
 VALIDATE_OFFSET(CObject, m_Scale, 0x250);

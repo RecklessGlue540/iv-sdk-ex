@@ -6,13 +6,12 @@
 
 class TaskExample : public Plugin<TaskExample>
 {
-public:
     void Init() override
     {
-        IVSDKEx::GameEvents::ProcessScripts::Register(TasksLoop);
+        IVSDKEx::GameEvents::ProcessScripts::Register(Process);
     }
 
-    static void TasksLoop()
+    static void Process()
     {
         if(ScriptNatives::IS_GAME_KEYBOARD_KEY_JUST_PRESSED(KEY_L))
         {
@@ -24,8 +23,7 @@ public:
                 CTheScripts::GivePedScriptedTask(Pools::ms_PedPool->GetIndex(CWorld::FindPlayerPed()), task, 26);
             }
         }
-
-        if(ScriptNatives::IS_GAME_KEYBOARD_KEY_JUST_PRESSED(KEY_K))
+        else if(ScriptNatives::IS_GAME_KEYBOARD_KEY_JUST_PRESSED(KEY_K))
         {
             auto task = new CTaskComplexDie(nullptr, WEAPON_UNARMED, (AnimGroupId)44, (AnimId)190, 4.0, 0.0, true);
             if(task)
@@ -41,4 +39,4 @@ public:
     }
 
     static inline uint8_t msThreadDummy[256];
-} gTaskExample;
+} gInstance;

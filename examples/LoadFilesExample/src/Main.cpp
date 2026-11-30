@@ -20,4 +20,4 @@ class LoadFilesExample : public Plugin<LoadFilesExample>
         // load mods.img from the mods folder
         CStreamingEngine::AddImageToList("mods/mods.img", 0, -1);
     }
-} gLoadFilesExample;
+} gInstance;

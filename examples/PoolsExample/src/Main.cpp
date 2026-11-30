@@ -5,15 +5,14 @@
 
 class PoolsExample : public Plugin<PoolsExample>
 {
-public:
     void Init() override
     {
-        IVSDKEx::GameEvents::ProcessScripts::Register(PoolExample1);
-        IVSDKEx::GameEvents::ProcessScripts::Register(PoolExample2);
+        IVSDKEx::GameEvents::ProcessScripts::Register(ProcessPeds);
+        IVSDKEx::GameEvents::ProcessScripts::Register(ProcessCars);
     }
 
     // set all peds to 100% accuracy and firerate, with natives
-    static void PoolExample1()
+    static void ProcessPeds()
     {
         auto pool = CPed::_ms_pPool;
         for(uint32_t i = 0; i < pool->m_Count; i++)
@@ -28,7 +27,7 @@ public:
     }
 
     // make all romans taxis fly up
-    static void PoolExample2()
+    static void ProcessCars()
     {
         int index;
         auto mdlinfo = (CVehicleModelInfo*)CModelInfo::GetModelInfo("rom", &index);
@@ -48,4 +47,4 @@ public:
             }
         }
     }
-} gPoolsExample;
+} gInstance;

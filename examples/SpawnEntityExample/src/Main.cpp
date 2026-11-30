@@ -10,7 +10,7 @@ class SpawnEntityExample : public Plugin<SpawnEntityExample>
         IVSDKEx::GameEvents::ProcessScripts::Register(Process);
     }
 
-    static inline rage::Matrix34 GetSpawnMatrixForObject(float heightOffset)
+    static rage::Matrix34 GetSpawnMatrixForObject(float heightOffset)
     {
             rage::Matrix34 mtx = gCamSys.m_Manager.m_FinalCam->m_Frame.m_WorldMatrix.GetMatrix34();
 
@@ -38,7 +38,7 @@ class SpawnEntityExample : public Plugin<SpawnEntityExample>
         // Spawn a car when K is pressed
         if(ScriptNatives::IS_GAME_KEYBOARD_KEY_JUST_PRESSED(KEY_K))
         {
-            s32 modelIndex; 
+            s32 modelIndex = -1; 
             auto modelInfo = CModelInfo::GetModelInfo("admiral", &modelIndex);
 
             CStreaming::RequestObject(modelIndex, CModelInfo::ms_streamingId, 0);
@@ -50,7 +50,7 @@ class SpawnEntityExample : public Plugin<SpawnEntityExample>
         // Spawn a ped when L is pressed
         else if(ScriptNatives::IS_GAME_KEYBOARD_KEY_JUST_PRESSED(KEY_L))
         {
-            s32 modelIndex;
+            s32 modelIndex = -1;
             auto modelInfo = CModelInfo::GetModelInfo("m_y_multiplayer", &modelIndex);
 
             CStreaming::RequestObject(modelIndex, CModelInfo::ms_streamingId, 0);

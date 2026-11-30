@@ -4,14 +4,13 @@
 
 class PadExample : public Plugin<PadExample>
 {
-public:
     void Init() override
     {
-        IVSDKEx::GameEvents::ProcessScripts::Register(PadExampleLoop);
+        IVSDKEx::GameEvents::ProcessScripts::Register(Process);
     }
 
     // launch player when jump is held
-    static void PadExampleLoop()
+    static void Process()
     {
         auto ped = CWorld::GetPlayerInfo(CWorld::MainPlayer)->GetPlayerPed();
         if(ped)
@@ -27,4 +26,4 @@ public:
             }
         }
     }
-} gPadExample;
+} gInstance;

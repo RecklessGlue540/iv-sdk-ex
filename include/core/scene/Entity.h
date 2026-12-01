@@ -2,8 +2,10 @@
 
 #include "References.h"
 #include "../renderer/GtaDrawable.h"
+#include "../utils/Box.h"
 #include "../../rage/base/Vector/Matrix34.h"
 #include "../../rage/base/Vector/Vector4.h"
+#include "../../rage/base/Rect.h"
 #include <stdlib.h>
 
 #define ENTITY_TYPE_MASK (0xFF << 6)
@@ -212,19 +214,222 @@ public:
         }
     }
 
-    void SetMatrix(rage::Matrix34* mat, bool dontUpdatePhysicsMatrix, bool immediately)
+    // Virtual functions:
+
+    inline void SetMatrix(const rage::Matrix34& mtx, bool dontUpdatePhysicsMatrix, bool immediately)
     {
-        ((void(__thiscall*)(CEntity*, rage::Matrix34*, bool, bool))(*(void***)this)[1])(this, mat, dontUpdatePhysicsMatrix, immediately);
+        auto fn = (void (__thiscall*)(CEntity*, const rage::Matrix34&, bool, bool))vft[1];
+        fn(this, mtx, dontUpdatePhysicsMatrix, immediately);
     }
 
-    void SetPosition(rage::Vector4& position, bool dontUpdatePhysicsMatrix, bool immediately)
+    inline void SetPosition(const rage::Vector3& pos, bool dontUpdatePhysicsMatrix, bool immediately)
     {
-        ((void(__thiscall*)(CEntity*, rage::Vector4&, bool, bool))(*(void***)this)[2])(this, position, dontUpdatePhysicsMatrix, immediately);
+        auto fn = (void (__thiscall*)(CEntity*, const rage::Vector3&, bool, bool))vft[2];
+        fn(this, pos, dontUpdatePhysicsMatrix, immediately);
     }
 
-    void AddToDrawListBuckets(u32 bucketTypes, u32 flags, u8 alpha, u32 a4)
+    inline void SetHeading(float heading)
     {
-        ((void(__thiscall*)(CEntity*, u32, u32, u8, u32))(*(void***)this)[35])(this, bucketTypes, flags, alpha, a4);
+        auto fn = (void (__thiscall*)(CEntity*, float))vft[3];
+        fn(this, heading);
+    }
+
+    // Adds this entity to the world.
+    inline void Add()
+    {
+        auto fn = (void (__thiscall*)(CEntity*))vft[4];
+        fn(this);
+    }
+
+    // Adds this entity to the world, using the rect as its 2D bounds.
+    inline void AddWithRect(const CRect& rect)
+    {
+        auto fn = (void (__thiscall*)(CEntity*, const CRect& rect))vft[5];
+        fn(this, rect);
+    }
+
+    // Removes this entity from the world.
+    inline void Remove()
+    {
+        auto fn = (void (__thiscall*)(CEntity*))vft[6];
+        fn(this);
+    }
+
+    // Adds this entity to its interior (m_Interior).
+    inline void AddToInterior()
+    {
+        auto fn = (void (__thiscall*)(CEntity*))vft[7];
+        fn(this);
+    }
+
+    // Removes this entity from its interior (m_Interior).
+    inline void RemoveFromInterior()
+    {
+        auto fn = (void (__thiscall*)(CEntity*))vft[8];
+        fn(this);
+    }
+
+    inline bool GetIsTypeCutscenePed() const
+    {
+        auto fn = (bool (__thiscall*)(const CEntity*))vft[9];
+        fn(this);
+    }
+
+    inline bool GetIsTypeCutsceneVehicle() const
+    {
+        auto fn = (bool (__thiscall*)(const CEntity*))vft[10];
+        fn(this);
+    }
+
+    inline bool GetIsTypeCutsceneObject() const
+    {
+        auto fn = (bool (__thiscall*)(const CEntity*))vft[11];
+        fn(this);
+    }
+
+    inline void SetIsVisible(bool visible)
+    {
+        auto fn = (void(__thiscall*)(CEntity*, bool))vft[12];
+        fn(this, visible);
+    }
+
+    inline bool CanBeDeleted() const
+    {
+        auto fn = (bool (__thiscall*)(const  CEntity*))vft[13];
+        return fn(this);
+    }
+
+    inline void SetModelIndex(s32 modelIndex)
+    {
+        auto fn = (void(__thiscall*)(CEntity*, s32))vft[14];
+        fn(this, modelIndex);
+    }
+
+    inline void SetModelByName(const char* modelName)
+    {
+        auto fn = (void (__thiscall*)(CEntity*, const char*))vft[15];
+        fn(this, modelName);
+    }
+
+    // Initializes this entity's drawing data.
+    inline bool CreateDrawable()
+    {
+        auto fn = (bool (__thiscall*)(CEntity*))vft[16];
+        fn(this);
+    }
+
+    // Frees this entity's drawing data.
+    inline void DeleteDrawable()
+    {
+        auto fn = (void (__thiscall*)(CEntity*))vft[17];
+        fn(this);
+    }
+
+    // Gets the center of the bounding sphere in world space.
+    inline void GetBoundCentre(rage::Vector3& boundCentre) const
+    {
+        auto fn = (void (__thiscall*)(const CEntity*, rage::Vector3&))vft[20];
+        fn(this, boundCentre);
+    }
+
+    // Gets the radius of the bounding sphere.
+    inline float GetBoundRadius() const
+    {
+        auto fn = (void (__thiscall*)(const CEntity*))vft[22];
+        fn(this);
+    }
+
+    // Gets the center of the bounding sphere and returns the radius.
+    inline float GetBoundCentreAndRadius(rage::Vector3& boundCentre) const
+    {
+        auto fn = (float (__thiscall*)(const CEntity*, rage::Vector3&))vft[23];
+        return fn(this, boundCentre);
+    }
+
+    inline rage::Vector3& GetBoundingBoxMin() const
+    {
+        auto fn = (rage::Vector3& (__thiscall*)(const CEntity*))vft[24];
+        return fn(this);
+    }
+
+    inline rage::Vector3& GetBoundingBoxMax() const
+    {
+        auto fn = (rage::Vector3& (__thiscall*)(const CEntity*))vft[25];
+        return fn(this);
+    }
+
+    // Gets a 2D bounding box in the XY axis.
+    inline void GetBoundRect(CRect& rect) const
+    {
+        auto fn = (void (__thiscall*)(const CEntity*, CRect&))vft[26];
+        fn(this, rect);
+    }
+
+    // Gets the bounding box in world space.
+    inline void GetBoundBox(CBox& box) const
+    {
+        auto fn = (void (__thiscall*)(const CEntity*, CBox&))vft[27];
+        fn(this, box);
+    }
+
+    inline void Teleport(const rage::Vector3& pos, float heading, bool abortTasks)
+    {
+        auto fn = (void (__thiscall*)(CEntity*, const rage::Vector3&, float, bool))vft[31];
+        fn(this, pos, heading, abortTasks);
+    }
+
+    // Creates the draw commands to draw this entity.
+    inline void AddToDrawListBuckets(u32 bucketTypes, u32 flags, u8 alpha, u32 a4)
+    {
+        auto fn = (void (__thiscall*)(CEntity*, u32, u32, u8, u32))vft[35];
+        fn(this, bucketTypes, flags, alpha, a4);
+    }
+
+    inline void FlagToDestroyWhenNextProcessed()
+    {
+        auto fn = (void (__thiscall*)(CEntity*))vft[38];
+        fn(this);
+    }
+
+    inline void GetLockOnTargetAimAtPos(rage::Vector3& aimPos) const
+    {
+        auto fn = (void (__thiscall*)(const CEntity*, rage::Vector3&))vft[39];
+        fn(this, aimPos);
+    }
+
+    // Initializes this entity's physics data.
+    inline void InitPhys()
+    {
+        auto fn = (void (__thiscall*)(CEntity*))vft[42];
+        fn(this);
+    }
+
+    // Adds this entity's physics instance to the physics simulation.
+    inline void AddPhysics()
+    {
+        auto fn = (void (__thiscall*)(CEntity*))vft[43];
+        fn(this);
+    }
+
+    // Removes this entity's physics instance to the physics simulation.
+    inline void RemovePhysics()
+    {
+        auto fn = (void (__thiscall*)(CEntity*))vft[44];
+        fn(this);
+    }
+
+    // Updates the location of this entity's physics instance.
+    inline void RemoveAndAddPhysics(bool a1)
+    {
+        auto fn = (void (__thiscall*)(CEntity*, bool))vft[45];
+        fn(this, a1);
+    }
+
+    // Fills `exclusionList` with all entities associated with this entity.
+    inline void GeneratePhysExclusionList(CEntity** exclusionList, u32& exclusionListSize, u32 maxExclusionListSize, CEntity* optionalExclude = nullptr)
+    {
+        auto fn = (void (__thiscall*)(CEntity*, CEntity**, u32&, u32, CEntity*))vft[46];
+        fn(this, exclusionList, exclusionListSize, maxExclusionListSize, optionalExclude);
     }
 
 public:

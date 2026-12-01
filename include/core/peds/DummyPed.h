@@ -34,7 +34,7 @@ public:
 
 public:
     CPedBase* m_PedBase;
-    s8 field_114;
+    bool m_OwnsPedBase;
     CObject* m_WeaponObject;
     s8 field_11C;
     AnimGroupId m_FallbackAnimGroup;

@@ -12,10 +12,6 @@ public:
         ms_pCtor(this);
     }
 
-    u8 gap_70[0x8];
-    CAnimBlender* m_Anim;
-    u8 gap_7C[0x94];
-
     // Used for reading bone positions e.g. seat locations.
     __forceinline rage::Matrix34* GetLocalMtx(u32 boneID)
     {
@@ -26,6 +22,11 @@ public:
     {
         return ms_pBlendAnimation(m_Anim, animGroupId, animId, flags, a4, a5);
     }
+
+public:
+    u8 gap_70[0x8];
+    CAnimBlender* m_Anim;
+    u8 gap_7C[0x94];
 
 private:
     static inline auto ms_pCtor            = (void(__thiscall*)(CDynamicEntity*))IVSDKEx::MemoryScanner::Get("CDynamicEntity", "ctor");

@@ -36,6 +36,8 @@ public:
         ms_pCtor_2(this, controlledBy, modelIndex);
     }
 
+    // Getters:
+
     __forceinline CControl* GetPlayerControls()
     {
         return ms_pGetPlayerControls(this);
@@ -44,16 +46,6 @@ public:
     __forceinline CVehicle* GetVehicle()
     {
         return ms_pGetVehicle(this);
-    }
-
-    __forceinline void SetHealth(float health, int unk)
-    {
-        ((void(__thiscall*)(CPed*, float, int))(*(void***)this)[61])(this, health, unk);
-    }
-
-    __forceinline void AddHealth(float health)
-    {
-        ((void(__thiscall*)(CPed*, float))(*(void***)this)[62])(this, health);
     }
 
     __forceinline CPedWeaponMgr& GetWeaponMgr()
@@ -126,17 +118,50 @@ public:
         FIXUP_OFFSET(CPlayerGfxData*, m_PlayerGfxData, ms_VersionOffset);
     }
 
-    /*
-    __forceinline void ProcessWeaponSwitch()
+    // Virtual functions:
+
+    inline bool IsPlayerPed() const
     {
-        ms_pProcessWeaponSwitch(this);
+        auto fn = (bool (__thiscall*)(const CPed*))vft[74];
+        return fn(this);
     }
 
-    __forceinline void ProcessHeading()
+    inline s32 GetPhoneModelIndex() const
     {
-        ms_pProcessHeading(this);
+        auto fn = (s32 (__thiscall*)(const CPed*))vft[75];
+        return fn(this);
     }
-    */
+
+    inline rage::Vector3& GetPhoneAttachPosOffset() const
+    {
+        auto fn = (rage::Vector3& (__thiscall*)(const CPed*))vft[76];
+        return fn(this);
+    }
+
+    inline rage::Vector3& GetPhoneAttachRotOffset() const
+    {
+        auto fn = (rage::Vector3& (__thiscall*)(const CPed*))vft[77];
+        return fn(this);
+    }
+
+    inline void SetPhoneModelIndex(s32 modelIndex)
+    {
+        auto fn = (void (__thiscall*)(CPed*, s32))vft[78];
+        fn(this, modelIndex);
+    }
+
+    inline void SetPhoneAttachPosOffset(const rage::Vector3& posOffset)
+    {
+        auto fn = (void (__thiscall*)(CPed*, const rage::Vector3&))vft[79];
+        return fn(this, posOffset);
+    }
+
+    inline void SetPhoneAttachRotOffset(const rage::Vector3& rotOffset)
+    {
+        auto fn = (void (__thiscall*)(const CPed*, const rage::Vector3&))vft[80];
+        return fn(this, rotOffset);
+    }
+
 public:
     u8 m_Dead;
     u8 m_Injured;

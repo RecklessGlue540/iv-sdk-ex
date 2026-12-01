@@ -72,7 +72,7 @@ class SpawnEntityExample : public Plugin<SpawnEntityExample>
 
             CObject* object = CObject::_ms_pPool->New();
             object->Construct(modelIndex, true, true);
-            object->SetMatrix(&mtx, false, true);
+            object->SetMatrix(mtx, false, true);
             CWorld::Add(object, false);
             object->ActivatePhysics();
         }

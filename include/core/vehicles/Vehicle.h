@@ -2,6 +2,7 @@
 
 #include "../peds/Ped.h"
 #include "../shaders/CustomShaderEffectVehicleFX.h"
+#include "../../rage/base/physics/ShapeTest.h"
 
 class phInstGta;
 class CCarDoor;
@@ -22,17 +23,18 @@ enum eHierarchyId : s32
     // TODO: eHierarchyId
 };
 
+enum VehicleAnimType : s32
+{
+    // TODO: VehicleAnimType
+};
+
+
 class CVehicle : public CPhysical
 {
 public:
     inline void Construct()
     {
         ms_pCtor(this);
-    }
-
-    __forceinline void Fix()
-    {
-        ((void(__thiscall*)(CVehicle*))(*(void***)this)[101])(this);
     }
 
     __forceinline void SetLiveryId(s32 liveryId)
@@ -65,25 +67,31 @@ public:
             return eHierarchyId(1);
     }
     
+    // Is `ped` the driver of this vehicle
     __forceinline bool IsDriver(CPed* ped)
     {
         return ped && m_Driver == ped;
     }
 
+    // Returns the number of wheels touching a surface.
     __forceinline u32 GetNumContactWheels() const
     {
         return ms_pGetNumContactWheels(this);
     }
 
+    // How high relative to the world ceiling is this vehicle
     __forceinline static float HeightAboveCeiling(float height, s32 flightModel)
     {
         return ms_pHeightAboveCeiling(height, flightModel);
     }
 
+    // Is `modelIndex` a law enforcment vehicle
     __forceinline static bool IsLawEnforcementCarModelIndex(u32 modelIndex)
     {
         return ms_pUsesSiren(modelIndex);
     }
+
+    // Getters:
 
     __forceinline float& GetEngineRPM()
     {
@@ -311,6 +319,134 @@ public:
     __forceinline float& GetPlanePropSpeed()
     {
         FIXUP_OFFSET(float&, m_PlanePropSpeed, ms_VersionOffset);
+    }
+
+    // Virtual functions:
+
+    inline bool IsDummy() const
+    {
+        auto fn = (bool (__thiscall*)(const CVehicle*))vft[74];
+        return fn(this);
+    }
+
+    inline bool GetCanMakeIntoDummy() const
+    {
+        auto fn = (bool (__thiscall*)(const CVehicle*))vft[75];
+        return fn(this);
+    }
+
+    inline bool TryToMakeIntoDummy(bool a1)
+    {
+        auto fn = (bool (__thiscall*)(CVehicle*, bool))vft[77];
+        return fn(this, a1);
+    }
+
+    inline bool TryToMakeFromDummy(bool a1, bool a2, const CEntity& dummyVehicle)
+    {
+        auto fn = (bool (__thiscall*)(CVehicle*, bool))vft[78];
+        return fn(this, a1);
+    }
+
+    inline bool GetDummyBlendState(float& blendState)
+    {
+        auto fn = (bool (__thiscall*)(CVehicle*, float&))vft[79];
+        return fn(this, blendState);
+    }
+
+    inline bool CanSetUpWithPretendOccupants() const
+    {
+        auto fn = (bool (__thiscall*)(const CVehicle*))vft[80];
+        return fn(this);
+    }
+
+    inline bool SetUpWithPretendOccupant()
+    {
+        auto fn = (bool (__thiscall*)(CVehicle*))vft[81];
+        return fn(this);
+    }
+
+    inline bool TryToMakePedsIntoPretendOccupants()
+    {
+        auto fn = (bool (__thiscall*)(CVehicle*))vft[82];
+        return fn(this);
+    }
+
+    inline bool TryToMakePedsFromPretendOccupants()
+    {
+        auto fn = (bool (__thiscall*)(CVehicle*))vft[83];
+        return fn(this);
+    }
+
+    inline bool FixupIntersectionWithWheelSurface(const rage::phIntersection& intersection)
+    {
+        auto fn = (bool(__thiscall*)(CVehicle*, const rage::phIntersection&))vft[84];
+        return fn(this, intersection);
+    }
+
+    inline bool WantsToBeAwake() const
+    {
+        auto fn = (bool (__thiscall*)(const CVehicle*))vft[85];
+        return fn(this);
+    }
+
+    inline bool IsInAir() const
+    {
+        auto fn = (bool (__thiscall*)(const CVehicle*))vft[89];
+        return fn(this);
+    }
+
+    inline void BlowUpCar(CEntity* perpetrator, s32 a2, bool noExplosion, s32 a4, s32 a5)
+    {
+        auto fn = (void(__thiscall*)(CVehicle*, CEntity*, s32, bool, s32, s32))vft[96];
+        fn(this, perpetrator, a2, noExplosion, a4, a5);
+    }
+
+    inline void BlowUpCarCutSceneNoExtras(bool noCamShake, s32 a2, bool noExplosion, s32 a4)
+    {
+        auto fn = (void(__thiscall*)(CVehicle*, bool, s32, bool, s32))vft[97];
+        fn(this, noCamShake, a2, noExplosion, a4);
+    }
+
+    inline void ResetSuspension()
+    {
+        auto fn = (void (__thiscall*)(const CVehicle*))vft[100];
+        fn(this);
+    }
+
+    inline void Fix()
+    {
+        auto fn = (void (__thiscall*)(CVehicle*))vft[101];
+        fn(this);
+    }
+
+    inline float GetHeightAboveRoad() const
+    {
+        auto fn = (float (__thiscall*)(const CVehicle*))vft[105];
+        return fn(this);
+    }
+
+    inline void PlayCarHorn(bool a1)
+    {
+        auto fn = (float (__thiscall*)(CVehicle*, bool))vft[106];
+        fn(this, a1);
+    }
+
+    inline bool CanPedStepOutCar(bool ignoreSpeedUpright) const
+    {
+        auto fn = (bool (__thiscall*)(const CVehicle*, bool))vft[108];
+        return fn(this, ignoreSpeedUpright);
+    }
+
+    inline bool CanPedJumpOutOfCar(const CPed& ped) const
+    {
+        auto fn = (bool (__thiscall*)(const CVehicle*, const CPed&))vft[109];
+        return fn(this, ped);
+    }
+
+    inline VehicleAnimType GetVehicleAnimType() const
+    {
+        auto fn = (VehicleAnimType(__thiscall*)(const CVehicle*))vft[110];
+        return fn(this);
     }
 
 public:

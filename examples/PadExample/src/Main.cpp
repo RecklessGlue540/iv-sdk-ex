@@ -20,7 +20,7 @@ class PadExample : public Plugin<PadExample>
             if(ped->m_PhysicsInst->m_ObjectIndex != -1 && ped->GetCollider())
             {
                 rage::Vector3 v;
-                ped->GetMoveSpeed(&v);
+                ped->GetMoveSpeed(v);
                 v.z += CTimer::m_fStepInMs * value * 10.0f;
                 ped->GetCollider()->SetVelocity(v);
             }

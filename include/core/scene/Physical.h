@@ -4,7 +4,11 @@
 #include "../../rage/base/Vector/Quaternion.h"
 #include "../../rage/base/Vector/Vector3.h"
 
-namespace rage { class phConstrainedCollider; }
+namespace rage 
+{
+    class phConstrainedCollider;
+    class phInst;
+}
 
 class CPhysical : public CDynamicEntity
 {
@@ -19,31 +23,69 @@ public:
         ms_pActivatePhysics(this);
     }
 
-    __forceinline void DeActivatePhysics()
-    {
-        ms_pDeActivatePhysics(this);
-    }
-
     __forceinline rage::phConstrainedCollider* GetCollider()
     {
         return ms_pGetConstrainedCollider(this);
     }
 
-    __forceinline rage::Vector3* GetMoveSpeed(rage::Vector3* v)
+    // Virtual functions:
+
+    inline void DeActivatePhysics()
     {
-        return ((rage::Vector3*(__thiscall*)(CPhysical*, rage::Vector3*))(*(void***)this)[59])(this, v);
+        auto fn = (void (__thiscall*)(CPhysical*))vft[55];
+        fn(this);
     }
 
-    __forceinline float GetHealth()
+    inline bool ShouldLoadCollision() const
     {
-        return ((float(__thiscall*)(CPhysical*))(*(void***)this)[63])(this);
+        auto fn = (bool (__thiscall*)(const CPhysical*))vft[56];
+        return fn(this);
     }
-    /*
-    __forceinline bool UpdatePossiblyTouchesWaterFlag()
+
+    // Updates this entity's position with the physics instance's position.
+    inline void UpdateEntityMatrix(rage::phInst& inst, bool setPreviousPosition)
     {
-        return ((char(__thiscall*)(CPhysical*))(*(void***)this)[71])(this);
+        auto fn = (bool (__thiscall*)(CPhysical*, rage::phInst&, bool))vft[57];
+        fn(this, inst, setPreviousPosition);
     }
-    */
+
+    inline rage::Vector3& GetMoveSpeed(rage::Vector3& moveSpeed) const
+    {
+        auto fn = (rage::Vector3& (__thiscall*)(const CPhysical*, rage::Vector3&))vft[59];
+        return fn(this, moveSpeed);
+    }
+
+    inline void SetHealth(float health)
+    {
+        auto fn = (void (__thiscall*)(CPhysical*, float))vft[61];
+        fn(this, health);
+    }
+
+    inline void AddHealth(float health)
+    {
+        auto fn = (void (__thiscall*)(CPhysical*, float))vft[62];
+        fn(this, health);
+    }
+
+    inline float GetHealth() const
+    {
+        auto fn = (float (__thiscall*)(const CPhysical*))vft[63];
+        return fn(this);
+    }
+
+    inline void ClearAttachment()
+    {
+        auto fn = (void (__thiscall*)(CPhysical*))vft[68];
+        fn(this);
+    }
+
+    // Deatches this entity from the entity it's currently attached to. Flags may be 1, 2 or 4.
+    inline void DettachFromEntity(s8 flags)
+    {
+        auto fn = (void (__thiscall*)(CPhysical*, s8))vft[69];
+        fn(this, flags);
+    }
+
 public:
     u8 gap_110[0x8];
     struct
@@ -81,7 +123,6 @@ public:
 private:
     static inline auto ms_pCtor = (void(__thiscall*)(CPhysical*))IVSDKEx::MemoryScanner::Get("CPhysical", "ctor");
     static inline auto ms_pActivatePhysics = (rage::phConstrainedCollider*(__thiscall*)(CPhysical*))IVSDKEx::MemoryScanner::Get("CPhysical", "ActivatePhysics");
-    static inline auto ms_pDeActivatePhysics = (rage::phConstrainedCollider*(__thiscall*)(CPhysical*))IVSDKEx::MemoryScanner::Get("CPhysical", "DeActivatePhysics");
     static inline auto ms_pGetConstrainedCollider = (rage::phConstrainedCollider*(__thiscall*)(CPhysical*))IVSDKEx::MemoryScanner::Get("CPhysical", "GetCollider");
 };
 VALIDATE_SIZE(CPhysical, 0x210);

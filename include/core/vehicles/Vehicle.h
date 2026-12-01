@@ -140,6 +140,7 @@ public:
 
     __forceinline CPed& GetPassenger(size_t index)
     {
+        assert(index < 8);
         CPed* passengers = (CPed*)((u32)&m_Passengers + ms_VersionOffset);
         return passengers[index];
     }
@@ -256,12 +257,14 @@ public:
 
     __forceinline u8& GetLight(size_t index)
     {
+        assert(index < 13);
         u8* lights = (u8*)((uintptr_t)&m_Lights + ms_VersionOffset);
         return lights[index];
     }
 
     __forceinline u8& GetSirens(size_t index)
     {
+        assert(index < 8);
         u8* sirens = (u8*)((uintptr_t)&m_Sirens + ms_VersionOffset);
         return sirens[index];
     }
@@ -289,36 +292,6 @@ public:
     __forceinline u32& GetVehicleType()
     {
         FIXUP_OFFSET(u32&, m_VehicleType, ms_VersionOffset);
-    }
-
-    __forceinline auto& GetAutomobileFlags()
-    {
-        FIXUP_OFFSET(decltype(m_AutomobileFlags)&, m_AutomobileFlags, ms_VersionOffset);
-    }
-
-    __forceinline float& GetPlaneTurn()
-    {
-        FIXUP_OFFSET(float&, m_PlaneTurn, ms_VersionOffset);
-    }
-
-    __forceinline float& GetPlaneUpDown()
-    {
-        FIXUP_OFFSET(float&, m_PlaneUpDown, ms_VersionOffset);
-    }
-
-    __forceinline float& GetPlaneRotate()
-    {
-        FIXUP_OFFSET(float&, m_PlaneRotate, ms_VersionOffset);
-    }
-
-    __forceinline float& GetPlaneThrust()
-    {
-        FIXUP_OFFSET(float&, m_PlaneThrust, ms_VersionOffset);
-    }
-
-    __forceinline float& GetPlanePropSpeed()
-    {
-        FIXUP_OFFSET(float&, m_PlanePropSpeed, ms_VersionOffset);
     }
 
     // Virtual functions:
@@ -640,10 +613,8 @@ private:
         u32 unk_11                     : 1;
         u32 m_TiresIsDestroyed         : 1;
         u32 m_PretendOccupants         : 1;
-        // Respawn passengers and Niko?
-        u32 unk_14                     : 1;
-        // Sometimes turns on when driving in reverse/braking.
-        u32 unk_15                     : 1;
+        u32 unk_14                     : 1; // Respawn passengers and Niko?
+        u32 unk_15                     : 1; // Sometimes turns on when driving in reverse/braking.
         u32 unk_16                     : 1;
         u32 unk_17                     : 1;
         u32 unk_18                     : 1;
@@ -783,53 +754,12 @@ private:
     u8 gap_1334[0x8];
     u32 m_HornCounter;
     u8 gap_1340[0x14];
+    // cat   = 0
+    // bike  = 1
+    // boat  = 2
+    // plane = 3
+    // heli  = 4
     u32 m_VehicleType;
-    u8 gap_1358[0x16C];
-    struct
-    {
-        u32 unk_0                  : 1;
-        u32 unk_1                  : 1;
-        u32 unk_2                  : 1;
-        // unused
-        u32 m_NotDamagedUpsideDown : 1;
-        u32 unk_4                  : 1;
-        u32 unk_5                  : 1;
-        u32 unk_6                  : 1;
-        u32 unk_7                  : 1;
-        u32 unk_8                  : 1;
-        u32 unk_9                  : 1;
-        u32 unk_10                 : 1;
-        u32 unk_11                 : 1;
-        u32 unk_12                 : 1;
-        u32 unk_13                 : 1;
-        u32 unk_14                 : 1;
-        u32 unk_15                 : 1;
-        u32 unk_16                 : 1;
-        u32 unk_17                 : 1;
-        u32 unk_18                 : 1;
-        u32 unk_19                 : 1;
-        u32 unk_20                 : 1;
-        u32 unk_21                 : 1;
-        u32 unk_22                 : 1;
-        u32 unk_23                 : 1;
-        u32 unk_24                 : 1;
-        u32 unk_25                 : 1;
-        u32 unk_26                 : 1;
-        u32 unk_27                 : 1;
-        u32 unk_28                 : 1;
-        u32 unk_29                 : 1;
-        u32 unk_30                 : 1;
-        u32 unk_31                 : 1;
-    } m_AutomobileFlags;
-    u8 gap_14C8[0xA38];
-    float m_PlaneTurn;
-    float m_PlaneUpDown;
-    float m_PlaneRotate;
-    float m_PlaneThrust;
-    u8 gap_1F10[0x2C];
-    float m_PlanePropSpeed;
-    u8 gap_1F40[0x190];
-    //0x260->0xB03 - gps voice (byte ptr, 0-4)
 
     /*
     __forceinline void ProcessDirtLevel()
@@ -847,8 +777,10 @@ private:
         ms_pProcessAirControl(this, a1);
     }
     */
-private:
+protected:
     static inline u32 ms_VersionOffset = IVSDKEx::GetGameVersion() > 1080 ? -0x50 : 0;
+
+private:
     static inline auto ms_pCtor                   = (void(__thiscall*)(CVehicle*))IVSDKEx::MemoryScanner::Get("CVehicle", "ctor");
     //static inline auto ms_pProcessDirtLevel       = (void(__thiscall*)(CVehicle*))(IVSDKEx::MemoryScanner::Get("CVehicle", "ProcessDirtLevel"));
     static inline auto ms_pGetVehicleLightsStatus = (u8(__thiscall*)(CVehicle*))(IVSDKEx::MemoryScanner::Get("CVehicle", "GetVehicleLightsStatus"));
@@ -858,7 +790,7 @@ private:
     static inline auto ms_pHeightAboveCeiling     = (float(__stdcall*)(float, s32))(IVSDKEx::MemoryScanner::Get("CVehicle", "HeightAboveCeiling"));
     static inline auto ms_pUsesSiren              = (bool(__cdecl*)(u32))(IVSDKEx::MemoryScanner::Get("CVehicle", "IsLawEnforcementCarModelIndex"));
 };
-VALIDATE_SIZE(CVehicle, 0x20D0);
+VALIDATE_SIZE(CVehicle, 0x1358);
 
 inline float& g_highLodDistanceVehicleSetting = **(float**)IVSDKEx::MemoryScanner::Get("CVehicle", "g_highLodDistanceVehicleSetting", 4);
 inline float& g_lowLodDistanceVehicleSetting = **(float**)IVSDKEx::MemoryScanner::Get("CVehicle", "g_lowLodDistanceVehicleSetting", 2);

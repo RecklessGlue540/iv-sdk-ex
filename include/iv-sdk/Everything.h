@@ -127,6 +127,7 @@
 #include "../core/vehicles/VehiclePart.h"
 #include "../core/vehicles/HandlingMgr.h"
 #include "../core/vehicles/Vehicle.h"
+#include "../core/vehicles/Automobile.h"
 #include "../core/vehicles/VehicleFactory.h"
 #include "../core/vehicles/Wheel.h"
 

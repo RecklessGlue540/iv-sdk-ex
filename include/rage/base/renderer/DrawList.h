@@ -162,10 +162,10 @@ inline void DLC_LockRenderTarget(u32 index, u32 mipLevel, rage::grcRenderTarget*
 }
 
 
-class CUnlockRenderTargetDC : public CBaseDC
+class CUnLockRenderTargetDC : public CBaseDC
 {
 public:
-    CUnlockRenderTargetDC(u32 index, rage::grcResolveFlags* resolveFlags)
+    CUnLockRenderTargetDC(u32 index, rage::grcResolveFlags* resolveFlags)
         : m_Index(index),
           pad_29{}
     {
@@ -189,13 +189,13 @@ public:
     s8 pad_29[3];
 
 private:
-    static inline u32* ms_pVFT = (u32*)IVSDKEx::MemoryScanner::GetVTable(".?AVCUnlockRenderTargetDC@@");
+    static inline u32* ms_pVFT = (u32*)IVSDKEx::MemoryScanner::GetVTable(".?AVCUnLockRenderTargetDC@@");
 };
-VALIDATE_SIZE(CUnlockRenderTargetDC, 0x2C);
+VALIDATE_SIZE(CUnLockRenderTargetDC, 0x2C);
 
 inline void DLC_UnlockRenderTarget(u32 index, rage::grcResolveFlags* resolveFlags)
 {
-    auto dc = new CUnlockRenderTargetDC(index, resolveFlags);
+    auto dc = new CUnLockRenderTargetDC(index, resolveFlags);
     dc->Init();
 }
 

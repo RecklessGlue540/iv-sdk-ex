@@ -324,17 +324,22 @@ namespace IVSDKEx
     {
         Init();
 
+        uintptr_t typeDesc = 0;
+
         auto pattern = hook::pattern(ms_InitDataSectionBegin, ms_InitDataSectionEnd, HexStringFromString(mangledName));
-        uintptr_t typeDesc = (uintptr_t)pattern.get(0).get<uintptr_t>(-0x8);
+        if(!pattern.empty())
+            typeDesc = (uintptr_t)pattern.get(0).get<uintptr_t>(-0x8);
 
         pattern = hook::pattern(ms_ReadOnlyDataSectionBegin, ms_ReadOnlyDataSectionEnd, HexStringFromPtr(typeDesc));
-        for(size_t i = 0; i < pattern.size(); i++)
+        for(size_t i = 0; i < pattern.size() && typeDesc; i++)
         {
             uintptr_t objLocator = (uintptr_t)pattern.get(i).get<uintptr_t>(-0xC);
             // may be a reference from a base class descriptor so we check if the signature is 0 to make sure it's a complete object allocator.
             if(objLocator && *(uint32_t*)objLocator == 0)
             {
                 pattern = hook::pattern(ms_ReadOnlyDataSectionBegin, ms_ReadOnlyDataSectionEnd, HexStringFromPtr(objLocator));
+                if(pattern.empty())
+                    continue;
                 return (uintptr_t)pattern.get(0).get<uintptr_t>(0x4);
             }
         }
@@ -342,6 +347,7 @@ namespace IVSDKEx
         char error[1024]{};
         sprintf(error, "VTable for class/struct \"%s\" was not found.", std::string(mangledName).c_str());
         MessageBoxA(nullptr, error, "IVSDKEx", MB_ICONERROR);
+        std::abort();
 
         return 0;
     }

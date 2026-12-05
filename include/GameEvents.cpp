@@ -3,6 +3,7 @@
 #include "MemoryScanner.h"
 #include "deps/injector/injector.hpp"
 #include "rage/script/Thread.h"
+#include "core/camera/ViewportMgr.h"
 
 #include <vector>
 
@@ -193,16 +194,21 @@ namespace IVSDKEx
 
         namespace Draw
         {
-            void(*sOriginal)();
+            void(__cdecl *sOriginal)(u32);
             std::vector<std::function<void()>> sFunctions;
+            static u32 sCounter = 1;
 
-            void Hook()
+            void Hook(u32 renderId)
             {
-                sOriginal();
+                sOriginal(renderId);
 
-                for(auto& function : sFunctions)
+                // this function is called twice per frame but we only want the callbacks to be called once.
+                if(sCounter++ % 2 == 1)
                 {
-                    function();
+                    for(auto& function : sFunctions)
+                    {
+                        function();
+                    }
                 }
             }
 

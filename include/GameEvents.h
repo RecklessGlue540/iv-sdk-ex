@@ -58,7 +58,7 @@ namespace IVSDKEx
             void Register(std::function<void(CCam*)> function);
         };
 
-        // Runs after all rendering is done. Functions registered here will also draw in thee menu, runs twice per frame when in game.
+        // Runs after all scene rendering is done and before the HUD. Functions registered here will also draw in the menu, runs twice per frame when in game.
         namespace Draw
         {
             void Register(std::function<void()> function);

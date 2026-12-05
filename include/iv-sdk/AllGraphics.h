@@ -26,6 +26,7 @@
 #include "../rage/base/grcore/Device.h"
 #include "../rage/base/grcore/Texture.h"
 #include "../rage/base/grcore/Viewport.h"
+#include "../rage/base/grcore/ImD3D.h"
 
 #include "../rage/base/renderer/DrawList.h"
 

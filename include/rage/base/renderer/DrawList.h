@@ -18,6 +18,37 @@ namespace rage
 class CBaseDC
 {
 public:
+    CBaseDC()
+    {
+        m_currCommandIdx++;
+    }
+
+    // Virtual functions:
+
+    virtual ~CBaseDC()
+    {
+        auto dtor = (void(__thiscall*)(CBaseDC*, bool freePtr))ms_pVFT[0];
+        dtor(this, false);
+    }
+
+    virtual void Execute() = 0;
+
+    virtual u32 GetCommandSize() = 0;
+
+    virtual s8 Virtual_0xC()
+    {
+        return 0;
+    }
+
+    virtual s8 Virtual_0x10()
+    {
+        return 0;
+    }
+
+    virtual u32 GetCommandType() = 0;
+
+    // -
+
     void* operator new(u32 size, u32 unused = 0)
     {
         return ms_pNew(size, unused);
@@ -31,24 +62,20 @@ public:
     {
     }
 
-    u32 GetSize() const
-    {
-        return ((u32(__thiscall*)(const CBaseDC*))(vft[2]))(this);
-    }
-
     void Init()
     {
-        m_CommandSize = (GetSize() + 15) / 16;
+        m_CommandSize = (GetCommandSize() + 15) / 16;
     }
 
 public:
-    u32* vft;
     u32 m_CommandIndex : 14;
     u32 m_CommandSize  : 11;
     u32 m_InstructionId : 7;
 
 private:
     static inline auto ms_pNew = (CBaseDC*(__cdecl*)(u32, u32))IVSDKEx::MemoryScanner::Get("CBaseDC", "New");
+    static inline u32& m_currCommandIdx = **(u32**)IVSDKEx::MemoryScanner::Get("CBaseDC", "m_currCommandIdx", 2);
+    static inline u32* ms_pVFT = (u32*)IVSDKEx::MemoryScanner::GetVTable(".?AVCBaseDC@@");
 };
 VALIDATE_SIZE(CBaseDC, 0x8);
 
@@ -68,12 +95,12 @@ public:
         std::apply(m_Function, m_Args);
     }
 
-    uint32_t GetSize() override
+    u32 GetCommandSize() override
     {
         return sizeof(*this);
     }
 
-    uint32_t GetCommandType() override
+    u32 GetCommandType() override
     {
         return 45 + sizeof...(TArgs);
     }
@@ -99,8 +126,6 @@ public:
           field_C(0),
           gap_401{}
     {
-        vft = ms_pVFT;
-
         if(viewport)
         {
             m_Viewport = *viewport;
@@ -110,6 +135,22 @@ public:
         {
             m_SetToNull = true;
         }
+    }
+
+    void Execute() override
+    {
+        auto fn = (void(__thiscall*)(CSetCurrentViewportDC*))ms_pVFT[1];
+        fn(this);
+    }
+
+    u32 GetCommandSize() override
+    {
+        return sizeof(*this);
+    }
+
+    u32 GetCommandType() override
+    {
+        return 1040;
     }
 
 public:
@@ -141,7 +182,22 @@ public:
           m_ColorRT(colorRT),
           m_DepthRT(depthRT)
     {
-        vft = ms_pVFT;
+    }
+
+    void Execute() override
+    {
+        auto fn = (void(__thiscall*)(CLockRenderTargetDC*))ms_pVFT[1];
+        fn(this);
+    }
+
+    u32 GetCommandSize() override
+    {
+        return sizeof(*this);
+    }
+
+    u32 GetCommandType() override
+    {
+        return 24;
     }
 
 public:
@@ -169,8 +225,6 @@ public:
         : m_Index(index),
           pad_29{}
     {
-        vft = ms_pVFT;
-
         if(resolveFlags)
         {
             m_ResolveFlags = *resolveFlags;
@@ -180,6 +234,22 @@ public:
         {
             m_NeedsResolve = false;
         }
+    }
+
+    void Execute() override
+    {
+        auto fn = (void(__thiscall*)(CUnLockRenderTargetDC*))ms_pVFT[1];
+        fn(this);
+    }
+
+    u32 GetCommandSize() override
+    {
+        return sizeof(*this);
+    }
+
+    u32 GetCommandType() override
+    {
+        return 44;
     }
 
 public:
@@ -212,7 +282,22 @@ public:
           m_ClearStencil(clearStencil),
           pad_17{}
     {
-        vft = ms_pVFT;
+    }
+
+    void Execute() override
+    {
+        auto fn = (void(__thiscall*)(CClearRenderTargetDC*))ms_pVFT[1];
+        fn(this);
+    }
+
+    u32 GetCommandSize() override
+    {
+        return sizeof(*this);
+    }
+
+    u32 GetCommandType() override
+    {
+        return 24;
     }
 
 public:
@@ -242,7 +327,22 @@ public:
     CShaderFx_PushForcedTechnique(u32 techniqueIndex)
         : m_Technique(techniqueIndex)
     {
-        vft = ms_pVFT;
+    }
+
+    void Execute() override
+    {
+        auto fn = (void(__thiscall*)(CShaderFx_PushForcedTechnique*))ms_pVFT[1];
+        fn(this);
+    }
+
+    u32 GetCommandSize() override
+    {
+        return sizeof(*this);
+    }
+
+    u32 GetCommandType() override
+    {
+        return 12;
     }
 
 public:
@@ -264,7 +364,22 @@ class CShaderFx_PopForcedTechnique : public CBaseDC
 public:
     CShaderFx_PopForcedTechnique()
     {
-        vft = ms_pVFT;
+    }
+
+    void Execute() override
+    {
+        auto fn = (void(__thiscall*)(CShaderFx_PopForcedTechnique*))ms_pVFT[1];
+        fn(this);
+    }
+
+    u32 GetCommandSize() override
+    {
+        return sizeof(*this);
+    }
+
+    u32 GetCommandType() override
+    {
+        return 8;
     }
 
 private:
@@ -285,7 +400,22 @@ public:
         : m_RenderState(state),
           m_Value(value)
     {
-        vft = ms_pVFT;
+    }
+
+    void Execute() override
+    {
+        auto fn = (void(__thiscall*)(CRAGE_SetRenderStateDC*))ms_pVFT[1];
+        fn(this);
+    }
+
+    u32 GetCommandSize() override
+    {
+        return sizeof(*this);
+    }
+
+    u32 GetCommandType() override
+    {
+        return 16;
     }
 
 public:
@@ -308,7 +438,22 @@ class CGrcResetToDefault : public CBaseDC
 public:
     CGrcResetToDefault()
     {
-        vft = ms_pVFT;
+    }
+
+    void Execute() override
+    {
+        auto fn = (void(__thiscall*)(CGrcResetToDefault*))ms_pVFT[1];
+        fn(this);
+    }
+
+    u32 GetCommandSize() override
+    {
+        return sizeof(*this);
+    }
+
+    u32 GetCommandType() override
+    {
+        return 8;
     }
 
 private:
@@ -334,7 +479,22 @@ public:
           m_Texture(texture),
           m_Color(color)
     {
-        vft = ms_pVFT;
+    }
+
+    void Execute() override
+    {
+        auto fn = (void(__thiscall*)(CDrawSpriteUVDC*))ms_pVFT[1];
+        fn(this);
+    }
+
+    u32 GetCommandSize() override
+    {
+        return sizeof(*this);
+    }
+
+    u32 GetCommandType() override
+    {
+        return 80;
     }
 
 public:
@@ -370,7 +530,22 @@ public:
           m_Height(height),
           m_Color(color)
     {
-        vft = ms_pVFT;
+    }
+
+    void Execute() override
+    {
+        auto fn = (void(__thiscall*)(CDrawCurvedWindowDC*))ms_pVFT[1];
+        fn(this);
+    }
+
+    u32 GetCommandSize() override
+    {
+        return sizeof(*this);
+    }
+
+    u32 GetCommandType() override
+    {
+        return 28;
     }
 
 public:
@@ -409,7 +584,22 @@ public:
           m_Texture(texture),
           m_Color(color)
     {
-        vft = ms_pVFT;
+    }
+
+    void Execute() override
+    {
+        auto fn = (void(__thiscall*)(CDrawRadioHudTextDC*))ms_pVFT[1];
+        fn(this);
+    }
+
+    u32 GetCommandSize() override
+    {
+        return sizeof(*this);
+    }
+
+    u32 GetCommandType() override
+    {
+        return 48;
     }
 
 public:
@@ -437,7 +627,22 @@ public:
         : m_Rect(rect),
           m_Color(color)
     {
-        vft = ms_pVFT;
+    }
+
+    void Execute() override
+    {
+        auto fn = (void(__thiscall*)(CDrawRectDC*))ms_pVFT[1];
+        fn(this);
+    }
+
+    u32 GetCommandSize() override
+    {
+        return sizeof(*this);
+    }
+
+    u32 GetCommandType() override
+    {
+        return 28;
     }
 
 public:
@@ -465,7 +670,22 @@ public:
           m_Texture(texture),
           m_Color(color)
     {
-        vft = ms_pVFT;
+    }
+
+    void Execute() override
+    {
+        auto fn = (void(__thiscall*)(CDrawSpriteDC*))ms_pVFT[1];
+        fn(this);
+    }
+
+    u32 GetCommandSize() override
+    {
+        return sizeof(*this);
+    }
+
+    u32 GetCommandType() override
+    {
+        return 48;
     }
 
 public:

@@ -58,7 +58,7 @@ namespace rage
     enum grcStateType : u32
     {
         grcsCULL_MODE                   = 0,  // grcCullMode
-        grcsLIGHTING_MODE               = 1,  // Unused
+        grcsLIGHTING_MODE               = 1,  // 0 = unlit, 1 = lit
         grcsBLEND_SET                   = 2,  // grcBlendSet
         grcsALPHA_FUNC                  = 3,  // grcCmp
         grcsALPHA_REF                   = 4,
@@ -107,4 +107,18 @@ namespace rage
         grcbsMultiply             = 12,
         grcbsPreMultipliedAlpha   = 13,
     };
+
+
+    class grcState
+    {
+    public:
+        __forceinline void SetState(grcStateType type, s32 value)
+        {
+            ms_pSetRenderState(type, value);
+        }
+    private:
+        static inline auto ms_pSetRenderState = (void (__cdecl*)(grcStateType, s32))IVSDKEx::MemoryScanner::Get("grcState", "SetState");
+    };
+
+    inline s32* g_StateShadow = *(s32**)IVSDKEx::MemoryScanner::Get("rage", "g_StateShadow", 3); // g_StateShadow[37]; Current set state values.
 }

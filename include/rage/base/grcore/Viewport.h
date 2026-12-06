@@ -8,6 +8,13 @@ namespace rage
     class grcViewport
     {
     public:
+        // Sets the current viewport and returns the previous one.
+        static __forceinline grcViewport* SetCurrent(grcViewport* viewport, bool updateMatrices)
+        {
+            return ms_pSetCurrent(viewport, updateMatrices);
+        }
+
+    public:
         Matrix44 m_WorldMatrix44;
         Matrix44 m_CameraMatrix;
         Matrix44 m_World;
@@ -78,6 +85,9 @@ namespace rage
         s32 field_3E4;
         s32 field_3E8;
         s32 field_3EC;
+
+    private:
+        static inline auto ms_pSetCurrent = (grcViewport* (__cdecl*)(grcViewport*, bool))IVSDKEx::MemoryScanner::Get("grcViewport", "SetCurrent");
     };
     VALIDATE_SIZE(grcViewport, 0x3F0);
     VALIDATE_OFFSET(grcViewport, m_Projection, 0x1C0);

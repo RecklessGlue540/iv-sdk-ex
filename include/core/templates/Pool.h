@@ -104,7 +104,7 @@ public:
 
     int FindNextUsed(u32 curr)
     {
-        for (int i = curr; i < m_Count; i++)
+        for (u32 i = curr; i < m_Count; i++)
         {
             if (IsFree(i))
                 return i;

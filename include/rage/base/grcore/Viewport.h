@@ -1,7 +1,9 @@
 #pragma once
 
 #include "Device.h"
+#include "CullStatus.h"
 #include "../Vector/Matrix44.h"
+#include "../Vector/Vector3.h"
 
 namespace rage
 {
@@ -12,6 +14,22 @@ namespace rage
         static __forceinline grcViewport* SetCurrent(grcViewport* viewport, bool updateMatrices)
         {
             return ms_pSetCurrent(viewport, updateMatrices);
+        }
+
+        inline grcCullStatus IsSphereVisible(const rage::Vector3& center, float radius) const
+        {
+            grcCullStatus status = cullInside;
+            for(u32 i = 0; i < 6; ++i)
+            {
+                const rage::Vector4& plane = m_FrustumClipPlanes[i];
+                float dist = plane.x * center.x + plane.y * center.y + plane.z * center.z + plane.w + radius;
+
+                if(dist < 0.0f)
+                    return cullOutside;
+                if(dist < radius)
+                    status = cullClipped;
+            }
+            return status;
         }
 
     public:

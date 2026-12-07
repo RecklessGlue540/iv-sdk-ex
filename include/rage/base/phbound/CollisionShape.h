@@ -9,9 +9,9 @@ namespace rage
     public:
         enum ShapeType : u8
         {
-            SPHERE = 0,
-            CAPSULE,
-            BOX,
+            SPHERE  = 0,
+            CAPSULE = 1,
+            BOX     = 3,
             GEOMETRY,
             CURVED_GEOMETRY,
             OCTREE,

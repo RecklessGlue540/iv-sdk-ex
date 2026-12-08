@@ -27,18 +27,26 @@ namespace rage
 
         inline constexpr Matrix34 operator*(const Matrix34& rhs) const
         {
-            Matrix34 result{};
-            for(size_t row = 0; row < 4; row++)
-            {
-                for(size_t col = 0; col < 4; col++)
-                {
-                    result.m[row][col] = m[row][0] * rhs.m[0][col] +
-                                         m[row][1] * rhs.m[1][col] +
-                                         m[row][2] * rhs.m[2][col] +
-                                         m[row][3] * rhs.m[3][col];
-                }
-            }
-            return result;
+            float ax = a.x * rhs.a.x + a.y * rhs.b.x + a.z * rhs.c.x;
+            float ay = a.x * rhs.a.y + a.y * rhs.b.y + a.z * rhs.c.y;
+            float az = a.x * rhs.a.z + a.y * rhs.b.z + a.z * rhs.c.z;
+
+            float bx = b.x * rhs.a.x + b.y * rhs.b.x + b.z * rhs.c.x;
+            float by = b.x * rhs.a.y + b.y * rhs.b.y + b.z * rhs.c.y;
+            float bz = b.x * rhs.a.z + b.y * rhs.b.z + b.z * rhs.c.z;
+
+            float cx = c.x * rhs.a.x + c.y * rhs.b.x + c.z * rhs.c.x;
+            float cy = c.x * rhs.a.y + c.y * rhs.b.y + c.z * rhs.c.y;
+            float cz = c.x * rhs.a.z + c.y * rhs.b.z + c.z * rhs.c.z;
+
+            float dx = d.x * rhs.a.x + d.y * rhs.b.x + d.z * rhs.c.x + rhs.d.x;
+            float dy = d.x * rhs.a.y + d.y * rhs.b.y + d.z * rhs.c.y + rhs.d.y;
+            float dz = d.x * rhs.a.z + d.y * rhs.b.z + d.z * rhs.c.z + rhs.d.z;
+
+            return Matrix34(rage::Vector3(ax, ay, az),
+                            rage::Vector3(bx, by, bz),
+                            rage::Vector3(cx, cy, cz),
+                            rage::Vector3(dx, dy, dz));
         }
 
     public:

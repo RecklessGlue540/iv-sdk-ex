@@ -2,6 +2,8 @@
 
 // This file includes every physics related header.
 
+#include "../core/physics/BoundsStore.h"
+#include "../core/physics/PhysicsStore.h"
 #include "../core/physics/GtaArchetype.h"
 #include "../core/physics/GtaInst.h"
 #include "../core/physics/GtaMaterial.h"

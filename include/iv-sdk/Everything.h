@@ -62,6 +62,8 @@
 #include "../core/peds/PedVariationMgr.h"
 #include "../core/peds/PlayerInfo.h"
 
+#include "../core/physics/BoundsStore.h"
+#include "../core/physics/PhysicsStore.h"
 #include "../core/physics/GtaArchetype.h"
 #include "../core/physics/GtaInst.h"
 #include "../core/physics/GtaMaterial.h"

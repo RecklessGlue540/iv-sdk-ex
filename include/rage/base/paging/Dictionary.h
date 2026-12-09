@@ -19,7 +19,7 @@ namespace rage
         {
             pgDictionary* dict = this;
             u32 left = 0;
-            u32 right = m_Codes.GetCount() - 1;
+            u32 right = m_Codes.m_Count - 1;
             while(left <= right && dict)
             {
                 u32 middle = (left + right) / 2;

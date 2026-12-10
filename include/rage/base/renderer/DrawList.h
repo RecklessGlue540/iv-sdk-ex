@@ -20,7 +20,9 @@ class CBaseDC
 public:
     CBaseDC()
     {
-        m_currCommandIdx++;
+        m_CommandIndex = m_currCommandIdx++;
+        m_CommandSize = 0;
+        m_InstructionId = 0;
     }
 
     // Virtual functions:
@@ -31,9 +33,9 @@ public:
         dtor(this, false);
     }
 
-    virtual void Execute() = 0;
+    virtual void ExecuteCommand() = 0;
 
-    virtual u32 GetCommandSize() = 0;
+    virtual u32 GetCommandSize() const = 0;
 
     virtual s8 Virtual_0xC()
     {
@@ -45,7 +47,7 @@ public:
         return 0;
     }
 
-    virtual u32 GetCommandType() = 0;
+    virtual u32 GetInstructionID() const = 0;
 
     // -
 
@@ -90,17 +92,17 @@ public:
     {
     }
 
-    void Execute() override
+    void ExecuteCommand() override
     {
         std::apply(m_Function, m_Args);
     }
 
-    u32 GetCommandSize() override
+    u32 GetCommandSize() const override
     {
         return sizeof(*this);
     }
 
-    u32 GetCommandType() override
+    u32 GetInstructionID() const override
     {
         return 45 + sizeof...(TArgs);
     }
@@ -137,18 +139,18 @@ public:
         }
     }
 
-    void Execute() override
+    void ExecuteCommand() override
     {
         auto fn = (void(__thiscall*)(CSetCurrentViewportDC*))ms_pVFT[1];
         fn(this);
     }
 
-    u32 GetCommandSize() override
+    u32 GetCommandSize() const override
     {
         return sizeof(*this);
     }
 
-    u32 GetCommandType() override
+    u32 GetInstructionID() const override
     {
         return 1040;
     }
@@ -184,18 +186,18 @@ public:
     {
     }
 
-    void Execute() override
+    void ExecuteCommand() override
     {
         auto fn = (void(__thiscall*)(CLockRenderTargetDC*))ms_pVFT[1];
         fn(this);
     }
 
-    u32 GetCommandSize() override
+    u32 GetCommandSize() const override
     {
         return sizeof(*this);
     }
 
-    u32 GetCommandType() override
+    u32 GetInstructionID() const override
     {
         return 24;
     }
@@ -236,18 +238,18 @@ public:
         }
     }
 
-    void Execute() override
+    void ExecuteCommand() override
     {
         auto fn = (void(__thiscall*)(CUnLockRenderTargetDC*))ms_pVFT[1];
         fn(this);
     }
 
-    u32 GetCommandSize() override
+    u32 GetCommandSize() const override
     {
         return sizeof(*this);
     }
 
-    u32 GetCommandType() override
+    u32 GetInstructionID() const override
     {
         return 44;
     }
@@ -284,18 +286,18 @@ public:
     {
     }
 
-    void Execute() override
+    void ExecuteCommand() override
     {
         auto fn = (void(__thiscall*)(CClearRenderTargetDC*))ms_pVFT[1];
         fn(this);
     }
 
-    u32 GetCommandSize() override
+    u32 GetCommandSize() const override
     {
         return sizeof(*this);
     }
 
-    u32 GetCommandType() override
+    u32 GetInstructionID() const override
     {
         return 24;
     }
@@ -329,18 +331,18 @@ public:
     {
     }
 
-    void Execute() override
+    void ExecuteCommand() override
     {
         auto fn = (void(__thiscall*)(CShaderFx_PushForcedTechnique*))ms_pVFT[1];
         fn(this);
     }
 
-    u32 GetCommandSize() override
+    u32 GetCommandSize() const override
     {
         return sizeof(*this);
     }
 
-    u32 GetCommandType() override
+    u32 GetInstructionID() const override
     {
         return 12;
     }
@@ -366,18 +368,18 @@ public:
     {
     }
 
-    void Execute() override
+    void ExecuteCommand() override
     {
         auto fn = (void(__thiscall*)(CShaderFx_PopForcedTechnique*))ms_pVFT[1];
         fn(this);
     }
 
-    u32 GetCommandSize() override
+    u32 GetCommandSize() const override
     {
         return sizeof(*this);
     }
 
-    u32 GetCommandType() override
+    u32 GetInstructionID() const override
     {
         return 8;
     }
@@ -402,18 +404,18 @@ public:
     {
     }
 
-    void Execute() override
+    void ExecuteCommand() override
     {
         auto fn = (void(__thiscall*)(CRAGE_SetRenderStateDC*))ms_pVFT[1];
         fn(this);
     }
 
-    u32 GetCommandSize() override
+    u32 GetCommandSize() const override
     {
         return sizeof(*this);
     }
 
-    u32 GetCommandType() override
+    u32 GetInstructionID() const override
     {
         return 16;
     }
@@ -440,18 +442,18 @@ public:
     {
     }
 
-    void Execute() override
+    void ExecuteCommand() override
     {
         auto fn = (void(__thiscall*)(CGrcResetToDefault*))ms_pVFT[1];
         fn(this);
     }
 
-    u32 GetCommandSize() override
+    u32 GetCommandSize() const override
     {
         return sizeof(*this);
     }
 
-    u32 GetCommandType() override
+    u32 GetInstructionID() const override
     {
         return 8;
     }
@@ -481,18 +483,18 @@ public:
     {
     }
 
-    void Execute() override
+    void ExecuteCommand() override
     {
         auto fn = (void(__thiscall*)(CDrawSpriteUVDC*))ms_pVFT[1];
         fn(this);
     }
 
-    u32 GetCommandSize() override
+    u32 GetCommandSize() const override
     {
         return sizeof(*this);
     }
 
-    u32 GetCommandType() override
+    u32 GetInstructionID() const override
     {
         return 80;
     }
@@ -532,18 +534,18 @@ public:
     {
     }
 
-    void Execute() override
+    void ExecuteCommand() override
     {
         auto fn = (void(__thiscall*)(CDrawCurvedWindowDC*))ms_pVFT[1];
         fn(this);
     }
 
-    u32 GetCommandSize() override
+    u32 GetCommandSize() const override
     {
         return sizeof(*this);
     }
 
-    u32 GetCommandType() override
+    u32 GetInstructionID() const override
     {
         return 28;
     }
@@ -586,18 +588,18 @@ public:
     {
     }
 
-    void Execute() override
+    void ExecuteCommand() override
     {
         auto fn = (void(__thiscall*)(CDrawRadioHudTextDC*))ms_pVFT[1];
         fn(this);
     }
 
-    u32 GetCommandSize() override
+    u32 GetCommandSize() const override
     {
         return sizeof(*this);
     }
 
-    u32 GetCommandType() override
+    u32 GetInstructionID() const override
     {
         return 48;
     }
@@ -629,18 +631,18 @@ public:
     {
     }
 
-    void Execute() override
+    void ExecuteCommand() override
     {
         auto fn = (void(__thiscall*)(CDrawRectDC*))ms_pVFT[1];
         fn(this);
     }
 
-    u32 GetCommandSize() override
+    u32 GetCommandSize() const override
     {
         return sizeof(*this);
     }
 
-    u32 GetCommandType() override
+    u32 GetInstructionID() const override
     {
         return 28;
     }
@@ -672,18 +674,18 @@ public:
     {
     }
 
-    void Execute() override
+    void ExecuteCommand() override
     {
         auto fn = (void(__thiscall*)(CDrawSpriteDC*))ms_pVFT[1];
         fn(this);
     }
 
-    u32 GetCommandSize() override
+    u32 GetCommandSize() const override
     {
         return sizeof(*this);
     }
 
-    u32 GetCommandType() override
+    u32 GetInstructionID() const override
     {
         return 48;
     }

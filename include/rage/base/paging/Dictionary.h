@@ -15,12 +15,12 @@ namespace rage
             return Find(atStringHash(name));
         }
 
-        T* Find(u32 code)
+        T* Lookup(u32 code)
         {
             pgDictionary* dict = this;
             u32 left = 0;
             u32 right = m_Codes.m_Count - 1;
-            while(left <= right && dict)
+            while(true)
             {
                 u32 middle = (left + right) / 2;
 
@@ -31,11 +31,12 @@ namespace rage
                     left = middle + 1;
                 else if(element > code)
                     right = middle - 1;
+                if(left > right)
+                    dict = m_Parent;
 
-                dict = m_Parent;
+                if(!dict)
+                    return nullptr;
             }
-
-            return nullptr;
         }
 
     public:

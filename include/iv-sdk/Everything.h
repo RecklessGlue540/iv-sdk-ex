@@ -63,6 +63,7 @@
 #include "../core/peds/PlayerInfo.h"
 
 #include "../core/physics/BoundsStore.h"
+#include "../core/physics/Physics.h"
 #include "../core/physics/PhysicsStore.h"
 #include "../core/physics/GtaArchetype.h"
 #include "../core/physics/GtaInst.h"
@@ -179,6 +180,8 @@
 #include "../rage/base/physics/Archetype.h"
 #include "../rage/base/physics/ConstrainedCollider.h"
 #include "../rage/base/physics/Inst.h"
+#include "../rage/base/physics/Iterator.h"
+#include "../rage/base/physics/LevelNew.h"
 #include "../rage/base/physics/Sleep.h"
 
 #include "../rage/base/renderer/DrawList.h"

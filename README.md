@@ -1,12 +1,7 @@
 <p align="left"><img src="https://i.imgur.com/KpjEVRe.png"></p>
 
-# iv-sdk
-"SDK" for creating GTA IV .asi plugins
+# IVSDKEx
+A fork of [Zolika1351's](https://github.com/Zolika1351) [IVSDK](https://github.com/Zolika1351/iv-sdk) with support for versions 1.0.8.0 and 1.2.0.59 (Steam and RGL versions) and several major additions and changes to the project.
 
-Supports 1.0.7.0 and 1.0.8.0 (EFIGS only)
-
-The majority of the project has been created for 1.0.8.0 and then had addresses ported to 1.0.7.0 so if there's any incompatibility on that version, feel free to report it.
-
-There are no plans to support any other versions because of major differences in classes and functions.
-
-[Discord server](https://discord.gg/SbXFPDf4zU)
+See the examples folder to get started with how to use this library.
+When distributing mods using this library, make sure to also include the patterns and version `ini` files with your `asi`.

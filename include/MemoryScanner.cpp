@@ -334,13 +334,17 @@ namespace IVSDKEx
         for(size_t i = 0; i < pattern.size() && typeDesc; i++)
         {
             uintptr_t objLocator = (uintptr_t)pattern.get(i).get<uintptr_t>(-0xC);
-            // may be a reference from a base class descriptor so we check if the signature is 0 to make sure it's a complete object allocator.
+            // may be a reference from a base class descriptor so we do some extra checks to make sure it's a complete object allocator.
             if(objLocator && *(uint32_t*)objLocator == 0)
             {
-                pattern = hook::pattern(ms_ReadOnlyDataSectionBegin, ms_ReadOnlyDataSectionEnd, HexStringFromPtr(objLocator));
-                if(pattern.empty())
-                    continue;
-                return (uintptr_t)pattern.get(0).get<uintptr_t>(0x4);
+                // should point to the class descriptor in the rdata segment if it's a complete object allocator
+                if(*(uint32_t*)(objLocator + 0x10) >= ms_ReadOnlyDataSectionBegin && *(uint32_t*)(objLocator + 0x10) <= ms_ReadOnlyDataSectionEnd)
+                {
+                    auto vftPattern = hook::pattern(ms_ReadOnlyDataSectionBegin, ms_ReadOnlyDataSectionEnd, HexStringFromPtr(objLocator));
+                    if(vftPattern.empty())
+                        continue;
+                    return (uintptr_t)vftPattern.get(0).get<uintptr_t>(0x4);
+                }
             }
         }
 
